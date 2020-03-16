@@ -10,12 +10,18 @@ import {FormsModule} from '@angular/forms'
 import {SplitButtonModule} from 'primeng/splitbutton'
 import {ButtonModule} from 'primeng/button'
 import {ToolbarModule} from 'primeng/toolbar';
-import { WorkspaceComponent } from './workspace/workspace.component'
+import { WorkspaceComponent } from './workspace/workspace.component';
+import { UiComponent } from './ui/ui.component';
+import { UiToolbarComponent } from './ui/ui-toolbar/ui-toolbar.component';
+import { NewMachineComponent } from './ui/dialogs/new-machine/new-machine.component'
 
 @NgModule({
   declarations: [
     AppComponent,
-    WorkspaceComponent
+    WorkspaceComponent,
+    UiComponent,
+    UiToolbarComponent,
+    NewMachineComponent
   ],
   imports: [
     BrowserModule,

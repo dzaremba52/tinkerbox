@@ -1,0 +1,22 @@
+<p-toolbar>
+    <div class="ui-toolbar-group-left button-group">
+        <button class="button-group" pButton type="button" (click)="newMachine()" label="New" icon="pi pi-plus"></button>
+        <button class="button-group" pButton type="button" label="Load" icon="pi pi-upload" class="ui-button-success" style="margin-left: 1.5em"></button>
+        <button class="button-group" pButton type="button" label="Save" icon="pi pi-check" class="ui-button-success" style="margin-left: 1.5em"></button>
+          <button  pButton type="button"  label="Components"  (click)="openModelsUi()" style="margin-left: 10.5em"></button> 
+         <button  pButton type="button"  label="Machines"  style="margin-left: 1.5em"></button> 
+      </div>   
+  <!--    <h5> Speed: {{speed}}</h5>
+      <p-slider [(ngModel)]="speed" (onChange)="speedChange(event)"  [min]="0" [max]="30"></p-slider>
+      <p-splitButton label="Save" (click)="save()" icon="pi pi-check" [model]="items" styleClass="ui-button-warning"></p-splitButton>
+       
+   
+    <p-fileUpload mode="basic" name="demo[]" url="./upload.php" auto="auto" accept=".txt" (onUpload)="onUpload($event)"></p-fileUpload>         
+    <i class="ui-toolbar-separator pi pi-bars" style="vertical-align: middle"></i>
+  -->
+    <div class="ui-toolbar-group-right">
+        <button pButton type="button" icon="pi pi-search" style="margin-right: 1.0em"></button>
+        <button pButton type="button" icon="pi pi-users" class="ui-button-success" style="margin-right: 1.0em"></button>
+        <button pButton type="button" icon="pi pi-sign-out" class="ui-button-success"></button>
+    </div>
+  </p-toolbar>
