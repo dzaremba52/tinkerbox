@@ -1,0 +1,155 @@
+import * as BABYLON from 'babylonjs';
+import {Rod} from './basic/rod';
+import {Cuboid} from './basic/cuboid';
+import {NumberCube} from './basic/numbercube';
+import {CubeConnector6} from './basic/CubeConnector6';
+import {Connect6} from './basic/connect6';
+import {Part} from './basic/part';
+import {Beam} from './gap/beam';
+import {Column} from './gap/column';
+import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
+
+/**
+ * Green River Software
+ * don
+ * 1/9/20
+ */
+class Engine {
+  engine: BABYLON.Engine;
+  canvas //: HTMLCanvasElement;
+  gizmoMgr: BABYLON.GizmoManager;
+  scene: BABYLON.Scene;
+  selected: Part = null;
+  planeRotation: BABYLON.PlaneRotationGizmo;
+  parts: Part[] = [];
+  constructor(canvas){//: HTMLCanvasElement) {
+    this.canvas = canvas;
+    this.engine = new BABYLON.Engine(this.canvas, true);
+
+     // tslint:disable-next-line:prefer-const
+    const theScene  = this.createScene();
+    this.scene = theScene;
+
+    // Make the gizmo manager to handle objects
+    this.gizmoMgr = new BABYLON.GizmoManager(theScene);
+    this.gizmoMgr.positionGizmoEnabled = true;
+    this.gizmoMgr.rotationGizmoEnabled = false;
+    this.gizmoMgr.boundingBoxGizmoEnabled = false;
+    this.gizmoMgr.scaleGizmoEnabled = false;
+    this.gizmoMgr.onAttachedToMeshObservable.add((obj) => {
+        this.setSelected(obj.metadata);
+      });
+
+    const utilLayer = new BABYLON.UtilityLayerRenderer(theScene);
+    this.planeRotation = new PlaneRotationGizmo(new BABYLON.Vector3(0, 1, 0), BABYLON.Color3.FromHexString('#00b894'), utilLayer);
+   // planeRotation.
+    this.showAxis(100);
+     // tslint:disable-next-line:only-arrow-functions
+    this.engine.runRenderLoop(function() {theScene.render(); });
+  }
+
+  setSelected(p: Part) {
+    if (this.selected != null) {
+      this.selected.onSelectEnd();
+    }
+    this.planeRotation.attachedMesh = p.mesh;
+    this.selected = p;
+    p.onSelectStart();
+    for (const part of this.parts) {
+      // if (part !== p) {
+        p.checkCollision(part);
+      // }
+    }
+  }
+  createScene() {
+    // tslint:disable-next-line:prefer-const
+    let scene: BABYLON.Scene = new BABYLON.Scene(this.engine);
+    const camera = new BABYLON.ArcRotateCamera('Camera', Math.PI / 2, Math.PI / 2, 4, new BABYLON.Vector3(0, 0, 0), scene);
+    camera.speed = 0.1;
+    // const camera = new BABYLON.ArcRotateCamera('Camera', 0, 0, 10, new BABYLON.Vector3(0, 0, 0), scene);
+    camera.attachControl(this.canvas, true);
+
+    // Add lights to the scene
+    const light1 = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(1, 1, 0), scene);
+    const light2 = new BABYLON.PointLight('light2', new BABYLON.Vector3(0, 1, -1), scene);
+
+  //   cc.mesh.position.y = 10;
+    this.createGAP(scene);
+    return scene;
+  }
+
+  createGAP(scene) {
+    const beam1 = new Beam('b1', new BABYLON.Color3(.1, 0.0, 1.0), scene);
+    this.parts.push(beam1);
+    const col1 = new Column('c1', new BABYLON.Color3(1.0, 0.0, 0.2), scene);
+    col1.mesh.position .x = col1.mesh.position.x + 2;
+    this.parts.push(col1);
+  }
+
+  createBasic(scene) {
+    // const cuboid = new Cuboid('c1', 4, new BABYLON.Color3(.5, 0.0, 0), scene);
+    const rod = new Rod('r1', 9, 0.4, new BABYLON.Color3(.1, 0.9, 0), scene);
+    rod.mesh.position = new BABYLON.Vector3(0, 10, 10);
+    // const ncube = new NumberCube('n1', 5, scene);
+    // ncube.mesh.position.z = 10;
+    // rod.mesh.position.x = 10;
+    // tslint:disable-next-line:only-arrow-functions
+    //  ncube.mesh.onAfterWorldMatrixUpdateObservable.add(function(info) {
+    //   console.log(info.rotationQuaternion);
+    //   cuboid.mesh.rotationQuaternion = info.rotationQuaternion;
+    //    rod.mesh.rotationQuaternion = info.rotationQuaternion;
+    //  });
+
+    const cc = new Connect6('c1', 2 , 0.4, new BABYLON.Color3(.5, 0.0, 0), scene);
+    // tslint:disable-next-line:only-arrow-functions
+    cc.mesh.onAfterWorldMatrixUpdateObservable.add(function(info) {
+      // cc.updateConnectors();
+      cc.checkCollision(rod);
+    });
+
+  }
+   showAxis(size: number) {
+     const axisX = BABYLON.Mesh.CreateLines('axisX', [
+       BABYLON.Vector3.Zero(), new BABYLON.Vector3(size, 0, 0), new BABYLON.Vector3(size * 0.95, 0.05 * size, 0),
+       new BABYLON.Vector3(size, 0, 0), new BABYLON.Vector3(size * 0.95, -0.05 * size, 0)
+     ], this.scene);
+     axisX.color = new BABYLON.Color3(1, 0, 0);
+     axisX.isPickable = false;
+     const xChar = this.makeTextPlane('X', 'red', size / 10);
+     xChar.position = new BABYLON.Vector3(0.9 * size, -0.05 * size, 0);
+     const axisY = BABYLON.Mesh.CreateLines('axisY', [
+       BABYLON.Vector3.Zero(), new BABYLON.Vector3(0, size, 0), new BABYLON.Vector3( -0.05 * size, size * 0.95, 0),
+       new BABYLON.Vector3(0, size, 0), new BABYLON.Vector3( 0.05 * size, size * 0.95, 0)
+     ], this.scene);
+     axisY.color = new BABYLON.Color3(0, 1, 0);
+     axisY.isPickable = false;
+     const yChar = this.makeTextPlane('Y', 'green', size / 10);
+     yChar.position = new BABYLON.Vector3(0, 0.9 * size, -0.05 * size);
+     const axisZ = BABYLON.Mesh.CreateLines('axisZ', [
+       BABYLON.Vector3.Zero(), new BABYLON.Vector3(0, 0, size), new BABYLON.Vector3( 0 , -0.05 * size, size * 0.95),
+       new BABYLON.Vector3(0, 0, size), new BABYLON.Vector3( 0, 0.05 * size, size * 0.95)
+     ], this.scene);
+     axisZ.color = new BABYLON.Color3(0, 0, 1);
+     axisZ.isPickable = false;
+     const zChar = this.makeTextPlane('Z', 'blue', size / 10);
+     zChar.position = new BABYLON.Vector3(0, 0.05 * size, 0.9 * size);
+   }
+
+    makeTextPlane(text: string, color: string, size: number) {
+       const dynamicTexture = new BABYLON.DynamicTexture('DynamicTexture', 50, this.scene, true);
+       dynamicTexture.hasAlpha = true;
+       dynamicTexture.drawText(text, 5, 40, 'bold 36px Arial', color , 'transparent', true);
+       const plane = BABYLON.Mesh.CreatePlane('TextPlane', size, this.scene, true);
+       const material = new BABYLON.StandardMaterial('TextPlaneMaterial', this.scene);
+       material.backFaceCulling = false;
+       material.specularColor = new BABYLON.Color3(0, 0, 0);
+       material.diffuseTexture = dynamicTexture;
+       plane.material = material;
+       plane.isPickable = false;
+       return plane;
+
+     }
+
+}
+
+export {Engine};

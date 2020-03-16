@@ -1,3 +1,4 @@
+<app-workspace></app-workspace>
 <p-toolbar>
   <div class="ui-toolbar-group-left button-group">
       <button class="button-group" pButton type="button" (click)="newMedley()" label="New" icon="pi pi-plus"></button>
@@ -5,10 +6,10 @@
       <button class="button-group" pButton type="button" label="Save" icon="pi pi-check" class="ui-button-success" style="margin-left: 1.5em"></button>
         <button  pButton type="button"  label="Components"  (click)="openModelsUi()" style="margin-left: 10.5em"></button> 
        <button  pButton type="button"  label="Medleys"  style="margin-left: 1.5em"></button> 
-       <h5> Speed: {{speed}}</h5>
-       <p-slider [(ngModel)]="speed" (onChange)="speedChange(event)"  [min]="0" [max]="30"></p-slider>
-           </div>   
-  <!--    <p-splitButton label="Save" (click)="save()" icon="pi pi-check" [model]="items" styleClass="ui-button-warning"></p-splitButton>
+    </div>   
+<!--    <h5> Speed: {{speed}}</h5>
+    <p-slider [(ngModel)]="speed" (onChange)="speedChange(event)"  [min]="0" [max]="30"></p-slider>
+    <p-splitButton label="Save" (click)="save()" icon="pi pi-check" [model]="items" styleClass="ui-button-warning"></p-splitButton>
      
  
   <p-fileUpload mode="basic" name="demo[]" url="./upload.php" auto="auto" accept=".txt" (onUpload)="onUpload($event)"></p-fileUpload>         
@@ -20,3 +21,4 @@
       <button pButton type="button" icon="pi pi-sign-out" class="ui-button-success"></button>
   </div>
 </p-toolbar>
+

@@ -9,11 +9,13 @@ import {SidebarModule} from 'primeng/sidebar'
 import {FormsModule} from '@angular/forms'
 import {SplitButtonModule} from 'primeng/splitbutton'
 import {ButtonModule} from 'primeng/button'
-import {ToolbarModule} from 'primeng/toolbar'
+import {ToolbarModule} from 'primeng/toolbar';
+import { WorkspaceComponent } from './workspace/workspace.component'
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    WorkspaceComponent
   ],
   imports: [
     BrowserModule,

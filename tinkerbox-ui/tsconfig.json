@@ -11,8 +11,12 @@
     "moduleResolution": "node",
     "importHelpers": true,
     "target": "es2015",
+    "skipLibCheck" : true,
     "typeRoots": [
-      "node_modules/@types"
+      "node_modules/@types",
+      "babylonjs",
+      "babylonjs-gui",
+      "babylonjs-materials"
     ],
     "lib": [
       "es2018",
