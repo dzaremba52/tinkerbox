@@ -86,6 +86,10 @@ class Engine {
     this.parts.push(col1);
   }
 
+  newMachine(name : String) {
+    this.parts.forEach((p) => {p.mesh.dispose()});
+    this.parts = [];
+  }
   createBasic(scene) {
     // const cuboid = new Cuboid('c1', 4, new BABYLON.Color3(.5, 0.0, 0), scene);
     const rod = new Rod('r1', 9, 0.4, new BABYLON.Color3(.1, 0.9, 0), scene);

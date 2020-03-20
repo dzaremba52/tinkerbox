@@ -1,4 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -13,7 +14,8 @@ import {ToolbarModule} from 'primeng/toolbar';
 import { WorkspaceComponent } from './workspace/workspace.component';
 import { UiComponent } from './ui/ui.component';
 import { UiToolbarComponent } from './ui/ui-toolbar/ui-toolbar.component';
-import { NewMachineComponent } from './ui/dialogs/new-machine/new-machine.component'
+import { NewMachineComponent } from './ui/dialogs/new-machine/new-machine.component';
+import { PartsListComponent } from './ui/dialogs/parts-list/parts-list.component'
 
 @NgModule({
   declarations: [
@@ -21,10 +23,12 @@ import { NewMachineComponent } from './ui/dialogs/new-machine/new-machine.compon
     WorkspaceComponent,
     UiComponent,
     UiToolbarComponent,
-    NewMachineComponent
+    NewMachineComponent,
+    PartsListComponent
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
     ToolbarModule,
     SplitButtonModule,

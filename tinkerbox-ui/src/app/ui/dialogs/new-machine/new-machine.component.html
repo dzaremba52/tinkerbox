@@ -1,6 +1,14 @@
 <h2 mat-dialog-title>New Machine</h2>
-<p-dialog header="Title" [(visible)]="display">
-    Content
+<p-dialog header="New Machine" [(visible)]="display">
+    <h2>Machine name:</h2>
+    <span class="ui-float-label bottom-margin">
+        <input id="float-input" type="text" size="30" [(ngModel)]="machineName" pInputText> 
+        <label for="float-input"  [(ngModel)]="machineName"></label>
+    </span>
+    <p class= "ui-toolbar-group-right">
+         <button  pButton type="button" label="Create" icon="pi pi-cancel" (click)="newMachine()" class="ui-button-success" style="margin-left: 1.5em;margin-top : 10px"></button>
+         <button  pButton type="button" label="Cancel" icon="pi pi-cancel" class="ui-button-success" style="margin-left: 1.5em"></button>
+    </p>
 </p-dialog>
 
-<button type="button" (click)="showDialog()" pButton icon="pi pi-info-circle" label="Show"></button>
+ 

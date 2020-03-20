@@ -1,0 +1,24 @@
+[
+    {
+        "partId" : "01",
+        "name" : "Beam",
+        "group" : "GirdleAndPanel",
+        "type" : "Bean",
+        "description" : "A horizontal bean"
+    },
+    { 
+        "partId" : "02",
+        "name" : "Girder",
+        "group" : "GirdleAndPanel",
+        "type": "COLUMN",
+        "Description" : "A vertical girder"
+      },
+      { 
+        "partId" : "03",
+        "name" : "Panel",
+        "group" : "GirdleAndPanel",
+        "type" : "PANEL",
+        "Description" : "A wall panel"
+      }
+
+]

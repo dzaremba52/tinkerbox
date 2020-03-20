@@ -1,18 +1,21 @@
 import { Component, OnInit } from '@angular/core';
-
+import {ConnectorService} from '../../services/connector.service';
 @Component({
   selector: 'app-ui-toolbar',
   templateUrl: './ui-toolbar.component.html',
   styleUrls: ['./ui-toolbar.component.css']
 })
 export class UiToolbarComponent implements OnInit {
-
-  constructor() { }
+  
+  constructor(private connect : ConnectorService) { }
 
   ngOnInit() {
   }
 
   newMachine() {
-    alert('new machine');
+   this.connect.getNewMachineDialog().showDialog();
+  }
+  partsList() {
+    this.connect.getPartsListDialog().showDialog();
   }
 }
