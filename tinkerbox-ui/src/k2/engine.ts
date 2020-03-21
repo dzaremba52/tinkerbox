@@ -41,9 +41,9 @@ class Engine {
       });
 
     const utilLayer = new BABYLON.UtilityLayerRenderer(theScene);
-    this.planeRotation = new PlaneRotationGizmo(new BABYLON.Vector3(0, 1, 0), BABYLON.Color3.FromHexString('#00b894'), utilLayer);
+   // this.planeRotation = new PlaneRotationGizmo(new BABYLON.Vector3(0, 1, 0), BABYLON.Color3.FromHexString('#00b894'), utilLayer);
    // planeRotation.
-    this.showAxis(100);
+   // this.showAxis(100);
      // tslint:disable-next-line:only-arrow-functions
     this.engine.runRenderLoop(function() {theScene.render(); });
   }
@@ -80,10 +80,11 @@ class Engine {
 
   createGAP(scene) {
     const beam1 = new Beam('b1', new BABYLON.Color3(.1, 0.0, 1.0), scene);
+    beam1.mesh.position.z = -2;
     this.parts.push(beam1);
-    const col1 = new Column('c1', new BABYLON.Color3(1.0, 0.0, 0.2), scene);
-    col1.mesh.position .x = col1.mesh.position.x + 2;
-    this.parts.push(col1);
+    //const col1 = new Column('c1', new BABYLON.Color3(1.0, 0.0, 0.2), scene);
+    //col1.mesh.position .z = col1.mesh.position.z - 2;
+   // this.parts.push(col1);
   }
 
   newMachine(name : String) {

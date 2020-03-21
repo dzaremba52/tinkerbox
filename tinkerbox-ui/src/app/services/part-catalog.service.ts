@@ -1,20 +1,22 @@
 import { Injectable } from '@angular/core';
 import {Part} from '../domain/Part'
-import {Observable} from "rxjs";
+import {Catalog} from '../domain/Part';
 
+import {Observable} from "rxjs";
+import {HttpClient} from '@angular/common/http';
 @Injectable({
   providedIn: 'root'
 })
 export class PartCatalogService {
 
-  constructor() { }
+  baseUrl = "http://localhost:3000/api/";
+  catalogUrl = "catalog";
 
-  getAll() : Observable<Part> {
-    const ob = new Observable<Part>(subscriber => {
-        subscriber.next(new Part('part1'));
-        subscriber.next(new Part('part2'));
-        subscriber.next(new Part('part3'));       
-    });
-    return ob;
+  constructor(private http: HttpClient) { 
   }
+
+  getAll() : Observable<string> {
+    return this.http.get<string>(this.baseUrl+this.catalogUrl);
+  }
+  
 }

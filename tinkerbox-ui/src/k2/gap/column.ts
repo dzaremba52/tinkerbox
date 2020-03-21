@@ -42,9 +42,9 @@ class Column extends Part {
     this.mesh = finalCSG.toMesh('cc', material, scene, true);
     this.mesh.metadata = this;
 
-    this.points.push(new ColumnConnect(this, scene, 0.2, 0, new BABYLON.Vector3(0, (h / 2) + 0.12, 0)));
-    this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3(w, (h / 2) - 0.12, 0)));
-    this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3(-w, (h / 2) - 0.12, 0)));
+  //  this.points.push(new ColumnConnect(this, scene, 0.2, 0, new BABYLON.Vector3(0, (h / 2) + 0.12, 0)));
+  //  this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3(w, (h / 2) - 0.12, 0)));
+   // this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3(-w, (h / 2) - 0.12, 0)));
 
   }
 }

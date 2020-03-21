@@ -15,9 +15,14 @@ export class PartsListComponent implements OnInit {
 
   ngOnInit() {
     this.connect.setPartsListDialog(this);
-    let s = this.catalog.getAll().toPromise().then(x => {console.log('all',x)});
+  //  let s = this.catalog.getAll().toPromise().then(x => {console.log('all',x)});
     let sub = this.catalog.getAll().subscribe(
-      x => console.log('next',x.getName()),
+      x => { 
+        console.log('next',x);
+        JSON.parse(x).Items.forEach(p => {
+          console.log(p);
+          this.parts.push(p)});
+      },
       e => console.log('error',e),
       () => console.log('complete')
     );

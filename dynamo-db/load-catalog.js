@@ -18,7 +18,8 @@ parts.forEach((part => {
             "group": part.group,
             "name": part.name,
             "description": part.description,
-            "type" : part.type
+            "type" : part.type,
+	    "smallImage" : part.smallImage
         }
     };
 docClient.put(params, function(err, data) {

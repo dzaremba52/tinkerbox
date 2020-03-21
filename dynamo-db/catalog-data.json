@@ -4,21 +4,24 @@
         "name" : "Beam",
         "group" : "GirdleAndPanel",
         "type" : "Bean",
-        "description" : "A horizontal bean"
+        "description" : "A horizontal bean",
+  	"smallImage" : "girder-small.png"
     },
     { 
         "partId" : "02",
         "name" : "Girder",
         "group" : "GirdleAndPanel",
         "type": "COLUMN",
-        "Description" : "A vertical girder"
+        "description" : "A vertical girder",
+	"smallImage" : "beam-small.png"
       },
       { 
         "partId" : "03",
         "name" : "Panel",
         "group" : "GirdleAndPanel",
         "type" : "PANEL",
-        "Description" : "A wall panel"
-      }
+        "description" : "A wall panel",
+   	"smallImage" : "girder-small.png"
+     }
 
 ]

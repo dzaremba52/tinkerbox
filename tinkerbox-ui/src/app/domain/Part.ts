@@ -1,17 +1,13 @@
 class Part {
-    private readonly name : string;
-    private description : string;
-    private smallImage : string;
-
-    constructor(name : string) {
-        this.name = name;
-    }
-
-    getName() : string {
-        return this.name;
-    }
-    
+    name : string;
+    description : string;
+    partId : string;
+    group: string;
+    smallImage : string;  
 }
 
-export {Part}
+interface Catalog {
+    Items : [Part];
+}
+export {Part, Catalog}
     
