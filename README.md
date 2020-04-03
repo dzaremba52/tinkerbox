@@ -19,7 +19,7 @@ npm start
 ```
 #### Start the UI
 To start to UI cd to the ui dictory and start the ui
-'''
+```
 cd ~/tinkerbox/tinkerbox-ui
 npm start
 ```
