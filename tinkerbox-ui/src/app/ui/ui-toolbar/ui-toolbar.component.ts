@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import {ConnectorService} from '../../services/connector.service';
 @Component({
   selector: 'app-ui-toolbar',
   templateUrl: './ui-toolbar.component.html',
-  styleUrls: ['./ui-toolbar.component.css']
+  styleUrls: ['./ui-toolbar.component.css'],
+  encapsulation: ViewEncapsulation.None
 })
 export class UiToolbarComponent implements OnInit {
   
