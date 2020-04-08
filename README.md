@@ -18,6 +18,7 @@ Go to the dynamo-db directory
 cd ~/tinkerbox/dynamo-db
 npm run create-catalog
 npm run load-catalog
+```
 
 #### Part Service
 To start the part service go to the part-service directory and start the node server
