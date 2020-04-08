@@ -45,7 +45,8 @@ import {DropdownModule} from 'primeng/dropdown';
     FormsModule,
     HttpClientModule,
     ScrollPanelModule,
-    DropdownModule
+    DropdownModule,
+
   ],
   providers: [],
   bootstrap: [AppComponent]

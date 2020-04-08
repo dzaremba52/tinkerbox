@@ -1,0 +1,22 @@
+.parts-list__item {
+
+    margin-top: 15px;
+    border: 1px solid black;
+    display: inline-block;
+}
+
+.parts-list {
+    margin-top: 2px;
+}
+.parts-list__item:hover {
+    border: 2px solid red;
+}
+.part-selector {
+    margin-top: 200px;
+    padding-top: 30px;
+}
+.parts-container {
+  
+    display:grid;
+    grid-template-columns: 110px 110px;
+}

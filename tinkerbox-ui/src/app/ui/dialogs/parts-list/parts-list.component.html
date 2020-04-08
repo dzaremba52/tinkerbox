@@ -1,5 +1,11 @@
 <h2 mat-dialog-title>Parts</h2>
 <p-dialog header="Parts" [(visible)]="display">
+    <ul>
+        <li *ngFor="let part of parts">
+                <img alt="GIRDER" class="label-icon" src='./assets/{{part.smallImage}}'/>
+        </li>
+    </ul>
+    <!--
     <table class="table lessons-list card card-strong">
         <tbody>
         <tr *ngFor="let part of parts">
@@ -13,5 +19,6 @@
         </tr>
         </tbody>
     </table>
+-->
 </p-dialog>
 
