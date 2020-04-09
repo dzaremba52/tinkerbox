@@ -22,6 +22,21 @@
         "type" : "PANEL",
         "description" : "A wall panel",
    	"smallImage" : "girder-small.png"
-     }
+     },
+     { 
+      "partId" : "04",
+      "name" : "Clear Panel",
+      "group" : "GirdleAndPanel",
+      "type" : "PANEL",
+      "description" : "A wall panel",
+   "smallImage" : "girder-small.png"
+   } ,     { 
+    "partId" : "05",
+    "name" : "Small Girder",
+    "group" : "GirdleAndPanel",
+    "type" : "PANEL",
+    "description" : "A wall panel",
+ "smallImage" : "girder-small.png"
+ }
 
 ]

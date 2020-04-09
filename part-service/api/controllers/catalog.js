@@ -2,15 +2,15 @@ const AWS = require("aws-sdk");
 
 AWS.config.update({
     region: "us-east-1",
-    endpoint: "http://localhost:8000"
+    endpoint: "http://dynamodb:8000",
+    accessKeyId: 'xxx',
+    secretAccessKey: 'xxx'
 });
 
 let docClient = new AWS.DynamoDB.DocumentClient();
-console.log('new docClient');
+
 
 var getAll = function(req, res) {
-    console.log('catalog.get');
-    console.log(req.query);
     let group = "";
     if (res.query && res.query.group) {
         group = req.query.group;
@@ -18,6 +18,7 @@ var getAll = function(req, res) {
     const params = {
         TableName : "PartsCatalog"
     };
+    
     let prom = docClient.scan(params).promise();
     prom.then(data => {
         console.log(data);
@@ -26,6 +27,11 @@ var getAll = function(req, res) {
             res.status(500).json(JSON.stringify(error));
         };
     })
+    .catch(function(err) {
+        console.log("Scan error",err);
+        res.status(400).json(JSON.stringify(err));
+    })
+ 
     
 };       
 
@@ -47,6 +53,11 @@ var getOne = function(req, res) {
                 res.status(500).json(JSON.stringify(error));
             };
         })
+        .catch(function(err) {
+            console.log("Query error",err);
+            res.status(400).json(JSON.stringify(err));
+        })
+     
 }
 var addPart = function(req, res) {
     console.log('addPart',req.body);
