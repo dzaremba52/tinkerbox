@@ -1,11 +1,20 @@
 <p-scrollPanel   [style]="{width: '280px', height: '100%'}">
      <p-dropdown   [style]="{margin: '20px'}" [options]="groups" [(ngModel)]="selectedGroup"></p-dropdown>
  
-    <div class="parts-item" *ngFor="let part of parts; let i = index"> <img alt="GIRDER" class="label-icon" src='./assets/{{part.smallImage}}'>
-     
+    <div class="parts-item" *ngFor="let part of parts; let i = index"> 
+        <div><img alt="GIRDER" class="label-icon" src='./assets/{{part.smallImage}}'>
+            <div class="part-label"> {{part.name}} </div>
+        </div>
     </div>
 
      <!--
+
+  <div class="parts-item" *ngFor="let part of parts; let i = index"> <img alt="GIRDER" class="label-icon" src='./assets/{{part.smallImage}}'>
+     
+    </div>
+
+
+
    <div class="parts-item" *ngFor="let part of parts; let i = index"> <img alt="GIRDER" class="label-icon" src='./assets/{{part.smallImage}}'>
       <span>{{part.name}}</span>
     </div>    

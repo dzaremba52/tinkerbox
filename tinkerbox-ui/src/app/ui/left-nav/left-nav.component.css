@@ -6,7 +6,9 @@
     display: inline-block;
    
 }
- 
+ .part-label {
+     padding: 5px;
+ }
  
 .parts-item:hover {
     border: 2px solid red;
