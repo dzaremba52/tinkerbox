@@ -15,8 +15,6 @@ import { WorkspaceComponent } from './workspace/workspace.component';
 import { UiComponent } from './ui/ui.component';
 import { UiToolbarComponent } from './ui/ui-toolbar/ui-toolbar.component';
 import { NewMachineComponent } from './ui/dialogs/new-machine/new-machine.component';
-import { PartsListComponent } from './ui/dialogs/parts-list/parts-list.component';
-import { RightNavComponent } from './ui/right-nav/right-nav.component';
 import { LeftNavComponent } from './ui/left-nav/left-nav.component'
 import {ScrollPanelModule} from 'primeng/scrollpanel';
 import {DropdownModule} from 'primeng/dropdown';
@@ -27,9 +25,8 @@ import {DropdownModule} from 'primeng/dropdown';
     WorkspaceComponent,
     UiComponent,
     UiToolbarComponent,
-    NewMachineComponent,
-    PartsListComponent,
-    RightNavComponent,
+    NewMachineComponent, 
+
     LeftNavComponent
   ],
   imports: [

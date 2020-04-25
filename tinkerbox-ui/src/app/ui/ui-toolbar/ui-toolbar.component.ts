@@ -16,7 +16,5 @@ export class UiToolbarComponent implements OnInit {
   newMachine() {
    this.connect.getNewMachineDialog().showDialog();
   }
-  partsList() {
-    this.connect.getPartsListDialog().showDialog();
-  }
+
 }
