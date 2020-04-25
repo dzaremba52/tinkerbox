@@ -29,8 +29,11 @@ class Engine {
      // tslint:disable-next-line:prefer-const
     const theScene  = this.createScene();
     this.scene = theScene;
-
+    this.scene.onPointerDown = function(event, pick) {
+      console.log('pointerDown',event);
+    }
     // Make the gizmo manager to handle objects
+    /**
     this.gizmoMgr = new BABYLON.GizmoManager(theScene);
     this.gizmoMgr.positionGizmoEnabled = true;
     this.gizmoMgr.rotationGizmoEnabled = false;
@@ -39,7 +42,7 @@ class Engine {
     this.gizmoMgr.onAttachedToMeshObservable.add((obj) => {
         this.setSelected(obj.metadata);
       });
-
+*/
     const utilLayer = new BABYLON.UtilityLayerRenderer(theScene);
    // this.planeRotation = new PlaneRotationGizmo(new BABYLON.Vector3(0, 1, 0), BABYLON.Color3.FromHexString('#00b894'), utilLayer);
    // planeRotation.

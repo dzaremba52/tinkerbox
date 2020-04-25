@@ -4,7 +4,7 @@
     <aside>
         <app-left-nav></app-left-nav> 
     </aside>
-    <div class="main-body">
+    <div class="main-body"  (mousedown)="onMouseDown($event)" id="theMain" (drop)="onDrop($event)">
             <app-workspace></app-workspace>
     </div>
     
