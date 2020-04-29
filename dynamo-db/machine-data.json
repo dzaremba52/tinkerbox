@@ -1,0 +1,40 @@
+[
+    {
+        "userId" : "dzaremba",
+        "machineName" : "Retro 1",
+        "description" : "A horizontal bean",
+        "parts" : [
+            {
+            "partId" : "01",
+            "type" : "BEAM" 
+            },
+            {
+                "partId" : "02",
+                "type" : "BEAM" 
+            },
+            {
+                "partId" : "03",
+                "type" : "GIRDER" 
+            }
+           ]
+   
+    },
+    {
+        "userId" : "dzaremba",
+        "machineName" : "Playland",
+        "description" : "A world playground"
+   
+    },
+    {
+        "userId" : "dzaremba",
+        "machineName" : "Retro #91",
+        "description" : "Somethine good"
+   
+    },
+    {
+        "userId" : "kagtime3",
+        "machineName" : "K's",
+        "description" : "Kathryn's world"
+   
+    }  
+]

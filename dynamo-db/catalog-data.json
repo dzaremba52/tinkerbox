@@ -3,7 +3,7 @@
         "partId" : "01",
         "name" : "Beam",
         "group" : "GirdleAndPanel",
-        "type" : "Bean",
+        "type" : "BEAM",
         "description" : "A horizontal bean",
   	"smallImage" : "girder-small.png"
     },
@@ -34,7 +34,7 @@
     "partId" : "05",
     "name" : "Small Girder",
     "group" : "GirdleAndPanel",
-    "type" : "PANEL",
+    "type" : "BEAM",
     "description" : "A wall panel",
  "smallImage" : "girder-small.png"
  }

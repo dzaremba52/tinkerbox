@@ -35,6 +35,7 @@ enum PartType {
   ROD,
   CONNECTOR,
   BEAM,
-  COLUMN
+  COLUMN,
+  GEAR_WITH_CRANK
 }
 export {Part, PartType};

@@ -1,0 +1,11 @@
+<p-dialog header="Save Machine" [(visible)]="display">
+
+    <span class="ui-float-label bottom-margin">
+        <input id="float-input" type="text" size="30" [(ngModel)]="machineName" pInputText> 
+        <label for="float-input"  [(ngModel)]="machineName"></label>
+    </span>
+    <p class= "ui-toolbar-group-right">
+         <button  pButton type="button" label="Save" icon="pi pi-cancel" (click)="saveMachine()" class="ui-button-success" style="margin-left: 1.5em;margin-top : 10px"></button>
+         <button  pButton type="button" label="Cancel" icon="pi pi-cancel" (click)="cancel()" class="ui-button-success" style="margin-left: 1.5em"></button>
+    </p>
+</p-dialog>

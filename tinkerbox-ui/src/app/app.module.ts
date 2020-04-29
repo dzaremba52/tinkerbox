@@ -18,6 +18,7 @@ import { NewMachineComponent } from './ui/dialogs/new-machine/new-machine.compon
 import { LeftNavComponent } from './ui/left-nav/left-nav.component'
 import {ScrollPanelModule} from 'primeng/scrollpanel';
 import {DropdownModule} from 'primeng/dropdown';
+import { SaveMachineComponent } from './ui/dialogs/save-machine/save-machine.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,7 @@ import {DropdownModule} from 'primeng/dropdown';
     UiToolbarComponent,
     NewMachineComponent, 
 
-    LeftNavComponent
+    LeftNavComponent, SaveMachineComponent
   ],
   imports: [
     BrowserModule,

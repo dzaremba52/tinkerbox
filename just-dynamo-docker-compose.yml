@@ -1,0 +1,14 @@
+version: '3'
+
+services:
+
+  dynamodb:
+    image:  amazon/dynamodb-local
+    ports:
+      - 8000:8000
+    command: -jar DynamoDBLocal.jar -sharedDb -dbPath /var/lib/dynamodb/data
+    volumes:
+     - /home/don/data/dynamodb:/var/lib/dynamodb/data
+ 
+
+

@@ -13,7 +13,7 @@ export class LeftNavComponent implements OnInit {
   parts : Part [] = [];
   groups : SelectItem[] = [];
   selectedGroup: string;
-
+  selectdPart: Part;
   constructor(private connect : ConnectorService, private catalog : PartCatalogService) { 
     this.groups = [
       {label: 'Girder and Panel', value : 'GAP'},
@@ -38,5 +38,16 @@ export class LeftNavComponent implements OnInit {
         () => console.log('complete')
       );
   }
-
+  onClick(event) {
+    let id = event.srcElement.id;
+    this.selectdPart = null;
+    for (let i = 0; i < this.parts.length; i++) {
+      let p = this.parts[i]
+      if (p['partId'] == id) {
+        this.selectdPart = p;
+      }
+    }
+    this.connect.setSelectedPart(this.selectdPart);
+    console.log('click',this.selectdPart);
+  }
 }

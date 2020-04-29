@@ -3,7 +3,7 @@
     <div class="ui-toolbar-group-left button-group">
         <button class="button-group" pButton type="button" (click)="newMachine()" label="New" icon="pi pi-plus"></button>
         <button class="button-group" pButton type="button" label="Load" icon="pi pi-upload" class="ui-button-success" style="margin-left: 1.5em"></button>
-        <button class="button-group" pButton type="button" label="Save" icon="pi pi-check" class="ui-button-success" style="margin-left: 1.5em"></button>
+        <button class="button-group" pButton type="button" label="Save" (click)="saveMachine()" icon="pi pi-check" class="ui-button-success" style="margin-left: 1.5em"></button>
           <button  pButton type="button"  label="Parts"  (click)="partsList()" style="margin-left: 10.5em"></button> 
          <button  pButton type="button"  label="Machines"  style="margin-left: 1.5em"></button> 
       </div>   

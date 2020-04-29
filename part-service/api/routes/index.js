@@ -2,7 +2,7 @@ const express = require('express');
 
 const router = express.Router();
 const catalog = require('../controllers/catalog');
-
+const machines = require('../controllers/machines');
 router
     .route('/catalog')
     .get(catalog.getAll)
@@ -12,6 +12,16 @@ router
 router
     .route('/catalog/:partId')
     .get(catalog.getOne)
+    .delete(catalog.deleteOne)
     ;
+router
+    .route('/machines')
+    .get(machines.getAll)
+    .post(machines.addMachine)
+    ;
+router
+    .route('/machines/:userId/:machineName')
+    .get(machines.getMachine)
+    .delete(machines.deleteMachine)
 
 module.exports = router;

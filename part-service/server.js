@@ -23,8 +23,10 @@ app.use('/api', routes);
 
 app.listen(PORT, () => {
   console.log(
-    `Express Server started on Port ${app.get(
+    `Express Server started on  Port ${app.get(
       'port'
     )} | Environment : ${app.get('env')}`
   );
     });
+
+module.exports = app;

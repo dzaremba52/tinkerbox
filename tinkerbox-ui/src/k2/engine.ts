@@ -29,24 +29,21 @@ class Engine {
      // tslint:disable-next-line:prefer-const
     const theScene  = this.createScene();
     this.scene = theScene;
-    this.scene.onPointerDown = function(event, pick) {
-      console.log('pointerDown',event);
-    }
+   
     // Make the gizmo manager to handle objects
-    /**
     this.gizmoMgr = new BABYLON.GizmoManager(theScene);
     this.gizmoMgr.positionGizmoEnabled = true;
     this.gizmoMgr.rotationGizmoEnabled = false;
-    this.gizmoMgr.boundingBoxGizmoEnabled = false;
+    this.gizmoMgr.boundingBoxGizmoEnabled = true;
     this.gizmoMgr.scaleGizmoEnabled = false;
     this.gizmoMgr.onAttachedToMeshObservable.add((obj) => {
         this.setSelected(obj.metadata);
       });
-*/
+
     const utilLayer = new BABYLON.UtilityLayerRenderer(theScene);
-   // this.planeRotation = new PlaneRotationGizmo(new BABYLON.Vector3(0, 1, 0), BABYLON.Color3.FromHexString('#00b894'), utilLayer);
+    this.planeRotation = new PlaneRotationGizmo(new BABYLON.Vector3(0, 1, 0), BABYLON.Color3.FromHexString('#00b894'), utilLayer);
    // planeRotation.
-   // this.showAxis(100);
+    this.showAxis(100);
      // tslint:disable-next-line:only-arrow-functions
     this.engine.runRenderLoop(function() {theScene.render(); });
   }
@@ -84,10 +81,16 @@ class Engine {
   createGAP(scene) {
     const beam1 = new Beam('b1', new BABYLON.Color3(.1, 0.0, 1.0), scene);
     beam1.mesh.position.z = -2;
-    this.parts.push(beam1);
-    //const col1 = new Column('c1', new BABYLON.Color3(1.0, 0.0, 0.2), scene);
-    //col1.mesh.position .z = col1.mesh.position.z - 2;
+    this.addPart(beam1);
+   // this.parts.push(beam1);
+    const col1 = new Column('c1', new BABYLON.Color3(1.0, 0.0, 0.2), scene);
+    col1.mesh.position .z = col1.mesh.position.z - 2;
+    this.addPart(col1);
    // this.parts.push(col1);
+  }
+
+  addPart(part : Part) {
+    this.parts.push(part);
   }
 
   newMachine(name : String) {

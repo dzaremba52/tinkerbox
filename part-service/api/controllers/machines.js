@@ -1,0 +1,131 @@
+const AWS = require("aws-sdk");
+const config = require('../../config');
+
+console.log('settings', config.endpoint);
+AWS.config.update({
+    region: "us-east-1",
+    endpoint: config.endpoint,
+    accessKeyId: 'xxx',
+    secretAccessKey: 'xxx'
+});
+
+let docClient = new AWS.DynamoDB.DocumentClient();
+
+
+var getAll = function(req, res) {
+    let group = "";
+    if (res.query && res.query.group) {
+        group = req.query.group;
+    }
+    const params = {
+        TableName : "Machines"
+    };
+    
+    let prom = docClient.scan(params).promise();
+    prom.then(data => {
+        console.log(data);
+        res.status(200).json(JSON.stringify(data)) ,
+        error => {
+            res.status(500).json(JSON.stringify(error));
+        };
+    })
+    .catch(function(err) {
+        console.log("Scan error",err);
+        res.status(400).json(JSON.stringify(err));
+    })
+    
+};       
+var addMachine = function(req, res) {
+    console.log('addMachine',req.body);
+    const params = {
+        TableName : "Machines",
+        Item : req.body       
+    }
+    let user = req.body.userId;
+    if (user == null) {
+        res.status(400).json(JSON.stringify('Missing userId'));
+        return;
+    }
+    let mname = req.body.machineName;
+    if (mname == null) {
+        res.status(400).json(JSON.stringify('Missing machineName'));
+        return;      
+    }
+    docClient.put(params).promise()
+        .then(data => {
+           // console.log('put data',data);
+            let resp = {Status:"OK", userId: user, machineName: mname};
+            res.status(200).json(resp),
+            error => {
+                res.status(500).json(JSON.stringify(error));
+            };
+        }).catch(function(err){
+            console.log("put error",err);
+            res.status(400).json(JSON.stringify(err));
+           
+        })   
+}
+ 
+var getMachine = function(req, res) {
+    const user = req.params.userId;
+    const mname = req.params.machineName;
+    console.log('getMachine',user, mname);
+    const params = {
+        TableName : "Machines",
+        KeyConditionExpression: 'userId = :u AND machineName = :m',
+        ExpressionAttributeValues: {
+          ':u': user,
+          ':m': mname
+        }
+    }
+    docClient.query(params).promise()
+    .then(data => {
+        if (data.Count == 0) {
+           throw("Not Found");
+        } else {
+        console.log(data);
+        console.log(data.Items[0]);
+        res.status(200).json(data.Items[0]),
+        error => {
+            res.status(500).json(JSON.stringify(error));
+        };
+    }
+    })
+    .catch(function(err) {
+        console.log("Query error",err);
+        res.status(400).json(JSON.stringify(err));
+    })
+}
+var deleteMachine= function(req, res) {
+    const user = req.params.userId;
+    const mname = req.params.machineName;
+    console.log('deleteMachine',user, mname);
+     const params = {
+        TableName : "Machines",
+        Key: {
+            'userId' : user,
+            'machineName' : mname
+        }
+    }
+    docClient.delete(params).promise()
+        .then(data => {  
+            console.log(data);
+            let resp = {Status:"OK", userId: user};
+            res.status(200).json(resp),
+            error => {
+                res.status(500).json(JSON.stringify(error));
+            };      
+        })
+        .catch(function(err) {
+            console.log("Delete error",err);
+            res.status(400).json(JSON.stringify(err));
+        })
+         
+
+};
+module.exports =  {
+    getAll : getAll,
+    addMachine : addMachine,
+    getMachine : getMachine,
+    deleteMachine : deleteMachine
+};

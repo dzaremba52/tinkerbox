@@ -2,7 +2,7 @@
      <p-dropdown   [style]="{margin: '20px'}" [options]="groups" [(ngModel)]="selectedGroup"></p-dropdown>
  
     <div class="parts-item" *ngFor="let part of parts; let i = index"> 
-        <div><img alt="GIRDER" class="label-icon" src='./assets/{{part.smallImage}}'>
+        <div><img alt="GIRDER" class="label-icon" src='./assets/{{part.smallImage}}' id="{{part.partId}}" (mousedown)="onClick($event)">
             <div class="part-label"> {{part.name}} </div>
         </div>
     </div>
