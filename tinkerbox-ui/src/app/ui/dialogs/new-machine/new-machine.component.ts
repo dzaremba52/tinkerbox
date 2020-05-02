@@ -21,7 +21,7 @@ export class NewMachineComponent implements OnInit {
   newMachine() {
     console.log("Creating machine",this.machineName);
     this.state.machineName = this.machineName;
-    this.connect.getEngine().newMachine(this.machineName);
+    this.connect.getEngine().newMachine();
     this.display=false;
   }
 

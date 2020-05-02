@@ -8,6 +8,17 @@ AWS.config.update({
 
 var db = new AWS.DynamoDB();
 
+let delparams = {
+    TableName : "PartsCatalog",
+  
+};
+db.deleteTable(delparams, (err, data) => {
+    if (err) {
+        console.error("Unable to delete table. Error JSON:", JSON.stringify(err, null, 2));
+    } else {
+        console.log("Deleted table. Table description JSON:", JSON.stringify(data, null, 2));
+    }
+});
 let params = {
     TableName : "PartsCatalog",
     KeySchema : [
@@ -21,7 +32,6 @@ let params = {
         WriteCapacityUnits: 5
     }
 };
-
 db.createTable(params, (err, data) => {
     if (err) {
         console.error("Unable to create table. Error JSON:", JSON.stringify(err, null, 2));

@@ -23,5 +23,8 @@ router
     .route('/machines/:userId/:machineName')
     .get(machines.getMachine)
     .delete(machines.deleteMachine)
+router
+.route('/machines/:userId')
+.get(machines.getMachinesForUser)
 
 module.exports = router;

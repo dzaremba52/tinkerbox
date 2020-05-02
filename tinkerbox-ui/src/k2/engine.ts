@@ -4,7 +4,7 @@ import {Cuboid} from './basic/cuboid';
 import {NumberCube} from './basic/numbercube';
 import {CubeConnector6} from './basic/CubeConnector6';
 import {Connect6} from './basic/connect6';
-import {Part} from './basic/part';
+import {Part, PartType} from './basic/part';
 import {Beam} from './gap/beam';
 import {Column} from './gap/column';
 import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
@@ -93,9 +93,21 @@ class Engine {
     this.parts.push(part);
   }
 
-  newMachine(name : String) {
+
+  newMachine() {
     this.parts.forEach((p) => {p.mesh.dispose()});
     this.parts = [];
+
+  }
+
+  getMachineJSON(user : String, machineName : String) : Object {
+    let parts  = [];
+    this.parts.forEach((p) => {
+      parts.push({'type':PartType[p.type], "name":p.name})
+    })    
+    let machine = {machineName : machineName, userId: user, parts: parts};
+    //return JSON.stringify(machine);
+    return machine;
   }
   createBasic(scene) {
     // const cuboid = new Cuboid('c1', 4, new BABYLON.Color3(.5, 0.0, 0), scene);

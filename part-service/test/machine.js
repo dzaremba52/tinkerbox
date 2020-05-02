@@ -22,10 +22,10 @@ chai.use(chaiHttp);
           });
     });
     it('if I add an item I should get back success' , (done)=> {
-        let newItem = {'machineName':'test1', "userId" : 'User1', 'type':"BEAM"};
+        let newItem = {machineName:'test1', userId : 'User1', type:"BEAM"};
         chai.request(server)
             .post('/api/machines')
-            .set('content-type','application/x-www-form-urlencoded')
+            .set('content-type','application/json')
             .send( newItem)
             .end((err, res) => {
                  res.should.have.status(200);
@@ -60,6 +60,34 @@ chai.use(chaiHttp);
                done();
             })
        
+    })
+    it('I should get success by adding 2 items for user dazaremba',(done) => {
+        let items = [ {machineName:'test12', userId : 'dazaremba', type:"BEAM"}, {machineName:'test13', userId : 'dazaremba', type:"BEAM"}]
+        for (let item of items) {
+            chai.request(server)
+            .post('/api/machines')
+            .set('content-type','application/json')
+            .send( item)
+            .end((err, res) => {
+                 res.should.have.status(200);
+                res.body.should.have.property('Status');
+                res.body.Status.should.equal('OK');
+                
+            })
+        }
+        done();
+
+    })
+    it("I should be able to read the two items for dazaremba", (done) => {
+        chai.request(server)
+        .get('/api/machines/dazaremba')
+        .end((err, res) => {
+            res.should.have.status(200);
+            res.body.should.have.property('Items');
+            res.body.should.have.property('Count');
+            res.body.Count.should.equal(2);
+           done();
+        })
     })
 });
 

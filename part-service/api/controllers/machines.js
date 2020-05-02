@@ -36,12 +36,16 @@ var getAll = function(req, res) {
     
 };       
 var addMachine = function(req, res) {
+    let bd = req.body;
+    
     console.log('addMachine',req.body);
     const params = {
         TableName : "Machines",
         Item : req.body       
     }
-    let user = req.body.userId;
+    console.log(typeof (req.body))
+    let user = req.body['userId'];
+    console.log(user);
     if (user == null) {
         res.status(400).json(JSON.stringify('Missing userId'));
         return;
@@ -83,9 +87,38 @@ var getMachine = function(req, res) {
         if (data.Count == 0) {
            throw("Not Found");
         } else {
-        console.log(data);
-        console.log(data.Items[0]);
+        //console.log(data);
+       // console.log(data.Items[0]);
         res.status(200).json(data.Items[0]),
+        error => {
+            res.status(500).json(JSON.stringify(error));
+        };
+    }
+    })
+    .catch(function(err) {
+        console.log("Query error",err);
+        res.status(400).json(JSON.stringify(err));
+    })
+}
+var getMachinesForUser = function(req, res) {
+    const user = req.params.userId;
+    const mname = req.params.machineName;
+    console.log('getMachinesForUser',user);
+    const params = {
+        TableName : "Machines",
+        KeyConditionExpression: 'userId = :u',
+        ExpressionAttributeValues: {
+          ':u': user,
+         }
+    }
+    docClient.query(params).promise()
+    .then(data => {
+        if (data.Count == 0) {
+           throw("Not Found");
+        } else {
+     //   console.log("data", data);
+       // console.log(data.Items[0]);
+        res.status(200).json(data),
         error => {
             res.status(500).json(JSON.stringify(error));
         };
@@ -127,5 +160,6 @@ module.exports =  {
     getAll : getAll,
     addMachine : addMachine,
     getMachine : getMachine,
-    deleteMachine : deleteMachine
+    deleteMachine : deleteMachine,
+    getMachinesForUser : getMachinesForUser
 };

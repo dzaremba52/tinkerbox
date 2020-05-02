@@ -25,7 +25,7 @@ chai.use(chaiHttp);
         let newItem = {'name':'test1', "partId" : 'T1', 'group':"TEST"};
         chai.request(server)
             .post('/api/catalog')
-            .set('content-type','application/x-www-form-urlencoded')
+            .set('content-type','application/json')
             .send( newItem)
             .end((err, res) => {
                  res.should.have.status(200);

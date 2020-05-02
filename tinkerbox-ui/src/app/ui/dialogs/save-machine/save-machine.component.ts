@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {ConnectorService} from '../../../services/connector.service';
 import { UiStateService } from 'src/app/services/ui-state.service';
+import { MachineService } from 'src/app/services/machine.service';
 @Component({
   selector: 'app-save-machine',
   templateUrl: './save-machine.component.html',
@@ -10,7 +11,7 @@ export class SaveMachineComponent implements OnInit {
 
   display = false;
   machineName : String;
-  constructor( private connect : ConnectorService, private state : UiStateService) { }
+  constructor( private connect : ConnectorService, private state : UiStateService, private machineService : MachineService) { }
   ngOnInit() {
     this.connect.setSaveMachineDialog(this);
   }
@@ -19,8 +20,11 @@ export class SaveMachineComponent implements OnInit {
     this.display = true;
   }
   saveMachine() {
-    console.log("Saving machine",this.machineName);
-    this.connect.getEngine().newMachine(this.machineName);
+    let json = this.connect.engine.getMachineJSON(this.state.userId, this.machineName);
+    console.log("Saving machine",json);
+    this.machineService.saveMachine(json);
+    
+    this.connect.getEngine().newMachine();
     this.display=false;
     this.state.machineName = this.machineName;
   }
