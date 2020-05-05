@@ -34,7 +34,9 @@ var getAll = function(req, res) {
         res.status(400).json(JSON.stringify(err));
     })
     
-};       
+};    
+
+   
 var addMachine = function(req, res) {
     let bd = req.body;
     
@@ -88,7 +90,7 @@ var getMachine = function(req, res) {
            throw("Not Found");
         } else {
         //console.log(data);
-       // console.log(data.Items[0]);
+        console.log(data.Items[0]);
         res.status(200).json(data.Items[0]),
         error => {
             res.status(500).json(JSON.stringify(error));
@@ -102,9 +104,7 @@ var getMachine = function(req, res) {
 }
 var getMachinesForUser = function(req, res) {
     const user = req.params.userId;
-    const mname = req.params.machineName;
-    console.log('getMachinesForUser',user);
-    const params = {
+     const params = {
         TableName : "Machines",
         KeyConditionExpression: 'userId = :u',
         ExpressionAttributeValues: {
@@ -119,6 +119,43 @@ var getMachinesForUser = function(req, res) {
      //   console.log("data", data);
        // console.log(data.Items[0]);
         res.status(200).json(data),
+        error => {
+            res.status(500).json(JSON.stringify(error));
+        };
+    }
+    })
+    .catch(function(err) {
+        console.log("Query error",err);
+        res.status(400).json(JSON.stringify(err));
+    })
+}
+var getMachineNames = function(req, res) {
+    const user = req.params.userId;
+    console.log('getMachinesNames',user);
+    const params = {
+        TableName : "Machines",
+        KeyConditionExpression: 'userId = :u',
+        ExpressionAttributeValues: {
+          ':u': user,
+         }
+    }
+    docClient.query(params).promise()
+    .then(data => {
+        if (data.Count == 0) {
+           throw("Not Found");
+        } else {
+       // console.log("data", data.Items);
+        let names = [];
+       for (let i in data.Items) {
+           let m = data.Items[i];
+           console.log(m)
+           let l = (m.parts == undefined) ? 0 : m.parts.length;
+           let item = {userId:m.userId, machineName: m.machineName, created:m.created, count: l};
+           console.log(item)
+            names.push(item);
+       }
+       let result = {Items: names, Count: names.length};
+        res.status(200).json(result),
         error => {
             res.status(500).json(JSON.stringify(error));
         };
@@ -161,5 +198,6 @@ module.exports =  {
     addMachine : addMachine,
     getMachine : getMachine,
     deleteMachine : deleteMachine,
-    getMachinesForUser : getMachinesForUser
+    getMachinesForUser : getMachinesForUser,
+    getMachineNames : getMachineNames
 };

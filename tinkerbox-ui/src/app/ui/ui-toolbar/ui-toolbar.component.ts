@@ -19,4 +19,8 @@ export class UiToolbarComponent implements OnInit {
   saveMachine() {
     this.connect.getSaveMachineDialog().showDialog();
   }
+
+  loadMachine() {
+    this.connect.getLoadMachineDialog().showDialog();
+  }
 }

@@ -1,0 +1,31 @@
+<p-dialog header="Select Machine" [(visible)]="display">
+ 
+    
+    <div  *ngFor="let machine of machines; let i = index"> 
+        <div class="machine-item">
+               <span class="machine-name"> Name: {{machine.name}}</span><br>
+            <span class="machine-details">Size: {{machine.count}} Created: {{machine.created}}</span>
+        </div>
+      </div> 
+        
+        <!--
+    <p-listbox [options]="machines" [(ngModel)]="selectedMachine" [listStyle]="{'max-height':'250px'}">
+            <ng-template let-mach pTemplate="item">
+                <div class="ui-helper-clearfix">
+                 <span style="float:left;margin:20px 10px 0 0">{{mach.name}} {{mach.count}}</span>
+                 <span>{{mach.count}}</span>
+                </div>
+            </ng-template>
+            <p-footer>
+                Selected: {{selectedMachine||'none'}}
+            </p-footer>
+    </p-listbox>
+
+<p-listbox [options]="machines" [(ngModel)]="selectedMachine" optionLabel="name"></p-listbox>   
+-->
+<p>Selected Machine: {{selectedMachine ? selectedMachine.name : 'none'}}</p>  
+    <p class= "ui-toolbar-group-right">
+         <button  pButton type="button" label="Load" icon="pi pi-cancel" (click)="loadMachine()" class="ui-button-success" style="margin-left: 1.5em;margin-top : 10px"></button>
+         <button  pButton type="button" label="Cancel" icon="pi pi-cancel" (click)="cancel()" class="ui-button-success" style="margin-left: 1.5em"></button>
+    </p>
+</p-dialog>

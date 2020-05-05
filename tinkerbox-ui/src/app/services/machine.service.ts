@@ -1,28 +1,31 @@
 import { Injectable } from '@angular/core';
 import {Observable} from "rxjs";
 import {HttpClient, HttpHeaders} from '@angular/common/http';
+import { UiStateService } from './ui-state.service';
 @Injectable({
   providedIn: 'root'
 })
 export class MachineService {
-  url = "http://localhost:3000/api/machines";
+  machinesUrl = "http://localhost:3000/api/machines";
+  namesUrl = "http://localhost:3000/api/machine/names";
  
 
-  constructor(private http: HttpClient) { 
+  constructor(private http: HttpClient, private state : UiStateService) { 
   }
 
   saveMachine(machine : Object) {
-    const header = {'Content-Type' : 'application/x-www-form-urlencoded'};
     const httpOptions = new HttpHeaders({'content-type' : 'application/json'});
-
- //   this.http.post(this.url, machine, {'headers' : header}).subscribe(
-      this.http.post(this.url, machine, {'headers' : httpOptions}).subscribe(
+    this.http.post(this.machinesUrl, machine, {'headers' : httpOptions}).subscribe(
         x => {
         console.log('post',x);
       },
       e => console.log('post error',e),
       () => console.log('complete')
     )
-    
   }
+
+  getMachineNames() :Observable<Object> {
+      return this.http.get<Object>(this.namesUrl+"/"+this.state.userId);
+  }
+  
 }

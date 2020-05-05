@@ -25,6 +25,21 @@ let params = {
     }
 };
 
+
+let delparams = {
+    TableName : "Machines",
+  
+};
+
+
+db.deleteTable(delparams, (err, data) => {
+    if (err) {
+        console.error("Unable to  delete table. Error JSON:", JSON.stringify(err, null, 2));
+    } else {
+        console.log("Deleted table. Table description JSON:", JSON.stringify(data, null, 2));
+    }
+})
+
 db.createTable(params, (err, data) => {
     if (err) {
         console.error("Unable to create table. Error JSON:", JSON.stringify(err, null, 2));
@@ -32,3 +47,4 @@ db.createTable(params, (err, data) => {
         console.log("Created table. Table description JSON:", JSON.stringify(data, null, 2));
     }
 })
+

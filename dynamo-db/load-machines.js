@@ -10,6 +10,8 @@ var docClient = new AWS.DynamoDB.DocumentClient();
 
 let machines = JSON.parse(fs.readFileSync('machine-data.json','utf8'));
 
+let now = Date();
+let date = now.substring(4,24);
 machines.forEach((machine => {
     var params = {
         TableName: "Machines",
@@ -17,6 +19,7 @@ machines.forEach((machine => {
             "userId": machine.userId,
             "machineName": machine.machineName,
             "description": machine.description,
+            "created": date,
             "parts" : machine.parts
    
         }

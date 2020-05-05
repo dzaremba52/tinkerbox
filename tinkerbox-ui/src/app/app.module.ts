@@ -18,7 +18,10 @@ import { NewMachineComponent } from './ui/dialogs/new-machine/new-machine.compon
 import { LeftNavComponent } from './ui/left-nav/left-nav.component'
 import {ScrollPanelModule} from 'primeng/scrollpanel';
 import {DropdownModule} from 'primeng/dropdown';
+import {CheckboxModule} from 'primeng/checkbox';
+import {ListboxModule} from 'primeng/listbox'
 import { SaveMachineComponent } from './ui/dialogs/save-machine/save-machine.component';
+import { LoadMachineComponent } from './ui/dialogs/load-machine/load-machine.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +31,7 @@ import { SaveMachineComponent } from './ui/dialogs/save-machine/save-machine.com
     UiToolbarComponent,
     NewMachineComponent, 
 
-    LeftNavComponent, SaveMachineComponent
+    LeftNavComponent, SaveMachineComponent, LoadMachineComponent
   ],
   imports: [
     BrowserModule,
@@ -44,7 +47,8 @@ import { SaveMachineComponent } from './ui/dialogs/save-machine/save-machine.com
     HttpClientModule,
     ScrollPanelModule,
     DropdownModule,
-
+    CheckboxModule,
+    ListboxModule
   ],
   providers: [],
   bootstrap: [AppComponent]
