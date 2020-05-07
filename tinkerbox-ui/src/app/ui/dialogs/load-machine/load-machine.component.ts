@@ -12,28 +12,24 @@ import {MachineName} from 'src/app/domain/MachineName';
 export class LoadMachineComponent implements OnInit {
   display = false;
   constructor( private connect : ConnectorService, private state : UiStateService , private machine : MachineService) { }
-  machineName : String;
+ 
   machines : MachineName [];
   selectedMachine: string;
+  addToCurrent : boolean   = false;
   ngOnInit() {
     this.connect.setLoadMachineDialog(this);
   
   }
   showDialog() {
-    this.machineName = this.state.machineName;
-    this.display = true;
+     this.display = true;
          let sub = this.machine.getMachineNames().subscribe(
         x => { 
           this.machines = [];
-          console.log('next',x);
-         // let o = (Object)x;
-          console.log(x['Count']);
-          x['Items'].forEach(p => {
-            console.log(p);
-            //this.parts.push(p)
+           x['Items'].forEach(p => {
             let m = new MachineName();
             m.name = p.machineName;
             m.count = p.count;
+            m.created = p.created;
             this.machines.push(m);
           });
         },
@@ -42,13 +38,30 @@ export class LoadMachineComponent implements OnInit {
       );
   }
   loadMachine() {
-    console.log("Creating machine",this.machineName);
-    this.state.machineName = this.machineName;
-    this.connect.getEngine().newMachine();
-    this.display=false;
+    if (this.selectedMachine != null) {
+      console.log("Loading machine",this.selectedMachine);
+      this.machine.getMachine(this.selectedMachine).subscribe(
+        x => { 
+          console.log('getMachine',x);
+          this.state.machineName = this.selectedMachine;
+          if (!this.addToCurrent) {
+            this.connect.getEngine().newMachine();
+          }
+          this.connect.getEngine().loadMachineFromJSON(x);    
+        },
+        e => console.log('error',e),
+        () => console.log('complete')
+      );
+      this.display=false;
+    }
   }
 
   cancel() {
     this.display=false;
+  }
+
+  onClick(event) {     
+    this.selectedMachine = event.srcElement.id;
+    console.log('click',event.srcElement.id);
   }
 }

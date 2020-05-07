@@ -8,6 +8,7 @@ import {Part, PartType} from './basic/part';
 import {Beam} from './gap/beam';
 import {Column} from './gap/column';
 import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
+import { PartFactory } from './part.factory';
 
 /**
  * Green River Software
@@ -109,6 +110,20 @@ class Engine {
     //return JSON.stringify(machine);
     return machine;
   }
+  loadMachineFromJSON(data : Object) {
+    let parts = data['parts'];
+    if (parts != null) {
+      console.log(parts.length);
+      parts.forEach((p)=> {
+        let part = PartFactory.createPartFromObject(p, this.scene);
+        if (part != null) {
+          this.addPart(part);
+        }
+     })
+    }
+  }
+
+  
   createBasic(scene) {
     // const cuboid = new Cuboid('c1', 4, new BABYLON.Color3(.5, 0.0, 0), scene);
     const rod = new Rod('r1', 9, 0.4, new BABYLON.Color3(.1, 0.9, 0), scene);

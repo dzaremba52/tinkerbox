@@ -28,4 +28,7 @@ export class MachineService {
       return this.http.get<Object>(this.namesUrl+"/"+this.state.userId);
   }
   
+  getMachine(name : string)  :Observable<Object> {
+    return this.http.get<Object>(this.machinesUrl+"/"+this.state.userId+"/"+name);
+  }
 }

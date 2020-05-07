@@ -9,3 +9,7 @@
  .machine-label {
      padding: 5px;
  }
+
+ .machine-item:hover {
+    border: 2px solid red;
+}

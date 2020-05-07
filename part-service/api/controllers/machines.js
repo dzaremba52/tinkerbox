@@ -38,8 +38,10 @@ var getAll = function(req, res) {
 
    
 var addMachine = function(req, res) {
-    let bd = req.body;
-    
+ 
+    let now = Date();
+    let date = now.substring(4,24); 
+    req.body.created = date;   
     console.log('addMachine',req.body);
     const params = {
         TableName : "Machines",
