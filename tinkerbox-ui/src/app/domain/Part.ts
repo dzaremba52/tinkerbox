@@ -5,6 +5,7 @@ class Part {
     group: string;
     smallImage : string;  
     type : string;
+    size : number;
 }
 
 interface Catalog {

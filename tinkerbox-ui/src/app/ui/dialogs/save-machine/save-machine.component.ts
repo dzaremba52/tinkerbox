@@ -23,8 +23,6 @@ export class SaveMachineComponent implements OnInit {
     let json = this.connect.engine.getMachineJSON(this.state.userId, this.machineName);
     console.log("Saving machine",json);
     this.machineService.saveMachine(json);
-    
-    this.connect.getEngine().newMachine();
     this.display=false;
     this.state.machineName = this.machineName;
   }

@@ -104,7 +104,13 @@ class Engine {
   getMachineJSON(user : String, machineName : String) : Object {
     let parts  = [];
     this.parts.forEach((p) => {
-      parts.push({'type':PartType[p.type], "name":p.name})
+      let jp = {};
+      jp['type'] = PartType[p.type];
+      jp['name'] = p.name;
+      jp['position'] = p.mesh.position;
+      jp['rotation'] = p.mesh.rotationQuaternion;
+      parts.push(jp);
+     // parts.push({'type':PartType[p.type], "name":p.name})
     })    
     let machine = {machineName : machineName, userId: user, parts: parts};
     //return JSON.stringify(machine);

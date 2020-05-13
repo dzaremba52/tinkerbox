@@ -1,41 +1,46 @@
 [
     {
         "partId" : "01",
-        "name" : "Beam",
+        "name" : "Big Beam",
         "group" : "GirdleAndPanel",
         "type" : "BEAM",
         "description" : "A horizontal bean",
+        "size" : 7,
   	"smallImage" : "girder-small.png"
     },
     { 
         "partId" : "02",
-        "name" : "Girder",
+        "name" : "Column",
         "group" : "GirdleAndPanel",
         "type": "COLUMN",
         "description" : "A vertical girder",
-	"smallImage" : "beam-small.png"
+        "size" : 2.7,
+	"smallImage" : "girder-small.png"
       },
       { 
         "partId" : "03",
-        "name" : "Panel",
+        "name" : "Small Column",
         "group" : "GirdleAndPanel",
-        "type" : "PANEL",
+        "type" : "COLUMN",
+        "size" : 1.7,
         "description" : "A wall panel",
    	"smallImage" : "girder-small.png"
      },
      { 
       "partId" : "04",
-      "name" : "Clear Panel",
+      "name" : "Big Column",
       "group" : "GirdleAndPanel",
-      "type" : "PANEL",
+      "type" : "COLUMN",
       "description" : "A wall panel",
+      "size": 8.3,
    "smallImage" : "girder-small.png"
    } ,     { 
     "partId" : "05",
-    "name" : "Small Girder",
+    "name" : "Beam",
     "group" : "GirdleAndPanel",
     "type" : "BEAM",
     "description" : "A wall panel",
+    "size": 5.2,
  "smallImage" : "girder-small.png"
  }
 
