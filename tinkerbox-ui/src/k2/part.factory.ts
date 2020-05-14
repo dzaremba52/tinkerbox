@@ -16,10 +16,10 @@ class PartFactory {
         let k2part : K2.Part = null;
         const position = part['position'];
         if (part['type'] == 'COLUMN') {
-            k2part = new K2.Column(part['name'], new BABYLON.Color3(1.0, 1.0, 0.2), scene);
+            k2part = new K2.Column(part['name'], new BABYLON.Color3(1.0, 1.0, 0.2), scene, part['size']);
             k2part.mesh.position = position;
         } else if (part['type'] == 'BEAM') {
-            k2part = new K2.Beam(part['name'], new BABYLON.Color3(.1, 1.0, 1.0), scene);
+            k2part = new K2.Beam(part['name'], new BABYLON.Color3(.1, 1.0, 1.0), scene, part['size']);
             k2part.mesh.position = position;
         }
         return k2part;

@@ -8,6 +8,7 @@ class Part {
   name: string;
   type: PartType;
   mesh: BABYLON.Mesh;
+  size: number;
   constructor(n: string, t: PartType) {
     this.name = n;
     this.type = t;
@@ -25,6 +26,9 @@ class Part {
     if (this.mesh.intersectsMesh(part.mesh, true, true)) {
       console.log('intersects part ', part.name);
     }
+  }
+  getSize() : number {
+    return this.size;
   }
 }
 

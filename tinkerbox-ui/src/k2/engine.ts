@@ -109,6 +109,7 @@ class Engine {
       jp['name'] = p.name;
       jp['position'] = p.mesh.position;
       jp['rotation'] = p.mesh.rotationQuaternion;
+      jp['size'] = p.getSize();
       parts.push(jp);
      // parts.push({'type':PartType[p.type], "name":p.name})
     })    
