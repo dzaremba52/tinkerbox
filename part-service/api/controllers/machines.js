@@ -195,11 +195,19 @@ var deleteMachine= function(req, res) {
          
 
 };
+var uploadMachine = function(req,req) {
+    const user = 'foo';
+    console.log('upload');
+    let resp = {Status:"OK", userId: user};
+    res.status(200).json(resp);
+
+}
 module.exports =  {
     getAll : getAll,
     addMachine : addMachine,
     getMachine : getMachine,
     deleteMachine : deleteMachine,
     getMachinesForUser : getMachinesForUser,
-    getMachineNames : getMachineNames
+    getMachineNames : getMachineNames,
+    uploadMachine : uploadMachine
 };

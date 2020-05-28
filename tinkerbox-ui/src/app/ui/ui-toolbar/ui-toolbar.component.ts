@@ -23,4 +23,15 @@ export class UiToolbarComponent implements OnInit {
   loadMachine() {
     this.connect.getLoadMachineDialog().showDialog();
   }
+  importMachine() {
+
+  }
+
+  editMachine() {
+    this.connect.getEditMachineDialog().showDialog();
+    
+  }
+  onUpload(event) {
+    console.log('onUpload',event);
+  }
 }

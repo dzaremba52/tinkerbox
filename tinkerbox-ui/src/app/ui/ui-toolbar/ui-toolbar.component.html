@@ -2,8 +2,27 @@
 <p-toolbar >
     <div class="ui-toolbar-group-left button-group">
         <button class="button-group" pButton type="button" (click)="newMachine()" label="New" icon="pi pi-plus"></button>
-        <button class="button-group" pButton type="button" label="Load" (click)="loadMachine()" icon="pi pi-upload" class="ui-button-success" style="margin-left: 1.5em"></button>
-        <button class="button-group" pButton type="button" label="Save" (click)="saveMachine()" icon="pi pi-check" class="ui-button-success" style="margin-left: 1.5em"></button>
+        <button class="button-group" pButton type="button" label="Load" (click)="loadMachine()" icon="pi pi-upload" styleClass="ui-button-success" style="margin-left: 1.5em"></button>
+        <button class="button-group" pButton type="button" label="Editor" (click)="editMachine()" icon="pi pi-upload" styleClass="ui-button-success" style="margin-left: 1.5em"></button>
+        
+        <!--
+        <p-fileUpload multiple="multiple"
+        name="DefaultFileUploadFileInput[]"
+        [url]="uploadUrl"
+        accept="image/*"
+        maxFileSize="1000000"
+        (onUpload)="onUpload($event)">
+        
+        
+
+</p-fileUpload>  
+-->
+<!-- 
+<p-fileUpload name="myFile[]" mode="basic" (onUpload)="onUpload($event)" chooseLabel="Import"  url="http://localhost:3000/api/upload/machine"></p-fileUpload>
+         
+-->  
+        
+         <button class="button-group" pButton type="button" label="Save" (click)="saveMachine()" icon="pi pi-check" class="ui-button-success" style="margin-left: 1.5em"></button>
           <button  pButton type="button"  label="Parts"  (click)="partsList()" style="margin-left: 10.5em"></button> 
          <button  pButton type="button"  label="Machines"  style="margin-left: 1.5em"></button> 
       </div>   

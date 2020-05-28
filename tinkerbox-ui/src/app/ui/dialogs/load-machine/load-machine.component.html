@@ -10,7 +10,7 @@
 
     <p>Selected Machine: {{selectedMachine ? selectedMachine : 'none'}}</p>
     <p>
-        <p-checkbox label="Add to current machine" [(ngModel)]="addToCurrent"></p-checkbox>
+        <p-checkbox label="Add to current machine" binary="true" [(ngModel)]="addToCurrent"></p-checkbox>
     </p>
     <p class="ui-toolbar-group-right">
         <button pButton type="button" label="Load" icon="pi pi-cancel" (click)="loadMachine()" class="ui-button-success"

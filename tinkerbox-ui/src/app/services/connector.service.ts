@@ -4,6 +4,7 @@ import * as K2 from '../../k2';
 import {Part} from '../domain/Part'
 import { SaveMachineComponent } from '../ui/dialogs/save-machine/save-machine.component';
 import { LoadMachineComponent } from '../ui/dialogs/load-machine/load-machine.component';
+import { EditMachineComponent } from '../ui/dialogs/edit-machine/edit-machine.component';
 @Injectable({
   providedIn: 'root'
 })
@@ -12,6 +13,7 @@ export class ConnectorService {
   newDialog : NewMachineComponent;
   saveDialog : SaveMachineComponent;
   loadDialog : LoadMachineComponent;
+  editDialog: EditMachineComponent;
   selectedPart: Part;
   constructor() { }
 
@@ -40,7 +42,12 @@ export class ConnectorService {
   getLoadMachineDialog() {
     return this.loadDialog;
   }
-
+  setEditMachineDialog(dialog) {
+    this.editDialog = dialog;
+  }
+  getEditMachineDialog() {
+    return this.editDialog;
+  }
   setSelectedPart(p : Part) {
     this.selectedPart = p;
   }

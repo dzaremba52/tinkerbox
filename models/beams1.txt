@@ -1,0 +1,6 @@
+{"type":"COLUMN","name":"c1","position":{"x":-2.6,"y":0,"z":0},"euler":{"x":0,"y":0,"z":0},"rotation":null,"size":2.7}
+{"type":"COLUMN","name":"c1","position":{"x":2.6,"y":0,"z":0},"euler":{"x":0,"y":0,"z":0},"rotation":null,"size":2.7}
+{"type":"COLUMN","name":"c1","position":{"x":2.6,"y":0,"z":5.2},"euler":{"x":0,"y":0,"z":0},"rotation":null,"size":2.7}
+{"type":"COLUMN","name":"c1","position":{"x":-2.6,"y":0,"z":5.2},"euler":{"x":0,"y":0,"z":0},"rotation":null,"size":2.7}
+{"type":"BEAM","name":"b1","position":{"x":0,"y":1.35,"z":0},"euler":{"x":0,"y":0,"z":0},"rotation":null,"size":5.2}
+{"type":"BEAM","name":"b1","position":{"x":0,"y":1.35,"z":5.2},"euler":{"x":0,"y":0,"z":0},"rotation":null,"size":5.2}

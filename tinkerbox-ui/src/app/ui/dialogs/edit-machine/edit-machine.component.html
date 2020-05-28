@@ -1,0 +1,18 @@
+<p-dialog header="Edit Machine" [(visible)]="display">
+
+
+  <div>
+      <textarea pInputTextarea [(ngModel)]='machineText' [rows]="20" [cols]="100"></textarea>
+  </div>
+
+    <p>Selected Machine: {{selectedMachine ? selectedMachine : 'none'}}</p>
+    <p>
+        <p-checkbox label="Add to current machine" binary="true" [(ngModel)]="addToCurrent"></p-checkbox>
+    </p>
+    <p class="ui-toolbar-group-right">
+        <button pButton type="button" label="Render" icon="pi pi-cancel" (click)="renderMachine()" class="ui-button-success"
+            style="margin-left: 1.5em;margin-top : 10px"></button>
+        <button pButton type="button" label="Cancel" icon="pi pi-cancel" (click)="cancel()" class="ui-button-success"
+            style="margin-left: 1.5em"></button>
+    </p>
+</p-dialog>

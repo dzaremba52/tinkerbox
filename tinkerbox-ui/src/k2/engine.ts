@@ -82,6 +82,7 @@ class Engine {
   createGAP(scene) {
     const beam1 = new Beam('b1', new BABYLON.Color3(.1, 0.0, 1.0), scene);
     beam1.mesh.position.z = -2;
+    beam1.mesh.addRotation(Math.PI/2,0,0);
     this.addPart(beam1);
    // this.parts.push(beam1);
     const col1 = new Column('c1', new BABYLON.Color3(1.0, 0.0, 0.2), scene);
@@ -108,6 +109,7 @@ class Engine {
       jp['type'] = PartType[p.type];
       jp['name'] = p.name;
       jp['position'] = p.mesh.position;
+      jp['euler'] = p.mesh.rotation;
       jp['rotation'] = p.mesh.rotationQuaternion;
       jp['size'] = p.getSize();
       parts.push(jp);

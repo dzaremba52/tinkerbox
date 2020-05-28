@@ -20,8 +20,12 @@ import {ScrollPanelModule} from 'primeng/scrollpanel';
 import {DropdownModule} from 'primeng/dropdown';
 import {CheckboxModule} from 'primeng/checkbox';
 import {ListboxModule} from 'primeng/listbox'
+import {FileUploadModule} from 'primeng/fileupload'
+import {InputTextareaModule} from 'primeng/inputtextarea';
 import { SaveMachineComponent } from './ui/dialogs/save-machine/save-machine.component';
 import { LoadMachineComponent } from './ui/dialogs/load-machine/load-machine.component';
+import { ImportMachineComponent } from './ui/dialogs/import-machine/import-machine/import-machine.component';
+import { EditMachineComponent } from './ui/dialogs/edit-machine/edit-machine.component';
 
 @NgModule({
   declarations: [
@@ -31,7 +35,7 @@ import { LoadMachineComponent } from './ui/dialogs/load-machine/load-machine.com
     UiToolbarComponent,
     NewMachineComponent, 
 
-    LeftNavComponent, SaveMachineComponent, LoadMachineComponent
+    LeftNavComponent, SaveMachineComponent, LoadMachineComponent, ImportMachineComponent, EditMachineComponent
   ],
   imports: [
     BrowserModule,
@@ -48,6 +52,8 @@ import { LoadMachineComponent } from './ui/dialogs/load-machine/load-machine.com
     ScrollPanelModule,
     DropdownModule,
     CheckboxModule,
+    FileUploadModule,
+    InputTextareaModule,
     ListboxModule
   ],
   providers: [],
