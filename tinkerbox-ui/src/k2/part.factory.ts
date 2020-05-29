@@ -17,14 +17,17 @@ class PartFactory {
         let k2part : K2.Part = null;
         const position = part['position'];
         const euler = part['euler'];
+        const color = part['color'];
+        const bcolor = new BABYLON.Color3(color.r, color.g, color.b);
         console.log("create part euler, position",euler, position);
       //  console.log('part type',part['type'], part["'type'"]);
         if (part['type'] == 'COLUMN') {
-            k2part = new K2.Column(part['name'], new BABYLON.Color3(1.0, 1.0, 0.2), scene, part['size']);
+            k2part = new K2.Column(part['name'], bcolor, scene, part['size']);
             k2part.mesh.position = position;
             k2part.mesh.rotation = euler;
+
         } else if (part['type'] == 'BEAM') {
-            k2part = new K2.Beam(part['name'], new BABYLON.Color3(.1, 1.0, 1.0), scene, part['size']);
+            k2part = new K2.Beam(part['name'], bcolor, scene, part['size']);
             k2part.mesh.position = position;
             k2part.mesh.rotation = euler;
        }

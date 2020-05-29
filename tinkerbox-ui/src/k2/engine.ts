@@ -112,10 +112,12 @@ class Engine {
       jp['euler'] = p.mesh.rotation;
       jp['rotation'] = p.mesh.rotationQuaternion;
       jp['size'] = p.getSize();
+      jp['color'] = p.color;
       parts.push(jp);
      // parts.push({'type':PartType[p.type], "name":p.name})
     })    
     let machine = {machineName : machineName, userId: user, parts: parts};
+    console.log(JSON.stringify(machine));
     //return JSON.stringify(machine);
     return machine;
   }

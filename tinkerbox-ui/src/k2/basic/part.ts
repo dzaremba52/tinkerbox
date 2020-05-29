@@ -9,6 +9,7 @@ class Part {
   type: PartType;
   mesh: BABYLON.Mesh;
   size: number;
+  color: BABYLON.Color3;
   constructor(n: string, t: PartType) {
     this.name = n;
     this.type = t;

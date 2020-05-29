@@ -8,6 +8,7 @@ import * as BABYLON from 'babylonjs';
 class Rod extends Part {
   constructor(n: string, l: number, r: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
     super(n, PartType.ROD);
+    color.toArray
     // @ts-ignore
     this.mesh = BABYLON.Mesh.CreateCylinder(n, l, r, r);
     const material = new BABYLON.StandardMaterial('Text', scene);

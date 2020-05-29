@@ -11,6 +11,7 @@ class Column extends Part {
   constructor(n: string, color: BABYLON.Color3, scene: BABYLON.Scene, height: number = 2) {
     super(n, PartType.COLUMN);
     this.size = height;
+    this.color = color;
     const w = 0.26;
     const d = 0.26;
     const h = height;
