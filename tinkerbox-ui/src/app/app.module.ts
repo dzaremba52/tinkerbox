@@ -21,11 +21,15 @@ import {DropdownModule} from 'primeng/dropdown';
 import {CheckboxModule} from 'primeng/checkbox';
 import {ListboxModule} from 'primeng/listbox'
 import {FileUploadModule} from 'primeng/fileupload'
+import {InputTextModule} from 'primeng/inputtext';
 import {InputTextareaModule} from 'primeng/inputtextarea';
+import {InputNumberModule} from 'primeng/inputnumber';
+import {ColorPickerModule} from 'primeng/colorpicker';
 import { SaveMachineComponent } from './ui/dialogs/save-machine/save-machine.component';
 import { LoadMachineComponent } from './ui/dialogs/load-machine/load-machine.component';
 import { ImportMachineComponent } from './ui/dialogs/import-machine/import-machine/import-machine.component';
 import { EditMachineComponent } from './ui/dialogs/edit-machine/edit-machine.component';
+import { ObjectEditorComponent } from './ui/editors/object-editor/object-editor.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +39,7 @@ import { EditMachineComponent } from './ui/dialogs/edit-machine/edit-machine.com
     UiToolbarComponent,
     NewMachineComponent, 
 
-    LeftNavComponent, SaveMachineComponent, LoadMachineComponent, ImportMachineComponent, EditMachineComponent
+    LeftNavComponent, SaveMachineComponent, LoadMachineComponent, ImportMachineComponent, EditMachineComponent, ObjectEditorComponent
   ],
   imports: [
     BrowserModule,
@@ -51,9 +55,12 @@ import { EditMachineComponent } from './ui/dialogs/edit-machine/edit-machine.com
     HttpClientModule,
     ScrollPanelModule,
     DropdownModule,
+    ColorPickerModule,
     CheckboxModule,
     FileUploadModule,
     InputTextareaModule,
+    InputTextModule,
+    InputNumberModule,
     ListboxModule
   ],
   providers: [],

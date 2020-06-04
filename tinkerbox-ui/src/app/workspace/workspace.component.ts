@@ -26,15 +26,12 @@ export class WorkspaceComponent implements OnInit {
 @HostListener('drop', ['$event'])
   onDrop(event) {
     console.log('drop',this);
+    this.connect.objectEditor.display = true;
+    this.connect.objectEditor.part = this.connect.getSelectedPart();
     event.preventDefault();   
-    const part : Part = this.connect.getSelectedPart();
-    if (part != null) {
-      console.log(part)
-      const k2part : K2.Part = PartFactory.createPart(part, this.engine.scene);
-      if (k2part != null) {
-        this.engine.addPart(k2part);
-      }
-    }
+    
+   
+ 
   }
   onDragOver(event) {
     console.log('dragover');

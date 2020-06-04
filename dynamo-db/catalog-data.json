@@ -2,7 +2,7 @@
     {
         "partId" : "01",
         "name" : "Big Beam",
-        "group" : "GirdleAndPanel",
+        "group" : "GAP",
         "type" : "BEAM",
         "description" : "A horizontal bean",
         "size" : 7,
@@ -11,7 +11,7 @@
     { 
         "partId" : "02",
         "name" : "Column",
-        "group" : "GirdleAndPanel",
+        "group" : "GAP",
         "type": "COLUMN",
         "description" : "A vertical girder",
         "size" : 2.7,
@@ -20,7 +20,7 @@
       { 
         "partId" : "03",
         "name" : "Small Column",
-        "group" : "GirdleAndPanel",
+        "group" : "GAP",
         "type" : "COLUMN",
         "size" : 1.7,
         "description" : "A wall panel",
@@ -29,19 +29,29 @@
      { 
       "partId" : "04",
       "name" : "Big Column",
-      "group" : "GirdleAndPanel",
+      "group" : "GAP",
       "type" : "COLUMN",
       "description" : "A wall panel",
       "size": 8.3,
    "smallImage" : "girder-small.png"
-   } ,     { 
+   } ,     
+   { 
     "partId" : "05",
     "name" : "Beam",
-    "group" : "GirdleAndPanel",
+    "group" : "GAP",
     "type" : "BEAM",
     "description" : "A wall panel",
     "size": 5.2,
  "smallImage" : "girder-small.png"
- }
+ },
+ { 
+  "partId" : "105",
+  "name" : "Rod 3/16",
+  "group" : "WK",
+  "type" : "BEAM",
+  "description" : "A wall panel",
+  "size": 5.2,
+"smallImage" : "girder-small.png"
+}
 
 ]

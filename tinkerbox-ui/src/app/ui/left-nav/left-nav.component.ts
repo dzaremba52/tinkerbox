@@ -12,14 +12,14 @@ import {SelectItem} from 'primeng/api';
 export class LeftNavComponent implements OnInit {
   parts : Part [] = [];
   groups : SelectItem[] = [];
-  selectedGroup: string;
+  selectedGroup: SelectItem;
   selectdPart: Part;
   constructor(private connect : ConnectorService, private catalog : PartCatalogService) { 
     this.groups = [
       {label: 'Girder and Panel', value : 'GAP'},
       {label: 'Rolling Ball Structures', value : 'RBS'},
-      {label: 'Railroad Tracks', value : 'GAP'},
-      {label: 'Girder and Panel', value : 'GAP'}
+      {label: 'Railroad Tracks', value : 'TRACKS'},
+      {label: 'Welded Kinetic', value : 'WK'}
  
     ];
   }
@@ -49,5 +49,9 @@ export class LeftNavComponent implements OnInit {
     }
     this.connect.setSelectedPart(this.selectdPart);
     console.log('click',this.selectdPart);
+  }
+
+  changeGroup(event) {
+    console.log('group changed',this.selectedGroup);
   }
 }

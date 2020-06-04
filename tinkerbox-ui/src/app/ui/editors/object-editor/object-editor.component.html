@@ -1,0 +1,18 @@
+<p-dialog header="Edit Object" [(visible)]="display">
+    <div>
+        <p-colorPicker [(ngModel)]="colorHex" (onChange)="onChange($event)"></p-colorPicker>
+        <input type="text" pInputText [(ngModel)]="colorHex"/>
+    </div>
+    <div>
+        Position:
+        <p-inputNumber [(ngModel)]="x" mode="decimal" [minFractionDigits]="2" [maxFractionDigits]="5"></p-inputNumber>
+        <p-inputNumber [(ngModel)]="y" mode="decimal" [minFractionDigits]="2" [maxFractionDigits]="5"></p-inputNumber>
+        <p-inputNumber [(ngModel)]="z" mode="decimal" [minFractionDigits]="2" [maxFractionDigits]="5"></p-inputNumber>
+        </div>
+        <p class="ui-toolbar-group-right">
+                <button pButton type="button" label="Add to Scene" icon="pi pi-cancel" (click)="addToScene()" class="ui-button-success"
+                    style="margin-left: 1.5em;margin-top : 10px"></button>
+                <button pButton type="button" label="Cancel" icon="pi pi-cancel" (click)="cancel()" class="ui-button-success"
+                    style="margin-left: 1.5em"></button>
+            </p>
+</p-dialog>

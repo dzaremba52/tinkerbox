@@ -6,7 +6,13 @@ class Part {
     smallImage : string;  
     type : string;
     size : number;
-}
+    color : string;
+    position : number[] = [0,0,0];
+
+    constructor() {
+        this.position = [0,0,0];
+    }
+};
 
 interface Catalog {
     Items : [Part];

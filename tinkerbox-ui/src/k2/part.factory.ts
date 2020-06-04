@@ -6,11 +6,13 @@ class PartFactory {
 
     static createPart(part : Part, scene : BABYLON.Scene) : K2.Part {
         let k2part : K2.Part = null;
+        const color = this.getColorFromHex(part.color);
         if (part.type == 'COLUMN') {
-            k2part = new K2.Column('c1', new BABYLON.Color3(1.0, 1.0, 0.2), scene, part.size);
+            k2part = new K2.Column('c1', color, scene, part.size);
         } else if (part.type == 'BEAM') {
-            k2part = new K2.Beam('b1', new BABYLON.Color3(.1, 1.0, 1.0), scene, part.size);
+            k2part = new K2.Beam('b1', color, scene, part.size);
         }
+        k2part.mesh.position = new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]);
         return k2part;
     }
     static createPartFromObject(part : Object, scene  : BABYLON.Scene) : K2.Part {
@@ -32,6 +34,14 @@ class PartFactory {
             k2part.mesh.rotation = euler;
        }
         return k2part;
+    }
+
+    static getColorFromHex(hex : string) : BABYLON.Color3 {
+        let r = parseInt(hex.slice(1,3), 16) /255.0;
+        let g = parseInt(hex.slice(3,5), 16) /255.0;
+        let b = parseInt(hex.slice(5,7), 16) /255.0;
+        console.log(r,g,b);
+        return new BABYLON.Color3(r,g,b);
     }
 }
 
