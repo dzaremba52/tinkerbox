@@ -13,7 +13,8 @@ class PartFactory {
             k2part = new K2.Beam('b1', color, scene, part.size);
         }
         k2part.mesh.position = new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]);
-        return k2part;
+        k2part.mesh.rotation = new BABYLON.Vector3(part.rotation[0],part.rotation[1],part.rotation[2]);
+       return k2part;
     }
     static createPartFromObject(part : Object, scene  : BABYLON.Scene) : K2.Part {
         let k2part : K2.Part = null;

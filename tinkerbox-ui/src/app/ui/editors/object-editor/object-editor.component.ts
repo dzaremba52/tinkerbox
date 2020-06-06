@@ -18,6 +18,9 @@ export class ObjectEditorComponent implements OnInit {
   x : number = 0.0;
   y : number = 0.0;
   z : number = 0.0;
+  rx : number = 1.0;
+  ry : number = 2.0;
+  rz : number = 3.0;
   ngOnInit() {
     this.connect.setObjectEditor(this);
   }
@@ -34,6 +37,10 @@ export class ObjectEditorComponent implements OnInit {
     this.part.position[0] = this.x;
     this.part.position[1] = this.y;
     this.part.position[2] = this.z;
+    this.part.rotation = [0,0,0];
+    this.part.rotation[0] = this.rx;
+    this.part.rotation[1] = this.ry;
+    this.part.rotation[2] = this.rz;
     if (this.part != null) {
       console.log(this.part)
       const k2part : K2.Part = PartFactory.createPart(this.part, this.connect.engine.scene);

@@ -8,9 +8,9 @@ class Part {
     size : number;
     color : string;
     position : number[] = [0,0,0];
-
+    rotation : number[] = [0,0,0];
     constructor() {
-        this.position = [0,0,0];
+        
     }
 };
 
