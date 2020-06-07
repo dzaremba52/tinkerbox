@@ -1,7 +1,12 @@
-<p-dialog header="Edit Object" [(visible)]="display">
-    <div>
+<p-dialog class="object-dialog" header="Edit Object" [(visible)]="display">
+    <div class="color-picker">
         <p-colorPicker [(ngModel)]="colorHex" (onChange)="onChange($event)"></p-colorPicker>
         <input type="text" pInputText [(ngModel)]="colorHex"/>
+    </div>
+    <div>
+        Size:
+        <p-inputNumber [(ngModel)]="size" mode="decimal" [minFractionDigits]="2" [maxFractionDigits]="5"></p-inputNumber>
+  
     </div>
     <div>
         Position:

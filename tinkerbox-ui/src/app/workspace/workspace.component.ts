@@ -27,7 +27,7 @@ export class WorkspaceComponent implements OnInit {
   onDrop(event) {
     console.log('drop',this);
     this.connect.objectEditor.display = true;
-    this.connect.objectEditor.part = this.connect.getSelectedPart();
+    this.connect.objectEditor.setPart(this.connect.getSelectedPart());
     event.preventDefault();   
     
    

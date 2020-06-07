@@ -1,3 +1,6 @@
-.edit-dialog {
-    
+.object-dialog {
+    height: 300px;
+}
+.color-picker {
+    height: 200px;
 }
