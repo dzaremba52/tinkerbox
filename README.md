@@ -42,7 +42,7 @@ npm start
 ```
 
 # QuickStart
-##Just to work on the UI
+## Just to work on the UI
 If you are just doing work on the UI then you can run the DB and Service components in docker, using docker-compose.
 Follow these two steps
 
