@@ -40,9 +40,37 @@ To start to UI cd to the ui dictory and start the ui
 cd ~/tinkerbox/tinkerbox-ui
 npm start
 ```
-#### Docker-compose
+
+# QuickStart
+##Just to work on the UI
+If you are just doing work on the UI then you can run the DB and Service components in docker, using docker-compose.
+Follow these two steps
+
+##### 1. Docker-compose
 To start the part-service and dynamodb containers:
 ```
 cd ~/tinkerbox
-docker-compose
+docker-compose up
 ```
+##### 2. Start the UI
+To start the UI, 
+```
+cd ~/tinkerbox/tinkerbox-ui
+sudo npm start
+```
+### Working on multiple components
+If you are working on multiple components, then they must be started seperately
+##### 1. Start the DynamoDB
+To star the dynamo DB by itself
+```
+cd ~/tinkerbox/dynamo-db
+docker-compose -f just-dynamo-docker-compose.yml up
+```
+##### 2. Start the part service
+To start the part service separately
+```
+cd ~.tinkerbox/part-service
+npm-start
+```
+##### 3. Start the UI as above
+
