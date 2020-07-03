@@ -20,6 +20,7 @@ parts.forEach((part => {
             "description": part.description,
             "type" : part.type,
             "size" : part.size,
+            "radius" : part.radius,
 	    "smallImage" : part.smallImage
         }
     };

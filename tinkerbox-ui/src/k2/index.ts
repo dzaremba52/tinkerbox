@@ -12,5 +12,5 @@ export * from './basic/CubeConnector6';
 export * from './basic/connect6';
 export * from './gap/beam';
 export * from './gap/column';
-
+export * from './metal/metalrod';
 
