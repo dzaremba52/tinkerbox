@@ -46,23 +46,32 @@
  },
  { 
   "partId" : "105",
-  "name" : "Rod 3/16",
-  "group" : "WK",
-  "type" : "METAL_ROD",
-  "description" : "A wall panel",
-  "size": 6,
-  "radius" : 0.1875,
-"smallImage" : "rod-small.png"
-}
-, { 
-  "partId" : "106",
   "name" : "Rod 1/16",
   "group" : "WK",
   "type" : "METAL_ROD",
   "description" : "A wall panel",
   "size": 6,
-  "radius" : 0.0625,
-"smallImage" : "rod-small.png"
+  "radius" : 0.1875,
+"smallImage" : "rod-1-16.png"
 }
-
+, { 
+  "partId" : "106",
+  "name" : "Rod 3/16",
+  "group" : "WK",
+  "type" : "METAL_ROD",
+  "description" : "A wall panel",
+  "size": 6,
+  "radius" : 0.0625,
+"smallImage" : "rod-3-16.png"
+}
+, { 
+  "partId" : "107",
+  "name" : "Rod 1/8",
+  "group" : "WK",
+  "type" : "METAL_ROD",
+  "description" : "A wall panel",
+  "size": 6,
+  "radius" : 0.125,
+"smallImage" : "rod-1-8.png"
+}
 ]
