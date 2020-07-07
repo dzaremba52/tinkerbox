@@ -12,6 +12,9 @@ class MetalRod extends Part {
     let color = new BABYLON.Color3(0.75,0.75,0.75);
         // @ts-ignore
     this.mesh = BABYLON.Mesh.CreateCylinder(n, l, r, r);
+    this.size = l;
+    this.radius = r;
+    this.color = color;
     const material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
     material.specularColor = color;

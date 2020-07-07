@@ -35,7 +35,11 @@ class PartFactory {
             k2part = new K2.Beam(part['name'], bcolor, scene, part['size']);
             k2part.mesh.position = position;
             k2part.mesh.rotation = euler;
-       }
+       } else if (part['type'] == 'METAL_ROD') {
+            k2part = new K2.MetalRod('r1',part['size'], part['radius'],scene);
+            k2part.mesh.position = position;
+            k2part.mesh.rotation = euler;
+    }
         return k2part;
     }
 

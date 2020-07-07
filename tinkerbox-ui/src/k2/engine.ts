@@ -112,6 +112,7 @@ class Engine {
       jp['euler'] = p.mesh.rotation;
       jp['rotation'] = p.mesh.rotationQuaternion;
       jp['size'] = p.getSize();
+      jp['radius'] = p.radius;
       jp['color'] = p.color;
       parts.push(jp);
      // parts.push({'type':PartType[p.type], "name":p.name})
