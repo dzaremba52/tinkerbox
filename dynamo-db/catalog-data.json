@@ -73,5 +73,15 @@
   "size": 6,
   "radius" : 0.125,
 "smallImage" : "rod-1-8.png"
+},
+{ 
+  "partId" : "108",
+  "name" : "Black Pipe 3/4",
+  "group" : "WK",
+  "type" : "BlackPipe",
+  "description" : "A wall panel",
+  "size": 6,
+  "radius" : 0.75,
+"smallImage" : "blackpipe-3-4.png"
 }
 ]
