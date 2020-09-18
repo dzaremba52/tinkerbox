@@ -13,6 +13,7 @@ class Part {
   constructor(n: string, t: PartType) {
     this.name = n;
     this.type = t;
+    this.dimension = [0,0,0];
   }
 
   onSelectStart() {
