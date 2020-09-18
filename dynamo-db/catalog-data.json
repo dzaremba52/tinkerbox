@@ -83,5 +83,14 @@
   "size": 6,
   "radius" : 0.75,
 "smallImage" : "blackpipe-3-4.png"
+},
+{ 
+  "partId" : "301",
+  "name" : "Angle Iron 1/2 x 72",
+  "group" : "METAL",
+  "type" : "ANGLE_IRON",
+  "description" : "Angle Iron",
+  "dimension": [1.5, 0.75, 12],
+  "smallImage" : "angle-iron-1-1-2.png"
 }
 ]

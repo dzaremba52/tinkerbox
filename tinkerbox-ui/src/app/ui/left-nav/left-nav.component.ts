@@ -19,7 +19,8 @@ export class LeftNavComponent implements OnInit {
       {label: 'Girder and Panel', value : 'GAP'},
       {label: 'Rolling Ball Structures', value : 'RBS'},
       {label: 'Railroad Tracks', value : 'TRACKS'},
-      {label: 'Welded Kinetic', value : 'WK'}
+      {label: 'Welded Kinetic', value : 'WK'},
+      {label: 'Metal Stock', value : "METAL"}
 
     ];
   }

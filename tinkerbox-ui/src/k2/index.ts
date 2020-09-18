@@ -13,4 +13,4 @@ export * from './basic/connect6';
 export * from './gap/beam';
 export * from './gap/column';
 export * from './metal/metalrod';
-
+export * from './metal/angleiron';

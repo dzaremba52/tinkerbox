@@ -10,7 +10,7 @@ class Beam extends Part {
   points: ColumnConnect[] = [];
   constructor(n: string,  color: BABYLON.Color3, scene: BABYLON.Scene, width : number = 2.7) {
     super(n, PartType.BEAM);
-    this.size = width;
+    this.dimension[0] = width;
     this.color = color;
     const w = width;
     const d = 0.26;

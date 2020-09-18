@@ -8,9 +8,8 @@ class Part {
   name: string;
   type: PartType;
   mesh: BABYLON.Mesh;
-  size: number;
-  radius : number;
   color: BABYLON.Color3;
+  dimension : number[];
   constructor(n: string, t: PartType) {
     this.name = n;
     this.type = t;
@@ -30,7 +29,7 @@ class Part {
     }
   }
   getSize() : number {
-    return this.size;
+    return this.dimension[0];
   }
 }
 
@@ -43,6 +42,7 @@ enum PartType {
   BEAM,
   COLUMN,
   METAL_ROD,
-  GEAR_WITH_CRANK
+  GEAR_WITH_CRANK,
+  ANGLE_IRON
 }
 export {Part, PartType};

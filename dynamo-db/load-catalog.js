@@ -21,6 +21,7 @@ parts.forEach((part => {
             "type" : part.type,
             "size" : part.size,
             "radius" : part.radius,
+            "dimension" : part.dimension,
 	    "smallImage" : part.smallImage
         }
     };

@@ -7,6 +7,7 @@ class Part {
     type : string;
     size : number;
     radius: number;
+    dimension : number[];
     color : string;
     position : number[] = [0,0,0];
     rotation : number[] = [0,0,0];
