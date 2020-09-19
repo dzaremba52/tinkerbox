@@ -86,7 +86,7 @@
   "group" : "METAL",
   "type" : "ANGLE_IRON",
   "description" : "Angle Iron",
-  "dimension": [1.5, 0.75, 12],
+  "dimension": [1.5, 0.125, 36],
   "smallImage" : "angle-iron-1-1-2.png"
 }
 ]
