@@ -5,8 +5,6 @@ class Part {
     group: string;
     smallImage : string;  
     type : string;
-    size : number;
-    radius: number;
     dimension : number[];
     color : string;
     position : number[] = [0,0,0];

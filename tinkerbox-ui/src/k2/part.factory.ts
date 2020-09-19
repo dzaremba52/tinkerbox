@@ -8,11 +8,11 @@ class PartFactory {
         let k2part : K2.Part = null;
         const color = this.getColorFromHex(part.color);
         if (part.type == 'COLUMN') {
-            k2part = new K2.Column('c1', color, scene, part.size);
+            k2part = new K2.Column('c1', color, scene, part.dimension[0]);
         } else if (part.type == 'BEAM') {
-            k2part = new K2.Beam('b1', color, scene, part.size);
+            k2part = new K2.Beam('b1', color, scene, part.dimension[0]);
         } else if (part.type == 'METAL_ROD') {
-            k2part = new K2.MetalRod('r1',part.size, part.radius,scene);
+            k2part = new K2.MetalRod('r1',part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'ANGLE_IRON') {
             k2part = new K2.AngleIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
         }      
