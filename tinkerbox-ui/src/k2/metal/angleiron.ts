@@ -8,11 +8,13 @@ import * as BABYLON from 'babylonjs';
 class AngleIron extends Part {
   mesh2: BABYLON.Mesh;
   constructor(n: string, w: number, h: number, d: number, scene: BABYLON.Scene) {
-    super(n, PartType.METAL_ROD);
+    super(n, PartType.ANGLE_IRON);
    // color.toArray
     let color = new BABYLON.Color3(0.75,0.75,0.75);
     console.log("AngleIron",w,h,d);
-        
+    this.dimension[0] = w;
+    this.dimension[1] = h;
+    this.dimension[2] = d;       
     this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: h, width: w, depth: d});
   
     this.color = color;

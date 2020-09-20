@@ -7,7 +7,7 @@
     "create-catalog": "node create-catalog.js",
     "load-catalog": "node load-catalog.js",
     "create-machines": "node create-machines.js",
-    "load-machines" : "node load-machines.js"
+    "load-machines": "node load-machines.js"
   },
   "dependencies": {
     "aws-sdk": "^2.642.0",
@@ -16,6 +16,7 @@
     "express": "~4.16.1",
     "http-errors": "~1.6.3",
     "jade": "~1.11.0",
-    "morgan": "~1.9.1"
+    "morgan": "~1.9.1",
+    "prompt": "^1.0.0"
   }
 }

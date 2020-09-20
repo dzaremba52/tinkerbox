@@ -25,23 +25,30 @@ class PartFactory {
         const position = part['position'];
         const euler = part['euler'];
         const color = part['color'];
-        const bcolor = new BABYLON.Color3(color.r, color.g, color.b);
+        const bcolor = null;
+        if (color != null) {
+            const bcolor = new BABYLON.Color3(color.r, color.g, color.b);
+        }
         console.log("create part euler, position",euler, position);
       //  console.log('part type',part['type'], part["'type'"]);
         if (part['type'] == 'COLUMN') {
-            k2part = new K2.Column(part['name'], bcolor, scene, part['size']);
+            k2part = new K2.Column(part['name'], bcolor, scene, part['dimension'][0]);
             k2part.mesh.position = position;
             k2part.mesh.rotation = euler;
 
         } else if (part['type'] == 'BEAM') {
-            k2part = new K2.Beam(part['name'], bcolor, scene, part['size']);
+            k2part = new K2.Beam(part['name'], bcolor, scene, part['dimension'][0]);
             k2part.mesh.position = position;
             k2part.mesh.rotation = euler;
        } else if (part['type'] == 'METAL_ROD') {
-            k2part = new K2.MetalRod('r1',part['size'], part['radius'],scene);
+            k2part = new K2.MetalRod('r1',part['dimension'][0], part['dimension'][1],scene);
             k2part.mesh.position = position;
             k2part.mesh.rotation = euler;
-    }
+    } else if (part['type'] == 'ANGLE_IRON') {
+        k2part = new K2.AngleIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        k2part.mesh.position = position;
+        k2part.mesh.rotation = euler;
+}
         return k2part;
     }
 

@@ -105,13 +105,13 @@ class Engine {
   getMachineJSON(user : String, machineName : String) : Object {
     let parts  = [];
     this.parts.forEach((p) => {
+      console.log("part ",p);
       let jp = {};
       jp['type'] = PartType[p.type];
       jp['name'] = p.name;
       jp['position'] = p.mesh.position;
       jp['euler'] = p.mesh.rotation;
       jp['rotation'] = p.mesh.rotationQuaternion;
-      jp['size'] = p.getSize();
       jp['dimension'] = p.dimension;
       jp['color'] = p.color;
       parts.push(jp);
