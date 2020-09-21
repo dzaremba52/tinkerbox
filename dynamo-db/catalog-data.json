@@ -47,7 +47,7 @@
  { 
   "partId" : "105",
   "name" : "Rod 1/16",
-  "group" : "WK",
+  "group" : "METAL",
   "type" : "METAL_ROD",
   "description" : "A wall panel",
   "dimension" : [6, 0.1875,0],
@@ -56,7 +56,7 @@
 , { 
   "partId" : "106",
   "name" : "Rod 3/16",
-  "group" : "WK",
+  "group" : "METAL",
   "type" : "METAL_ROD",
   "description" : "A wall panel",
   "dimension" : [6, 0.0625,0],
@@ -65,7 +65,7 @@
 , { 
   "partId" : "107",
   "name" : "Rod 1/8",
-  "group" : "WK",
+  "group" : "METAL",
   "type" : "METAL_ROD",
   "description" : "A wall panel",
   "dimension" : [6, 0.125,0],
@@ -74,7 +74,7 @@
 { 
   "partId" : "108",
   "name" : "Black Pipe 3/4",
-  "group" : "WK",
+  "group" : "METAL",
   "type" : "BlackPipe",
   "description" : "A wall panel",
   "dimension" : [6, 0.75,0],
@@ -88,5 +88,14 @@
   "description" : "Angle Iron",
   "dimension": [1.5, 0.125, 36],
   "smallImage" : "angle-iron-1-1-2.png"
+},
+{ 
+  "partId" : "401",
+  "name" : "Sprocket 1/2 40",
+  "group" : "GEARS",
+  "type" : "ANGLE_IRON",
+  "description" : "Angle Iron",
+  "dimension": [1.5, 0.125, 36],
+  "smallImage" : "sprocket.png"
 }
 ]
