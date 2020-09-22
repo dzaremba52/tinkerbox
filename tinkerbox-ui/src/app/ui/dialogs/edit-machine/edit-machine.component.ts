@@ -24,21 +24,19 @@ export class EditMachineComponent implements OnInit {
   }
   showDialog() {
     this.display = true;
-
-    let parts = this.connect.getEngine().getMachineJSON(this.state.userId, this.state.machineName)['parts'];
-    this.machineText = "";
-  //  console.log(parts);
-    for (let i = 0; i < parts.length; i++) {
-      this.machineText = this.machineText.concat(JSON.stringify(parts[i]) + "\n");
-    //  console.log(i, parts[i]);
-    }
+    let m = this.connect.getEngine().getMachineJSON(this.state.userId, this.state.machineName);
+    this.machineText = JSON.stringify(m); 
   }
 
   renderMachine() {
     console.log(this.addToCurrent);
+    let machine = JSON.parse(this.machineText);
+
     if (!this.addToCurrent) {
       this.connect.getEngine().newMachine();
     }
+    this.connect.getEngine().loadMachineFromJSON(machine);
+    /*
     let rows = this.machineText.split("\n");
     console.log(rows.length, rows);
     const engine : Engine = this.connect.getEngine();
@@ -49,6 +47,7 @@ export class EditMachineComponent implements OnInit {
       engine.addPart(k2part);
 
     }
+    */
     this.display = false;
   }
   cancel() {
