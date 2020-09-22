@@ -27,9 +27,9 @@ class PartFactory {
         const position = part['position'];
         const euler = part['euler'];
         const color = part['color'];
-        const bcolor = null;
+        let bcolor = null;
         if (color != null) {
-            const bcolor = new BABYLON.Color3(color.r, color.g, color.b);
+            bcolor = new BABYLON.Color3(color.r, color.g, color.b);
         }
         console.log("create part euler, position",euler, position);
       //  console.log('part type',part['type'], part["'type'"]);
@@ -46,11 +46,15 @@ class PartFactory {
             k2part = new K2.MetalRod('r1',part['dimension'][0], part['dimension'][1],scene);
             k2part.mesh.position = position;
             k2part.mesh.rotation = euler;
-    } else if (part['type'] == 'ANGLE_IRON') {
-        k2part = new K2.AngleIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
-        k2part.mesh.position = position;
-        k2part.mesh.rotation = euler;
-}
+        } else if (part['type'] == 'ANGLE_IRON') {
+            k2part = new K2.AngleIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part.mesh.position = position;
+            k2part.mesh.rotation = euler;
+        } else if (part['type'] == 'SPROCKET') {
+            k2part = new K2.Sprocket('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part.mesh.position = position;
+            k2part.mesh.rotation = euler;
+        }
         return k2part;
     }
 

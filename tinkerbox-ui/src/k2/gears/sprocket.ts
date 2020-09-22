@@ -9,6 +9,10 @@ class Sprocket extends Part {
   constructor(n: string, c: number, r: number, w: number, scene: BABYLON.Scene) {
     super(n, PartType.SPROCKET);
 
+    this.dimension[0] = c;
+    this.dimension[1] = r;
+    this.dimension[2] = w;
+
     let color = new BABYLON.Color3(0.25,0.25,0.25);
     this.color = color;
     const material = new BABYLON.StandardMaterial('Text', scene);
@@ -32,8 +36,8 @@ class Sprocket extends Part {
     let delta = (Math.PI*2)/c;
     let angle = 0;
     for (var i = 0; i < c; i++) {
-      let x = Math.sin(angle)*(r/2.0);
-      let z = Math.cos(angle)*(r/2.0);
+      let x = Math.sin(angle)*(r/2);
+      let z = Math.cos(angle)*(r/2);
       console.log(angle, x, z);
       subDisk.position = new BABYLON.Vector3(x,0,z);
       subCSG = BABYLON.CSG.FromMesh(subDisk);
