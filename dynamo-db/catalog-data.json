@@ -93,9 +93,9 @@
   "partId" : "401",
   "name" : "Sprocket 1/2 40",
   "group" : "GEARS",
-  "type" : "ANGLE_IRON",
-  "description" : "Angle Iron",
-  "dimension": [1.5, 0.125, 36],
+  "type" : "SPROCKET",
+  "description" : "Sprocket",
+  "dimension": [24, 2.3, 0.05],
   "smallImage" : "sprocket.png"
 }
 ]

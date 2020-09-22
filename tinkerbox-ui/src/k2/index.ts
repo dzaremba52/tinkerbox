@@ -14,3 +14,4 @@ export * from './gap/beam';
 export * from './gap/column';
 export * from './metal/metalrod';
 export * from './metal/angleiron';
+export * from './gears/sprocket';
