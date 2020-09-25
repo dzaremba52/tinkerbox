@@ -11,13 +11,20 @@ class PartFactory {
             k2part = new K2.Column('c1', color, scene, part.dimension[0]);
         } else if (part.type == 'BEAM') {
             k2part = new K2.Beam('b1', color, scene, part.dimension[0]);
+        } else if (part.type == 'BASE') {
+            k2part = new K2.Base('b1', part.dimension[0], part.dimension[1], part.dimension[2], scene);
         } else if (part.type == 'METAL_ROD') {
             k2part = new K2.MetalRod('r1',part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'ANGLE_IRON') {
             k2part = new K2.AngleIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'SPROCKET') {
             k2part = new K2.Sprocket('sp1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
-        }    
+        } else if (part.type == 'SHAFT') {
+            k2part = new K2.Shaft('sp1',part.dimension[0], part.dimension[1],scene);
+        } else if (part.type == 'BALLBEARING') {
+            k2part = new K2.Ballbearing('bb1',part.dimension[0], part.dimension[1], part.dimension[2],scene);
+        }   
+   
         k2part.mesh.position = new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]);
         k2part.mesh.rotation = new BABYLON.Vector3(part.rotation[0],part.rotation[1],part.rotation[2]);
        return k2part;
@@ -34,27 +41,24 @@ class PartFactory {
         console.log("create part euler, position",euler, position);
       //  console.log('part type',part['type'], part["'type'"]);
         if (part['type'] == 'COLUMN') {
-            k2part = new K2.Column(part['name'], bcolor, scene, part['dimension'][0]);
-            k2part.mesh.position = position;
-            k2part.mesh.rotation = euler;
-
+            k2part = new K2.Column(part['name'], bcolor, scene, part['dimension'][0]); 
         } else if (part['type'] == 'BEAM') {
             k2part = new K2.Beam(part['name'], bcolor, scene, part['dimension'][0]);
-            k2part.mesh.position = position;
-            k2part.mesh.rotation = euler;
        } else if (part['type'] == 'METAL_ROD') {
             k2part = new K2.MetalRod('r1',part['dimension'][0], part['dimension'][1],scene);
-            k2part.mesh.position = position;
-            k2part.mesh.rotation = euler;
-        } else if (part['type'] == 'ANGLE_IRON') {
+       } else if (part['type'] == 'ANGLE_IRON') {
             k2part = new K2.AngleIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
-            k2part.mesh.position = position;
-            k2part.mesh.rotation = euler;
         } else if (part['type'] == 'SPROCKET') {
             k2part = new K2.Sprocket('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
-            k2part.mesh.position = position;
-            k2part.mesh.rotation = euler;
-        }
+       } else if (part['type'] == 'SHAFT') {
+            k2part = new K2.Shaft('r1',part['dimension'][0], part['dimension'][1], scene);
+        } else if (part['type'] == 'BALLBEARING') {
+            k2part = new K2.Ballbearing('bb1',part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
+        }  else if (part['type'] == 'BASE') {
+            k2part = new K2.Base('bb1',part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
+        }   
+        k2part.mesh.position = position;
+        k2part.mesh.rotation = euler;
         return k2part;
     }
 

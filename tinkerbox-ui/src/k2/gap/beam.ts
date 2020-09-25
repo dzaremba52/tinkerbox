@@ -13,7 +13,7 @@ class Beam extends Part {
     this.dimension[0] = width;
     this.color = color;
     const w = width;
-    const d = 0.26;
+    const d = 0.24;
     const h = 0.25;
     const rh = 0.2;
     const rd = 0.1;

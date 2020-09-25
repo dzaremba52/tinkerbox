@@ -6,7 +6,7 @@
         "type" : "BEAM",
         "description" : "A horizontal bean",
         "dimension" : [7, 0,0],
-  	"smallImage" : "girder-small.png"
+  	"smallImage" : "beam-large.png"
     },
     { 
         "partId" : "02",
@@ -42,8 +42,17 @@
     "type" : "BEAM",
     "description" : "A wall panel",
     "dimension" : [5.2, 0,0],
- "smallImage" : "girder-small.png"
+ "smallImage" : "beam-small.png"
  },
+ { 
+  "partId" : "06",
+  "name" : "Base",
+  "group" : "GAP",
+  "type" : "BASE",
+  "description" : "A base plate",
+  "dimension" : [12, 12,0.125],
+"smallImage" : "base-small.png"
+},
  { 
   "partId" : "105",
   "name" : "Rod 1/16",
@@ -95,7 +104,25 @@
   "group" : "GEARS",
   "type" : "SPROCKET",
   "description" : "Sprocket",
-  "dimension": [24, 2.3, 0.05],
+  "dimension": [24, 6, 0.05],
   "smallImage" : "sprocket.png"
+},
+{ 
+  "partId" : "402",
+  "name" : "Shaft 3/4 3",
+  "group" : "GEARS",
+  "type" : "SHAFT",
+  "description" : "Steel shaft",
+  "dimension": [3, 0.75, 0],
+  "smallImage" : "shaft-3-4.png"
+},
+{ 
+  "partId" : "403",
+  "name" : "Ball Bearing",
+  "group" : "GEARS",
+  "type" : "BALLBEARING",
+  "description" : "Ballbearing",
+  "dimension": [1.5, 0.75, 0.75],
+  "smallImage" : "ballb-2.png"
 }
 ]

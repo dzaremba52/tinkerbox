@@ -49,23 +49,6 @@ class Sprocket extends Part {
     scene.removeMesh(subDisk);
     this.mesh = finalCSG.toMesh('cc', material, scene, true);
     this.mesh.metadata = this;
-   /**
-    let color = new BABYLON.Color3(0.25,0.25,0.25);
-        // @ts-ignore
-    this.mesh = BABYLON.Mesh.CreateCylinder(n, w, r, r);
-    this.dimension[0] = c;
-    this.dimension[1] = r;
-    this.dimension[2] = w;
-    this.color = color;
-    const material = new BABYLON.StandardMaterial('Text', scene);
-    material.backFaceCulling = false;
-    material.specularColor = color;
-    material.ambientColor = color;
-    material.diffuseColor = color;
-    this.mesh.material = material;
-    scene.addMesh(this.mesh);
-
-    **/
 
 
   }

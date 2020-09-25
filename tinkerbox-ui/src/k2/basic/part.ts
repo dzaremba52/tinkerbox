@@ -45,6 +45,8 @@ enum PartType {
   METAL_ROD,
   GEAR_WITH_CRANK,
   ANGLE_IRON,
-  SPROCKET
+  SPROCKET,
+  SHAFT,
+  BALLBEARING
 }
 export {Part, PartType};
