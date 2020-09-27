@@ -30,6 +30,7 @@ import { LoadMachineComponent } from './ui/dialogs/load-machine/load-machine.com
 import { ImportMachineComponent } from './ui/dialogs/import-machine/import-machine/import-machine.component';
 import { EditMachineComponent } from './ui/dialogs/edit-machine/edit-machine.component';
 import { ObjectEditorComponent } from './ui/editors/object-editor/object-editor.component';
+import { ExportMachineComponent } from './ui/dialogs/export-machine/export-machine.component';
 
 @NgModule({
   declarations: [
@@ -39,7 +40,7 @@ import { ObjectEditorComponent } from './ui/editors/object-editor/object-editor.
     UiToolbarComponent,
     NewMachineComponent, 
 
-    LeftNavComponent, SaveMachineComponent, LoadMachineComponent, ImportMachineComponent, EditMachineComponent, ObjectEditorComponent
+    LeftNavComponent, SaveMachineComponent, LoadMachineComponent, ImportMachineComponent, EditMachineComponent, ObjectEditorComponent, ExportMachineComponent
   ],
   imports: [
     BrowserModule,
@@ -62,6 +63,7 @@ import { ObjectEditorComponent } from './ui/editors/object-editor/object-editor.
     InputTextModule,
     InputNumberModule,
     ListboxModule
+   
   ],
   providers: [],
   bootstrap: [AppComponent]

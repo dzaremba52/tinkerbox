@@ -7,6 +7,7 @@ class PartFactory {
     static createPart(part : Part, scene : BABYLON.Scene) : K2.Part {
         let k2part : K2.Part = null;
         const color = this.getColorFromHex(part.color);
+        console.log('partType ',part.type);
         if (part.type == 'COLUMN') {
             k2part = new K2.Column('c1', color, scene, part.dimension[0]);
         } else if (part.type == 'BEAM') {
@@ -17,6 +18,10 @@ class PartFactory {
             k2part = new K2.MetalRod('r1',part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'ANGLE_IRON') {
             k2part = new K2.AngleIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        } else if (part.type == 'BLACK_PIPE') {
+            k2part = new K2.BlackPipe('bp1',part.dimension[0], part.dimension[1],scene);
+        } else if (part.type == 'COPPER_PIPE') {
+            k2part = new K2.CopperPipe('cp1',part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'SPROCKET') {
             k2part = new K2.Sprocket('sp1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'SHAFT') {
@@ -48,6 +53,10 @@ class PartFactory {
             k2part = new K2.MetalRod('r1',part['dimension'][0], part['dimension'][1],scene);
        } else if (part['type'] == 'ANGLE_IRON') {
             k2part = new K2.AngleIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+       } else if (part['type'] == 'BLANK_PIPE') {
+            k2part = new K2.BlackPipe('r1',part['dimension'][0], part['dimension'][1],  scene);
+       }else if (part['type'] == 'COPPER_PIPE') {
+                k2part = new K2.CopperPipe('r1',part['dimension'][0], part['dimension'][1], scene);
         } else if (part['type'] == 'SPROCKET') {
             k2part = new K2.Sprocket('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
        } else if (part['type'] == 'SHAFT') {

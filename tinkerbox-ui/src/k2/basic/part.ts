@@ -47,6 +47,8 @@ enum PartType {
   ANGLE_IRON,
   SPROCKET,
   SHAFT,
-  BALLBEARING
+  BALLBEARING,
+  COPPER_PIPE,
+  BLACK_PIPE
 }
 export {Part, PartType};

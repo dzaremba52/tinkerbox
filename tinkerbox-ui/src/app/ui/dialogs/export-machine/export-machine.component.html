@@ -1,0 +1,11 @@
+<p-dialog class="object-dialog" header="Export Machine" [(visible)]="display">
+
+<span class="ui-float-label bottom-margin">
+    <input id="float-input" type="text" size="30" [(ngModel)]="filename" pInputText> 
+    <label for="float-input"  >Filename: </label>
+</span>
+<p class= "ui-toolbar-group-right">
+     <button  pButton type="button" label="Export" icon="pi pi-cancel" (click)="exportMachine()" class="ui-button-success" style="margin-left: 1.5em;margin-top : 10px"></button>
+     <button  pButton type="button" label="Cancel" icon="pi pi-cancel" (click)="cancel()" class="ui-button-success" style="margin-left: 1.5em"></button>
+</p>
+</p-dialog>

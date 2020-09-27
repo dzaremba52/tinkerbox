@@ -5,6 +5,7 @@ import {Part} from '../domain/Part'
 import { SaveMachineComponent } from '../ui/dialogs/save-machine/save-machine.component';
 import { LoadMachineComponent } from '../ui/dialogs/load-machine/load-machine.component';
 import { EditMachineComponent } from '../ui/dialogs/edit-machine/edit-machine.component';
+import { ExportMachineComponent } from '../ui/dialogs/export-machine/export-machine.component';
 import { ObjectEditorComponent } from '../ui/editors/object-editor/object-editor.component';
 @Injectable({
   providedIn: 'root'
@@ -16,6 +17,7 @@ export class ConnectorService {
   loadDialog : LoadMachineComponent;
   editDialog: EditMachineComponent;
   objectEditor: ObjectEditorComponent;
+  exportDialog: ExportMachineComponent;
   selectedPart: Part;
   constructor() { }
 
@@ -37,6 +39,12 @@ export class ConnectorService {
   }
   getSaveMachineDialog() {
     return this.saveDialog;
+  }
+  setExportMachineDialog(dialog) {
+    this.exportDialog = dialog;
+  }
+  getExportMachineDialog() {
+    return this.exportDialog;
   }
   setLoadMachineDialog(dialog) {
     this.loadDialog = dialog;

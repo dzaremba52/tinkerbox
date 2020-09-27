@@ -23,6 +23,10 @@ export class UiToolbarComponent implements OnInit {
   loadMachine() {
     this.connect.getLoadMachineDialog().showDialog();
   }
+
+  exportMachine() {
+    this.connect.getExportMachineDialog().showDialog();
+  }
   importMachine() {
 
   }

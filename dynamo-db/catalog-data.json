@@ -81,13 +81,22 @@
 "smallImage" : "rod-1-8.png"
 },
 { 
-  "partId" : "108",
+  "partId" : "201",
   "name" : "Black Pipe 3/4",
-  "group" : "METAL",
-  "type" : "BlackPipe",
+  "group" : "PIPE",
+  "type" : "BLACK_PIPE",
   "description" : "A wall panel",
   "dimension" : [6, 0.75,0],
 "smallImage" : "blackpipe-3-4.png"
+},
+{ 
+  "partId" : "202",
+  "name" : "Copper Pipe 3/4",
+  "group" : "PIPE",
+  "type" : "COPPER_PIPE",
+  "description" : "A wall panel",
+  "dimension" : [6, 0.75,0],
+"smallImage" : "copperpipe-3-4.png"
 },
 { 
   "partId" : "301",

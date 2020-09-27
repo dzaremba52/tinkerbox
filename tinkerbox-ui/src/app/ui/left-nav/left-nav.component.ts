@@ -17,7 +17,7 @@ export class LeftNavComponent implements OnInit {
   constructor(private connect : ConnectorService, private catalog : PartCatalogService) {
     this.groups = [
       {label: 'Girder and Panel', value : 'GAP'},
-      {label: 'Rolling Ball Structures', value : 'RBS'},
+      {label: 'Piping', value : 'PIPE'},
       {label: 'Railroad Tracks', value : 'TRACKS'},
       {label: 'Gears and Sprockets', value : 'GEARS'},
       {label: 'Metal Stock', value : "METAL"}

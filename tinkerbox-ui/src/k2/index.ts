@@ -18,3 +18,5 @@ export * from './metal/angleiron';
 export * from './gears/sprocket';
 export * from './gears/shaft';
 export * from './gears/ballbearing';
+export * from './pipes/blackpipe';
+export * from './pipes/copperpipe';

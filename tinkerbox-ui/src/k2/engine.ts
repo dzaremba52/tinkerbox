@@ -9,7 +9,7 @@ import {Beam} from './gap/beam';
 import {Column} from './gap/column';
 import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
 import { PartFactory } from './part.factory';
-
+import {CreateSTL} from './STLExport'; 
 /**
  * Green River Software
  * don
@@ -80,15 +80,18 @@ class Engine {
   }
 
   createGAP(scene) {
+    const cube = new Rod("c1",4,0.5,new BABYLON.Color3(1, 0.0, 1.0), scene);
+    this.addPart(cube);
+    /** 
     const beam1 = new Beam('b1', new BABYLON.Color3(.1, 0.0, 1.0), scene);
     beam1.mesh.position.z = -2;
     beam1.mesh.addRotation(Math.PI/2,0,0);
     this.addPart(beam1);
-   // this.parts.push(beam1);
+ 
     const col1 = new Column('c1', new BABYLON.Color3(1.0, 0.0, 0.2), scene);
     col1.mesh.position .z = col1.mesh.position.z - 2;
     this.addPart(col1);
-   // this.parts.push(col1);
+    */
   }
 
   addPart(part : Part) {
@@ -198,6 +201,14 @@ class Engine {
        plane.isPickable = false;
        return plane;
 
+     }
+
+     getMachineSTL(name : String) : string {
+       let meshes: BABYLON.Mesh[] = [];
+       this.parts.forEach((p) => {
+         meshes.push(p.mesh);
+       });
+       return CreateSTL.exportSTL(name, meshes);
      }
 
 }
