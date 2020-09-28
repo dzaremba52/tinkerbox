@@ -8,27 +8,42 @@ import * as BABYLON from 'babylonjs';
 class CopperPipe extends Part {
   constructor(n: string, l: number, r: number,  scene: BABYLON.Scene) {
     super(n, PartType.COPPER_PIPE);
-   // color.toArray
-    let color = new BABYLON.Color3(0.72,0.45,0.20);
-        // @ts-ignore
-    this.mesh = BABYLON.Mesh.CreateCylinder(n, l, r, r);
-    this.dimension[0] = l;
-    this.dimension[1] = r;
-    this.color = color;
-    const material = new BABYLON.StandardMaterial('Text', scene);
-    material.backFaceCulling = false;
-    material.specularColor = color;
-    material.ambientColor = color;
-    material.diffuseColor = color;
+    
+   this.dimension[0] = l;
+   this.dimension[1] = r;
+   let color = new BABYLON.Color3(0.72,0.45,0.20);
+   this.color = color;
+   const material = new BABYLON.StandardMaterial('Text', scene);
+   material.backFaceCulling = false;
+   material.specularColor = color;
+   material.ambientColor = color;
+   material.diffuseColor = color;
+   
+
+   let curve = this.curvePoints(10, 50);
+   this.mesh = BABYLON.Mesh.CreateTube("tube", curve, 2, 30, this.radiusFunction, 0, scene, false, BABYLON.Mesh.FRONTSIDE);
     this.mesh.material = material;
     scene.addMesh(this.mesh);
     this.mesh.metadata = this;
-    const path = [];
-    path.push(this.mesh.position);
-    path.push(this.mesh.up);
-    const lmesh = BABYLON.Mesh.CreateLines('lines', path, scene, true);
-    lmesh.material = material;
-    this.mesh.addChild(lmesh);
+
   }
+
+  curvePoints(l : number, t : number) {
+    var path = [];
+    var step = l / t;
+    var a = 5;
+    for (var i = -l/4; i < l/4; i += step ) {
+       var t = i  / Math.PI * 4;
+       var x =   Math.cos(t) + i;
+       path.push(new BABYLON.Vector3(x, 0, 0 ));
+    }
+    return path;
+ };
+  radiusFunction(i : number, distance : number) {
+  var t = i / Math.PI * 4 / 6;
+  var radius =  Math.cos(t) + i / 15;
+  return radius;
+  };
+
 }
 export {CopperPipe};

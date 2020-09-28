@@ -80,8 +80,8 @@ class Engine {
   }
 
   createGAP(scene) {
-    const cube = new Rod("c1",4,0.5,new BABYLON.Color3(1, 0.0, 1.0), scene);
-    this.addPart(cube);
+   // const cube = new Rod("c1",4,0.5,new BABYLON.Color3(1, 0.0, 1.0), scene);
+   // this.addPart(cube);
     /** 
     const beam1 = new Beam('b1', new BABYLON.Color3(.1, 0.0, 1.0), scene);
     beam1.mesh.position.z = -2;
