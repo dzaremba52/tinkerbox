@@ -22,11 +22,11 @@ class Sprocket extends Part {
     material.diffuseColor = color;
 
     // Create the base shape and base CSG
-    let base = BABYLON.MeshBuilder.CreateCylinder(n, { height: w, diameter: r, tessellation: 52});
+    let base = BABYLON.MeshBuilder.CreateCylinder(n, { height: w, diameter: r, tessellation: 36});
     let finalCSG = BABYLON.CSG.FromMesh(base);
 
     // Create the subtract shape
-    let subDisk = BABYLON.MeshBuilder.CreateCylinder('a', { height: w, diameter: r/10, tessellation: 12});
+    let subDisk = BABYLON.MeshBuilder.CreateCylinder('a', { height: w, diameter: r/22, tessellation: 12});
     let subCSG = BABYLON.CSG.FromMesh(subDisk);
 
     // Make center hole

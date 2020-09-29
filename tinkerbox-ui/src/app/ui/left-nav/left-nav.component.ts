@@ -12,7 +12,7 @@ import {SelectItem} from 'primeng/api';
 export class LeftNavComponent implements OnInit {
   parts : Part [] = [];
   groups : SelectItem[] = [];
-  selectedGroup: string = "GEARS";
+  selectedGroup: string = "PIPE";
   selectedPart: Part;
   constructor(private connect : ConnectorService, private catalog : PartCatalogService) {
     this.groups = [

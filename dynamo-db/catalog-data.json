@@ -82,7 +82,7 @@
 },
 { 
   "partId" : "201",
-  "name" : "Black Pipe 3/4",
+  "name" : "Black Pipe",
   "group" : "PIPE",
   "type" : "BLACK_PIPE",
   "description" : "A wall panel",
@@ -91,7 +91,7 @@
 },
 { 
   "partId" : "202",
-  "name" : "Copper Pipe 3/4",
+  "name" : "Copper Pipe",
   "group" : "PIPE",
   "type" : "COPPER_PIPE",
   "description" : "A wall panel",
@@ -99,7 +99,24 @@
 "smallImage" : "copperpipe-3-4.png"
 },
 { 
-  "partId" : "301",
+  "partId" : "203",
+  "name" : "Copper Elbow",
+  "group" : "PIPE",
+  "type" : "COPPER_ELBOW",
+  "description" : "A wall panel",
+  "dimension" : [1, 0.75,0],
+"smallImage" : "copper-elbow.png"
+},{ 
+  "partId" : "204",
+  "name" : "Copper T Joint",
+  "group" : "PIPE",
+  "type" : "COPPER_TEE",
+  "description" : "A wall panel",
+  "dimension" : [2.425, 0.75,0.75],
+"smallImage" : "copper-tee.png"
+},
+{ 
+  "partId" : "108",
   "name" : "Angle Iron 1/2 x 72",
   "group" : "METAL",
   "type" : "ANGLE_IRON",
@@ -108,12 +125,21 @@
   "smallImage" : "angle-iron-1-1-2.png"
 },
 { 
+  "partId" : "109",
+  "name" : "Flat Iron",
+  "group" : "METAL",
+  "type" : "FLAT_IRON",
+  "description" : "Angle Iron",
+  "dimension": [1.5, 0.125, 36],
+  "smallImage" : "flat-iron.png"
+},
+{ 
   "partId" : "401",
   "name" : "Sprocket 1/2 40",
   "group" : "GEARS",
   "type" : "SPROCKET",
   "description" : "Sprocket",
-  "dimension": [24, 6, 0.05],
+  "dimension": [45, 7.45, 0.05],
   "smallImage" : "sprocket.png"
 },
 { 
