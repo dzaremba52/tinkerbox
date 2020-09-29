@@ -19,9 +19,18 @@ class CopperPipe extends Part {
    material.ambientColor = color;
    material.diffuseColor = color;
    
+   var path = [
+    new BABYLON.Vector3(5.0, 0, 0.0),
+ //	new BABYLON.Vector3(0, 1, 0.1),
+   new BABYLON.Vector3(-4.0, 6, 0.2)
+];
+var tube = BABYLON.MeshBuilder
+.CreateTube("tube", {path: path, radius: 0.5, 
+sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: true}, scene);
+this.mesh = tube;
 
-   let curve = this.curvePoints(10, 50);
-   this.mesh = BABYLON.Mesh.CreateTube("tube", curve, 2, 30, this.radiusFunction, 0, scene, false, BABYLON.Mesh.FRONTSIDE);
+ //  let curve = this.curvePoints(10, 50);
+ //  this.mesh = BABYLON.Mesh.CreateTube("tube", curve, 2, 30, this.radiusFunction, 0, scene, false, BABYLON.Mesh.FRONTSIDE);
     this.mesh.material = material;
     scene.addMesh(this.mesh);
     this.mesh.metadata = this;
@@ -42,7 +51,8 @@ class CopperPipe extends Part {
   radiusFunction(i : number, distance : number) {
   var t = i / Math.PI * 4 / 6;
   var radius =  Math.cos(t) + i / 15;
-  return radius;
+  //return radius;
+  return 0.2;
   };
 
 }
