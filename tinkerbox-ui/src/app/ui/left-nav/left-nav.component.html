@@ -1,4 +1,4 @@
-<p-scrollPanel   [style]="{width: '280px', height: '100%'}">
+<p-scrollPanel   [style]="{width: '280px', height: '100%'}"  >
      <p-dropdown   [style]="{margin: '20px'}" [options]="groups" (onChange)="changeGroup($event)" [(ngModel)]="selectedGroup"></p-dropdown>
  
     <div class="parts-item" *ngFor="let part of parts; let i = index"> 

@@ -23,6 +23,7 @@ class Engine {
   selected: Part = null;
   planeRotation: BABYLON.PlaneRotationGizmo;
   parts: Part[] = [];
+  camera : BABYLON.Camera;
   constructor(canvas){//: HTMLCanvasElement) {
     this.canvas = canvas;
     this.engine = new BABYLON.Engine(this.canvas, true);
@@ -65,11 +66,20 @@ class Engine {
   createScene() {
     // tslint:disable-next-line:prefer-const
     let scene: BABYLON.Scene = new BABYLON.Scene(this.engine);
-    const camera = new BABYLON.ArcRotateCamera('Camera', Math.PI / 2, Math.PI / 2, 4, new BABYLON.Vector3(0, 0, 0), scene);
+
+    var camera = new BABYLON.ArcRotateCamera('Camera', Math.PI / 2, Math.PI / 2, 4, new BABYLON.Vector3(0, 0, 0), scene);
     camera.speed = 0.1;
     // const camera = new BABYLON.ArcRotateCamera('Camera', 0, 0, 10, new BABYLON.Vector3(0, 0, 0), scene);
-    camera.attachControl(this.canvas, true);
+  //  camera.attachControl(this.canvas, true);
+ 
 
+
+    var camera2 = new BABYLON.UniversalCamera("UniversalCamera", new BABYLON.Vector3(0, 0, 10), scene);
+    camera2.setTarget(BABYLON.Vector3.Zero());
+
+ 
+    camera.attachControl(this.canvas, true);
+    this.camera = camera;
     // Add lights to the scene
     const light1 = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(1, 1, 0), scene);
     const light2 = new BABYLON.PointLight('light2', new BABYLON.Vector3(0, 1, -1), scene);
@@ -79,6 +89,16 @@ class Engine {
     return scene;
   }
 
+  setCameraPosition(p : BABYLON.Vector3) {
+    this.camera.position = p;
+  }
+  setCameraDirection(p : BABYLON.Vector3) {
+    let targetCamera = <BABYLON.TargetCamera>this.camera;
+    targetCamera.cameraDirection = p;
+  }
+  getCamera() {
+    return this.camera;
+  }
   createGAP(scene) {
    // const cube = new Rod("c1",4,0.5,new BABYLON.Color3(1, 0.0, 1.0), scene);
    // this.addPart(cube);

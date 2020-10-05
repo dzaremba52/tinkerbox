@@ -22,7 +22,7 @@ class Sprocket extends Part {
     material.diffuseColor = color;
 
     // Create the base shape and base CSG
-    let base = BABYLON.MeshBuilder.CreateCylinder(n, { height: w, diameter: r, tessellation: 36});
+    let base = BABYLON.MeshBuilder.CreateCylinder(n, { height: w, diameter: r, tessellation: 12});
     let finalCSG = BABYLON.CSG.FromMesh(base);
 
     // Create the subtract shape
@@ -38,7 +38,6 @@ class Sprocket extends Part {
     for (var i = 0; i < c; i++) {
       let x = Math.sin(angle)*(r/2);
       let z = Math.cos(angle)*(r/2);
-      console.log(angle, x, z);
       subDisk.position = new BABYLON.Vector3(x,0,z);
       subCSG = BABYLON.CSG.FromMesh(subDisk);
       finalCSG = finalCSG.subtract(subCSG);

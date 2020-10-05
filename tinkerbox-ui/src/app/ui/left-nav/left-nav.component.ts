@@ -14,6 +14,7 @@ export class LeftNavComponent implements OnInit {
   groups : SelectItem[] = [];
   selectedGroup: string = "PIPE";
   selectedPart: Part;
+  display : boolean = false;
   constructor(private connect : ConnectorService, private catalog : PartCatalogService) {
     this.groups = [
       {label: 'Girder and Panel', value : 'GAP'},

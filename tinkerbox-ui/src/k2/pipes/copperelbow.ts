@@ -21,10 +21,10 @@ class CopperElbow extends Part {
    
    var path = [
       new BABYLON.Vector3(l, 0, 0.0),
-      new BABYLON.Vector3(l, 0.1, 0.0),
-      new BABYLON.Vector3(l- (l/8),l/8, 0.0),
-      new BABYLON.Vector3(l - (l/4),l/4, 0.0),
-      new BABYLON.Vector3(l/8,l - (l/8), 0.0),
+     new BABYLON.Vector3(0, 0, 0.0),
+  //    new BABYLON.Vector3(l- (l/8),l/8, 0.0),
+   //   new BABYLON.Vector3(l - (l/4),l/4, 0.0),
+    //  new BABYLON.Vector3(l/8,l - (l/8), 0.0),
       new BABYLON.Vector3(0,l, 0.0)
     ];
     var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: r/2, 

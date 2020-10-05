@@ -1,0 +1,18 @@
+<p-dialog class="object-dialog" header="Camera Control" [(visible)]="display">
+
+    <div>
+        Position:
+        <p-slider [(ngModel)]="posx" [min]="-10" [max]="10" (onChange)="handleChangePosX($event)"></p-slider><br>
+        <p-slider [(ngModel)]="posy" [min]="-10" [max]="10" (onChange)="handleChangePosY($event)"></p-slider><br>
+        <p-slider [(ngModel)]="posz" [min]="-10" [max]="10" (onChange)="handleChangePosZ($event)"></p-slider><br>
+  
+    </div>
+    <div>
+        LookAt:
+        <p-slider [(ngModel)]="lookx" [min]="-2" [max]="2" (onChange)="handleChangeLookX($event)"></p-slider><br>
+        <p-slider [(ngModel)]="looky" [min]="-2" [max]="2" (onChange)="handleChangeLookY($event)"></p-slider><br>
+        <p-slider [(ngModel)]="lookz" [min]="-2" [max]="2" (onChange)="handleChangeLookZ($event)"></p-slider><br>
+        </div>
+ 
+</p-dialog>
+

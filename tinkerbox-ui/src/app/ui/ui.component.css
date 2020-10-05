@@ -34,10 +34,11 @@
    }
    .container .main-body{
     width: 100%;
+    height: 100%;
    }
    .container aside{
      width: 0;
-     height: calc(100vh - 70px);
+    /* height: calc(100vh - 70px); */
      overflow-y: auto;
      float: left;
      transition: all 0.5s;
@@ -45,8 +46,11 @@
    }
    /*Im using hover on body for example, you can use JS to handle click event, */
    .container:hover aside{
-     width: 300px;
+     width: 0px;
    }
    .aside-right {
      float : right;
+   }
+   .container:not(:hover) aside {
+     width: 0px;
    }
