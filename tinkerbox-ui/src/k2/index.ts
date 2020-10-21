@@ -23,3 +23,6 @@ export * from './pipes/blackpipe';
 export * from './pipes/copperpipe';
 export * from './pipes/copperelbow';
 export * from './pipes/coppertee';
+export * from './lumber/twobyx';
+export * from './lumber/plywood';
+export * from './lumber/quarterbyx';

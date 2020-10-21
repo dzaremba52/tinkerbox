@@ -52,6 +52,9 @@ enum PartType {
   COPPER_PIPE,
   BLACK_PIPE,
   COPPER_TEE,
-  COPPER_ELBOW
+  COPPER_ELBOW,
+  TWO_BY_X,
+  QUARTER_BY_X,
+  PLYWOOD
 }
 export {Part, PartType};

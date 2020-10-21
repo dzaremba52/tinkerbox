@@ -20,6 +20,12 @@ class PartFactory {
             k2part = new K2.AngleIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'FLAT_IRON') {
             k2part = new K2.FlatIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        } else if (part.type == '2BYX') {
+            k2part = new K2.TwoByX('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        } else if (part.type == 'QUARTERBYX') {
+            k2part = new K2.QuarterByX('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        } else if (part.type == 'PLYWOOD') {
+            k2part = new K2.Plywood('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'BLACK_PIPE') {
             k2part = new K2.BlackPipe('bp1',part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'COPPER_PIPE') {
@@ -61,6 +67,12 @@ class PartFactory {
             k2part = new K2.AngleIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'FLAT_IRON') {
             k2part = new K2.FlatIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        } else if (part['type'] == '2BYX') {
+            k2part = new K2.TwoByX('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        } else if (part['type'] == 'QUARTERBYX') {
+            k2part = new K2.QuarterByX('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        } else if (part['type'] == 'PLYWOOD') {
+            k2part = new K2.Plywood('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'BLANK_PIPE') {
             k2part = new K2.BlackPipe('r1',part['dimension'][0], part['dimension'][1],  scene);
         }else if (part['type'] == 'COPPER_PIPE') {

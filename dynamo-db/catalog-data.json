@@ -159,5 +159,32 @@
   "description" : "Ballbearing",
   "dimension": [1.5, 0.75, 0.75],
   "smallImage" : "ballb-2.png"
+},
+{ 
+  "partId" : "501",
+  "name" : "2 By X",
+  "group" : "LUMBER",
+  "type" : "2BYX",
+  "description" : "2 by X lumber",
+  "dimension": [1.75, 3.75, 96],
+  "smallImage" : "2byx.png"
+},
+{ 
+  "partId" : "502",
+  "name" : "Plywood",
+  "group" : "LUMBER",
+  "type" : "PLYWOOD",
+  "description" : "plywwod lumber",
+  "dimension": [48, 96, 0.75],
+  "smallImage" : "plywood.png"
+},
+{ 
+  "partId" : "503",
+  "name" : "3/4 By X",
+  "group" : "LUMBER",
+  "type" : "QUARTERBYX",
+  "description" : "3/4 lumber",
+  "dimension": [0.75, 2, 36],
+  "smallImage" : "34byx.png"
 }
 ]
