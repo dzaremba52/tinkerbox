@@ -20,6 +20,8 @@ class PartFactory {
             k2part = new K2.AngleIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'FLAT_IRON') {
             k2part = new K2.FlatIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        } else if (part.type == 'KATONSTRAIGHT') {
+            k2part = new K2.KatoNStraight('ar1',part.dimension[2],scene);
         } else if (part.type == '2BYX') {
             k2part = new K2.TwoByX('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'QUARTERBYX') {
@@ -67,6 +69,8 @@ class PartFactory {
             k2part = new K2.AngleIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'FLAT_IRON') {
             k2part = new K2.FlatIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        } else if (part['type'] == 'KATONSTRAIGHT') {
+            k2part = new K2.KatoNStraight('r1', part['dimension'][2], scene);
         } else if (part['type'] == '2BYX') {
             k2part = new K2.TwoByX('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'QUARTERBYX') {

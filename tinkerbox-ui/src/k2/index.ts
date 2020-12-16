@@ -26,3 +26,4 @@ export * from './pipes/coppertee';
 export * from './lumber/twobyx';
 export * from './lumber/plywood';
 export * from './lumber/quarterbyx';
+export * from './track/katoNstraight';

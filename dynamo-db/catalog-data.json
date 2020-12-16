@@ -186,5 +186,14 @@
   "description" : "3/4 lumber",
   "dimension": [0.75, 2, 36],
   "smallImage" : "34byx.png"
+},
+{ 
+  "partId" : "601",
+  "name" : "9' straight",
+  "group" : "KATO",
+  "type" : "KATONSTRAIGHT",
+  "description" : "9 inch Kato straight",
+  "dimension": [1.0, 0.2, 9],
+  "smallImage" : "34byx.png"
 }
 ]
