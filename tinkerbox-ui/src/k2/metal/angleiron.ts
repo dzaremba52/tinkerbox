@@ -11,7 +11,7 @@ class AngleIron extends Part {
     super(n, PartType.ANGLE_IRON);
    // color.toArray
     let color = new BABYLON.Color3(0.75,0.75,0.75);
-    console.log("AngleIron",w,h,d);
+    // console.log("AngleIron",w,h,d);
     this.dimension[0] = w;
     this.dimension[1] = h;
     this.dimension[2] = d;       

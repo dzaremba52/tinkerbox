@@ -193,7 +193,7 @@
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
   "description" : "9 inch Kato straight",
-  "dimension": [1.0, 0.2, 9],
+  "dimension": [0.54, 2.4, 24.8],
   "smallImage" : "34byx.png"
 }
 ]

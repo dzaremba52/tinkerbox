@@ -1,15 +1,11 @@
 import * as BABYLON from 'babylonjs';
-import {Rod} from './basic/rod';
-import {Cuboid} from './basic/cuboid';
-import {NumberCube} from './basic/numbercube';
-import {CubeConnector6} from './basic/CubeConnector6';
+import * as K2  from './'
 import {Connect6} from './basic/connect6';
 import {Part, PartType} from './basic/part';
-import {Beam} from './gap/beam';
-import {Column} from './gap/column';
 import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
 import { PartFactory } from './part.factory';
 import {CreateSTL} from './STLExport'; 
+
 /**
  * Green River Software
  * don
@@ -68,7 +64,7 @@ class Engine {
     let scene: BABYLON.Scene = new BABYLON.Scene(this.engine);
 
     var camera = new BABYLON.ArcRotateCamera('Camera', Math.PI / 2, Math.PI / 2, 4, new BABYLON.Vector3(0, 0, 0), scene);
-    camera.speed = 0.1;
+    camera.speed = 100.1;
     // const camera = new BABYLON.ArcRotateCamera('Camera', 0, 0, 10, new BABYLON.Vector3(0, 0, 0), scene);
   //  camera.attachControl(this.canvas, true);
  
@@ -79,6 +75,9 @@ class Engine {
 
  
     camera.attachControl(this.canvas, true);
+    //camera.wheelPrecision = 10;
+    //camera.inputs.attached.keyboard.speed = 3;
+
     this.camera = camera;
     // Add lights to the scene
     const light1 = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(1, 1, 0), scene);
@@ -86,6 +85,7 @@ class Engine {
 
   //   cc.mesh.position.y = 10;
     this.createGAP(scene);
+    this.addTrack(scene)
     return scene;
   }
 
@@ -98,6 +98,11 @@ class Engine {
   }
   getCamera() {
     return this.camera;
+  }
+
+  addTrack(scene) {
+    let t1 = new K2.KatoNStraight("k1", 24.8 ,scene);
+    this.addPart(t1);
   }
   createGAP(scene) {
    // const cube = new Rod("c1",4,0.5,new BABYLON.Color3(1, 0.0, 1.0), scene);
@@ -161,7 +166,7 @@ class Engine {
   
   createBasic(scene) {
     // const cuboid = new Cuboid('c1', 4, new BABYLON.Color3(.5, 0.0, 0), scene);
-    const rod = new Rod('r1', 9, 0.4, new BABYLON.Color3(.1, 0.9, 0), scene);
+    const rod = new K2.Rod('r1', 9, 0.4, new BABYLON.Color3(.1, 0.9, 0), scene);
     rod.mesh.position = new BABYLON.Vector3(0, 10, 10);
     // const ncube = new NumberCube('n1', 5, scene);
     // ncube.mesh.position.z = 10;
