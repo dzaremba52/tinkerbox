@@ -9,41 +9,41 @@ class PartFactory {
         const color = this.getColorFromHex(part.color);
         console.log('partType ',part.type);
         if (part.type == 'COLUMN') {
-            k2part = new K2.Column('c1', color, scene, part.dimension[0]);
+            k2part = new K2.Column(part.name, color, scene, part.dimension[0]);
         } else if (part.type == 'BEAM') {
-            k2part = new K2.Beam('b1', color, scene, part.dimension[0]);
+            k2part = new K2.Beam(part.name, color, scene, part.dimension[0]);
         } else if (part.type == 'BASE') {
-            k2part = new K2.Base('b1', part.dimension[0], part.dimension[1], part.dimension[2], scene);
+            k2part = new K2.Base(part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
         } else if (part.type == 'METAL_ROD') {
-            k2part = new K2.MetalRod('r1',part.dimension[0], part.dimension[1],scene);
+            k2part = new K2.MetalRod(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'ANGLE_IRON') {
-            k2part = new K2.AngleIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+            k2part = new K2.AngleIron(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'FLAT_IRON') {
-            k2part = new K2.FlatIron('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+            k2part = new K2.FlatIron(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'KATONSTRAIGHT') {
-            k2part = new K2.KatoNStraight('ar1',part.dimension[2],scene);
+            k2part = new K2.KatoNStraight(part.name,part.dimension[2],scene);
         } else if (part.type == 'KATONCURVE') {
-            k2part = new K2.KatoNCurve('ar1',part.dimension[0], part.dimension[1],scene);
+            k2part = new K2.KatoNCurve(part.name,part.dimension[0], part.dimension[1],scene);
          } else if (part.type == '2BYX') {
-            k2part = new K2.TwoByX('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+            k2part = new K2.TwoByX(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'QUARTERBYX') {
-            k2part = new K2.QuarterByX('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+            k2part = new K2.QuarterByX(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'PLYWOOD') {
-            k2part = new K2.Plywood('ar1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+            k2part = new K2.Plywood(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'BLACK_PIPE') {
-            k2part = new K2.BlackPipe('bp1',part.dimension[0], part.dimension[1],scene);
+            k2part = new K2.BlackPipe(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'COPPER_PIPE') {
-            k2part = new K2.CopperPipe('cp1',part.dimension[0], part.dimension[1],scene);
+            k2part = new K2.CopperPipe(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'COPPER_ELBOW') {
-            k2part = new K2.CopperElbow('cp1',part.dimension[0], part.dimension[1],scene);
+            k2part = new K2.CopperElbow(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'COPPER_TEE') {
-            k2part = new K2.CopperTee('cp1',part.dimension[0], part.dimension[1], part.dimension[2],scene);
+            k2part = new K2.CopperTee(part.name,part.dimension[0], part.dimension[1], part.dimension[2],scene);
         } else if (part.type == 'SPROCKET') {
-            k2part = new K2.Sprocket('sp1',part.dimension[0], part.dimension[1],part.dimension[2],scene);
+            k2part = new K2.Sprocket(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'SHAFT') {
-            k2part = new K2.Shaft('sp1',part.dimension[0], part.dimension[1],scene);
+            k2part = new K2.Shaft(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'BALLBEARING') {
-            k2part = new K2.Ballbearing('bb1',part.dimension[0], part.dimension[1], part.dimension[2],scene);
+            k2part = new K2.Ballbearing(part.name,part.dimension[0], part.dimension[1], part.dimension[2],scene);
         }   
    
         k2part.mesh.position = new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]);
@@ -66,37 +66,37 @@ class PartFactory {
         } else if (part['type'] == 'BEAM') {
             k2part = new K2.Beam(part['name'], bcolor, scene, part['dimension'][0]);
         } else if (part['type'] == 'METAL_ROD') {
-            k2part = new K2.MetalRod('r1',part['dimension'][0], part['dimension'][1],scene);
+            k2part = new K2.MetalRod(part['name'],part['dimension'][0], part['dimension'][1],scene);
         } else if (part['type'] == 'ANGLE_IRON') {
-            k2part = new K2.AngleIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part = new K2.AngleIron(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'FLAT_IRON') {
-            k2part = new K2.FlatIron('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part = new K2.FlatIron(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'KATONSTRAIGHT') {
-            k2part = new K2.KatoNStraight('r1', part['dimension'][2], scene);
+            k2part = new K2.KatoNStraight(part['name'], part['dimension'][2], scene);
         } else if (part['type'] == 'KATONCURVE') {
-            k2part = new K2.KatoNCurve('r1', part['dimension'][0], part['dimension'][1],scene);
+            k2part = new K2.KatoNCurve(part['name'], part['dimension'][0], part['dimension'][1],scene);
         } else if (part['type'] == '2BYX') {
-            k2part = new K2.TwoByX('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part = new K2.TwoByX(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'QUARTERBYX') {
-            k2part = new K2.QuarterByX('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part = new K2.QuarterByX(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'PLYWOOD') {
-            k2part = new K2.Plywood('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part = new K2.Plywood(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'BLANK_PIPE') {
-            k2part = new K2.BlackPipe('r1',part['dimension'][0], part['dimension'][1],  scene);
+            k2part = new K2.BlackPipe(part['name'],part['dimension'][0], part['dimension'][1],  scene);
         }else if (part['type'] == 'COPPER_PIPE') {
-            k2part = new K2.CopperPipe('r1',part['dimension'][0], part['dimension'][1], scene);
+            k2part = new K2.CopperPipe(part['name'],part['dimension'][0], part['dimension'][1], scene);
         }else if (part['type'] == 'COPPER_ELBOW') {
-            k2part = new K2.CopperElbow('r1',part['dimension'][0], part['dimension'][1], scene);
+            k2part = new K2.CopperElbow(part['name'],part['dimension'][0], part['dimension'][1], scene);
         }else if (part['type'] == 'COPPER_TEE') {
-            k2part = new K2.CopperTee('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part = new K2.CopperTee(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'SPROCKET') {
-            k2part = new K2.Sprocket('r1',part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+            k2part = new K2.Sprocket(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'SHAFT') {
-            k2part = new K2.Shaft('r1',part['dimension'][0], part['dimension'][1], scene);
+            k2part = new K2.Shaft(part['name'],part['dimension'][0], part['dimension'][1], scene);
         } else if (part['type'] == 'BALLBEARING') {
-            k2part = new K2.Ballbearing('bb1',part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
+            k2part = new K2.Ballbearing(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
         }  else if (part['type'] == 'BASE') {
-        k2part = new K2.Base('bb1',part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
+        k2part = new K2.Base(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
         }   
         k2part.mesh.position = position;
         k2part.mesh.rotation = euler;

@@ -18,7 +18,7 @@ class Engine {
   scene: BABYLON.Scene;
   selected: Part = null;
   planeRotation: BABYLON.PlaneRotationGizmo;
-  parts: Part[] = [];
+  parts: Map<string, Part> = new Map<string, Part>();
   camera : BABYLON.Camera;
   constructor(canvas){//: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -150,13 +150,13 @@ class Engine {
   }
 
   addPart(part : Part) {
-    this.parts.push(part);
+    this.parts.set(part.name, part);
   }
 
 
   newMachine() {
     this.parts.forEach((p) => {p.mesh.dispose()});
-    this.parts = [];
+    this.parts = new Map<string, Part>();
 
   }
 
@@ -185,6 +185,7 @@ class Engine {
     if (parts != null) {
       console.log("num parts",parts.length);
       parts.forEach((p)=> {
+        console.log('part',p);
         let part = PartFactory.createPartFromObject(p, this.scene);
         if (part != null) {
           this.addPart(part);
@@ -260,9 +261,9 @@ class Engine {
 
      getMachineSTL(name : String) : string {
        let meshes: BABYLON.Mesh[] = [];
-       this.parts.forEach((p) => {
-         meshes.push(p.mesh);
-       });
+       for (let value of this.parts.values()) {
+         meshes.push(value.mesh)
+       }
        return CreateSTL.exportSTL(name, meshes);
      }
 
