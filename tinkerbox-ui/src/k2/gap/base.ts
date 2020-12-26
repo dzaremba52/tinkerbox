@@ -9,7 +9,7 @@ import {ColumnConnect} from './columnconnect';
 class Base extends Part {
   points: ColumnConnect[] = [];
   constructor(n: string, w: number, l: number, h: number, scene: BABYLON.Scene) {
-    super(n, PartType.BEAM);
+    super(n, PartType.BASE);
     this.dimension[0] = w;
     this.dimension[1] = l;
     this.dimension[2] = h;

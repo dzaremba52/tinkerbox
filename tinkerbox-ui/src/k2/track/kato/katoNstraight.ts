@@ -1,4 +1,4 @@
-import {Part, PartType} from '../basic/part';
+import {Part, PartType} from '../../basic/part';
 import * as BABYLON from 'babylonjs';
 /**
  * Green River Software

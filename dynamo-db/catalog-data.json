@@ -189,11 +189,72 @@
 },
 { 
   "partId" : "601",
-  "name" : "9' straight",
+  "name" : "24.8cm straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
-  "description" : "9 inch Kato straight",
+  "description" : "24.8cm Kato straight",
   "dimension": [0.54, 2.4, 24.8],
   "smallImage" : "34byx.png"
+},
+{ 
+  "partId" : "602",
+  "name" : "18.6cm straight",
+  "group" : "KATO",
+  "type" : "KATONSTRAIGHT",
+  "description" : "18.6cm Kato straight",
+  "dimension": [0.54, 2.4, 18.6],
+  "smallImage" : "34byx.png"
+},{ 
+  "partId" : "603",
+  "name" : "12.4cm  straight",
+  "group" : "KATO",
+  "type" : "KATONSTRAIGHT",
+  "description" : "12.4cm Kato straight",
+  "dimension": [0.54, 2.4, 12.4],
+  "smallImage" : "34byx.png"
+},{ 
+  "partId" : "604",
+  "name" : "6.2cm straight",
+  "group" : "KATO",
+  "type" : "KATONSTRAIGHT",
+  "description" : "6.2cmK ato straight",
+  "dimension": [0.54, 2.4, 6.2],
+  "smallImage" : "34byx.png"
+},
+{ 
+  "partId" : "605",
+  "name" : "48.1 curve",
+  "group" : "KATO",
+  "type" : "KATONCURVE",
+  "description" : "48.1 cm Kato curve",
+  "dimension": [48.1, 30, 0],
+  "smallImage" : "34byx.png"
+},
+{ 
+  "partId" : "606",
+  "name" : "34.8cm curve",
+  "group" : "KATO",
+  "type" : "KATONCURVE",
+  "description" : "34.8cm Kato curve",
+  "dimension": [34.8, 30, 0],
+  "smallImage" : "34byx.png"
+},
+{ 
+  "partId" : "607",
+  "name" : "28.2 cm curve",
+  "group" : "KATO",
+  "type" : "KATONCURVE",
+  "description" : "28.2 cm Kato curve",
+  "dimension": [28.2, 30, 0],
+  "smallImage" : "34byx.png"
+},
+{ 
+  "partId" : "608",
+  "name" : "Base 101 x 182 cm",
+  "group" : "KATO",
+  "type" : "BASE",
+  "description" : "A base plate",
+  "dimension" : [101, 182, 1.0],
+"smallImage" : "base-small.png"
 }
 ]

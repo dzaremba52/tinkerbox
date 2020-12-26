@@ -29,6 +29,7 @@ class Engine {
     this.scene = theScene;
    
     // Make the gizmo manager to handle objects
+    /*
     this.gizmoMgr = new BABYLON.GizmoManager(theScene);
     this.gizmoMgr.positionGizmoEnabled = true;
     this.gizmoMgr.rotationGizmoEnabled = false;
@@ -37,7 +38,7 @@ class Engine {
     this.gizmoMgr.onAttachedToMeshObservable.add((obj) => {
         this.setSelected(obj.metadata);
       });
-
+*/
     const utilLayer = new BABYLON.UtilityLayerRenderer(theScene);
     this.planeRotation = new PlaneRotationGizmo(new BABYLON.Vector3(0, 1, 0), BABYLON.Color3.FromHexString('#00b894'), utilLayer);
    // planeRotation.
@@ -65,6 +66,9 @@ class Engine {
 
     var camera = new BABYLON.ArcRotateCamera('Camera', Math.PI / 2, Math.PI / 2, 4, new BABYLON.Vector3(0, 0, 0), scene);
     camera.speed = 100.1;
+    camera.setPosition(new BABYLON.Vector3(0,10,0));
+    camera.lowerRadiusLimit = 2;
+    camera.minZ = 0.1;
     // const camera = new BABYLON.ArcRotateCamera('Camera', 0, 0, 10, new BABYLON.Vector3(0, 0, 0), scene);
   //  camera.attachControl(this.canvas, true);
  
@@ -72,7 +76,7 @@ class Engine {
 
     var camera2 = new BABYLON.UniversalCamera("UniversalCamera", new BABYLON.Vector3(0, 0, 10), scene);
     camera2.setTarget(BABYLON.Vector3.Zero());
-
+     
  
     camera.attachControl(this.canvas, true);
     //camera.wheelPrecision = 10;
@@ -84,8 +88,20 @@ class Engine {
     const light2 = new BABYLON.PointLight('light2', new BABYLON.Vector3(0, 1, -1), scene);
 
   //   cc.mesh.position.y = 10;
-    this.createGAP(scene);
-    this.addTrack(scene)
+   // this.createGAP(scene);
+   this.addTrack(scene)
+
+    scene.onPointerDown = function (evt, pickResult) {
+      console.log('down at',scene.pointerX, scene.pointerY, evt.clientX, evt.clientY);
+      //console.log('pickresult', pickResult);
+      let spick = scene.pick(evt.clientX, evt.clientY);
+      console.log('scene pick', spick);
+      let ray = scene.createPickingRay(scene.pointerX, scene.pointerY, BABYLON.Matrix.Identity(), this.camera);
+      let hit = scene.pickWithRay(ray);
+      if (hit.pickedMesh) {
+        console.log('Hit',hit.pickedMesh);
+      }
+    }
     return scene;
   }
 
@@ -101,8 +117,22 @@ class Engine {
   }
 
   addTrack(scene) {
+    /*
     let t1 = new K2.KatoNStraight("k1", 24.8 ,scene);
     this.addPart(t1);
+    t1 = new K2.KatoNStraight("k2", 18.6 ,scene);
+    t1.mesh.position.x = -5;
+    this.addPart(t1);
+    t1 = new K2.KatoNStraight("k3", 12.4 ,scene);
+    t1.mesh.position.x = 5;
+    this.addPart(t1);
+    t1 = new K2.KatoNStraight("k4", 6.2 ,scene);
+    t1.mesh.position.x = 10;
+    this.addPart(t1);  
+    */
+    let c1 = new K2.KatoNCurve("c1",14.9,45, scene);
+    c1.mesh.position.x = -13;
+    this.addPart(c1)
   }
   createGAP(scene) {
    // const cube = new Rod("c1",4,0.5,new BABYLON.Color3(1, 0.0, 1.0), scene);
@@ -153,7 +183,7 @@ class Engine {
   loadMachineFromJSON(data : Object) {
     let parts = data['parts'];
     if (parts != null) {
-      console.log(parts.length);
+      console.log("num parts",parts.length);
       parts.forEach((p)=> {
         let part = PartFactory.createPartFromObject(p, this.scene);
         if (part != null) {

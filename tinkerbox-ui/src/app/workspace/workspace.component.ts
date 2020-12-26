@@ -3,6 +3,7 @@ import * as K2 from '../../k2';
 import {ConnectorService} from '../services/connector.service'
 import {PartFactory} from '../../k2/part.factory'
 import {Part} from '../domain/Part'
+import { PickListModule } from 'primeng';
 @Component({
   selector: 'app-workspace',
   templateUrl: './workspace.component.html',
@@ -29,12 +30,20 @@ export class WorkspaceComponent implements OnInit {
     this.connect.objectEditor.display = true;
     this.connect.objectEditor.setPart(this.connect.getSelectedPart());
     event.preventDefault();   
-    
-   
- 
   }
   onDragOver(event) {
     console.log('dragover');
     event.preventDefault();
   }
+/*
+  @HostListener('click', ['$event'])
+  onClick(event) {
+    console.log('clicked ', event.clientX, event.clientY);
+    let result = this.engine.scene.pick(event.clientX, event.clientY);
+    console.log('picked', result);
+    if (result.hit) {
+      console.log("Picked object",result.pickedMesh.id,"at distance",result.distance);
+    }
+ }
+ */
 }

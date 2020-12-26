@@ -41,6 +41,7 @@ enum PartType {
   ROD,
   CONNECTOR,
   BEAM,
+  BASE,
   COLUMN,
   METAL_ROD,
   GEAR_WITH_CRANK,
@@ -56,6 +57,7 @@ enum PartType {
   TWO_BY_X,
   QUARTER_BY_X,
   PLYWOOD,
-  KATONSTRAIGHT
+  KATONSTRAIGHT,
+  KATONCURVE
 }
 export {Part, PartType};
