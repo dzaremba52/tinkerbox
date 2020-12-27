@@ -5,6 +5,7 @@ import {Part, PartType} from './basic/part';
 import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
 import { PartFactory } from './part.factory';
 import {CreateSTL} from './STLExport'; 
+import {ConnectEngine} from './connect.engine'
 
 /**
  * Green River Software
@@ -117,10 +118,14 @@ class Engine {
   }
 
   addTrack(scene) {
-    /*
-    let t1 = new K2.KatoNStraight("k1", 24.8 ,scene);
-    this.addPart(t1);
-    t1 = new K2.KatoNStraight("k2", 18.6 ,scene);
+    
+    let c = 1;
+    for (let i = 0; i < c; i++) {
+    let t1 = new K2.KatoNStraight("k1"+i, 24.8 ,scene);
+      t1.mesh.position.x = (i*3.5);
+      this.addPart(t1);
+    }
+ /*   t1 = new K2.KatoNStraight("k2", 18.6 ,scene);
     t1.mesh.position.x = -5;
     this.addPart(t1);
     t1 = new K2.KatoNStraight("k3", 12.4 ,scene);
@@ -129,10 +134,11 @@ class Engine {
     t1 = new K2.KatoNStraight("k4", 6.2 ,scene);
     t1.mesh.position.x = 10;
     this.addPart(t1);  
-    */
+    
     let c1 = new K2.KatoNCurve("c1",14.9,45, scene);
     c1.mesh.position.x = -13;
     this.addPart(c1)
+    */
   }
   createGAP(scene) {
    // const cube = new Rod("c1",4,0.5,new BABYLON.Color3(1, 0.0, 1.0), scene);
@@ -153,7 +159,10 @@ class Engine {
     this.parts.set(part.name, part);
   }
 
-
+  getPart(name : string) : Part {
+    let p = this.parts.get(name);
+    return p;
+  }
   newMachine() {
     this.parts.forEach((p) => {p.mesh.dispose()});
     this.parts = new Map<string, Part>();
@@ -185,12 +194,34 @@ class Engine {
     if (parts != null) {
       console.log("num parts",parts.length);
       parts.forEach((p)=> {
-        console.log('part',p);
         let part = PartFactory.createPartFromObject(p, this.scene);
         if (part != null) {
           this.addPart(part);
         }
      })
+    }
+    let connects = data['connections'];
+    if (connects != null) {
+      console.log('connects', connects.length);
+      connects.forEach((c)=> {
+        let ca = c['connect'];
+        let to = K2.Joiner.getNameAndIndex(ca[0]);
+        let from = K2.Joiner.getNameAndIndex(ca[1]);
+        console.log(to,from);
+        let p1 = this.getPart(to.name);
+        if (p1 == null) {
+          console.log('Error: can find part',to.name);
+          return;
+        }
+        let p2 = this.getPart(from.name);
+        if (p2 == null) {
+          console.log('Error: can find part',from.name);
+          return;
+        }
+        let j1 = new K2.Joiner(p1, to.index);
+        let j2 = new K2.Joiner(p2, from.index);
+        j1.joinWith(j2);
+      })
     }
   }
 

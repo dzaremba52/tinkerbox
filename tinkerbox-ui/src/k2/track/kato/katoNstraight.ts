@@ -15,18 +15,68 @@ class KatoNStraight extends Part {
     this.dimension[0] = 0.54;
     this.dimension[1] = 2.0;
     this.dimension[2] = l;      
-    this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: this.dimension[0], width: this.dimension[1], depth: l});
+  // this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: this.dimension[0], width: this.dimension[1], depth: l});
   
+    let bw = 2.4/2;
+    let tw = 2.0/2;
+    let bh = 0.5;
+    let baseShape = [
+      new BABYLON.Vector3(-bw, 0 ,0),
+      new BABYLON.Vector3( -tw, bh ,0),
+      new BABYLON.Vector3( tw, bh ,0),
+      new BABYLON.Vector3(bw, 0 ,0),
+      new BABYLON.Vector3(-bw, 0 ,0)
+    ];
+
+    let delta = 0.05;
+    let l2 = l /2;
+    let zpos = -(l2 ) ;
+    let bpath = [];
+    while (zpos <= l2) {
+      bpath.push(new BABYLON.Vector3(0,0,zpos))
+      zpos += delta;
+    }
+    let base = BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
+      path: bpath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
+    base.position.y = -bh/2;
     this.color = color;
     let material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
     material.specularColor = color;
     material.ambientColor = color;
     material.diffuseColor = color;
+
+
+    //scene.addMesh(this.mesh);
+
+    // Substract connectors
+    let finalCSG = BABYLON.CSG.FromMesh(base);
+    // Create the subtract shape
+    let subBox = BABYLON.MeshBuilder.CreateBox(n, {height: .5, width: .5, depth: 0.5},scene);
+    subBox.position.z = l2;
+    subBox.position.x = -0.5;
+    let subCSG = BABYLON.CSG.FromMesh(subBox);
+   // finalCSG = finalCSG.subtract(subCSG);
+    scene.removeMesh(subBox);
+    scene.removeMesh(base);
+    this.mesh = finalCSG.toMesh('cc', material, scene);
     this.mesh.material = material;
-    scene.addMesh(this.mesh);
     this.mesh.metadata = this;
 
+   
+    // Add connectors to base
+    let c = BABYLON.MeshBuilder.CreateBox(n, {height: .4, width: .5, depth: 0.5});
+    c.material = material;
+    c.position.z = l2+.2;
+    c.position.x = 0.5;
+    this.mesh.addChild(c);
+    c = BABYLON.MeshBuilder.CreateBox(n, {height: .4, width: .5, depth: 0.5});
+    c.material = material;
+    c.position.z = -(l2+.2);
+    c.position.x = -0.5;
+    this.mesh.addChild(c);
+
+     // Create the rail color
     color = BABYLON.Color3.FromHexString("#6c7a86");
     material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
@@ -34,7 +84,7 @@ class KatoNStraight extends Part {
     material.ambientColor = color;
     material.diffuseColor = color;
 
-
+   
     // First rail
     this.mesh2 = BABYLON.MeshBuilder.CreateBox(n, {height: .015, width: .05, depth: l});
     this.mesh2.position = new BABYLON.Vector3(-0.5,0.3,0);
@@ -64,8 +114,8 @@ class KatoNStraight extends Part {
     material.diffuseColor = color;
 
     let tieDelta = 0.46;
-    let l2 = l /2;
-    let zpos = -l2 + .15;
+    l2 = l /2;
+    zpos = -l2 +0.15;
     while (zpos < l2) {
       let tie = BABYLON.MeshBuilder.CreateBox(n, {height: .015, width: 1.65, depth: 0.2});
       tie.position = new BABYLON.Vector3(0,0.29,zpos);
