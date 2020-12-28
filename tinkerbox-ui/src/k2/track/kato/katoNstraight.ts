@@ -1,11 +1,12 @@
 import {Part, PartType} from '../../basic/part';
+import {Track} from '../track'
 import * as BABYLON from 'babylonjs';
 /**
  * Green River Software
  * don
  * 10/20/20
  */
-class KatoNStraight extends Part {
+class KatoNStraight extends Track{
   mesh2: BABYLON.Mesh;
   constructor(n: string,  l: number, scene: BABYLON.Scene) {
     super(n, PartType.KATONSTRAIGHT);

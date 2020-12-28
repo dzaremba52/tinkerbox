@@ -1,12 +1,13 @@
 import {Part, PartType} from '../../basic/part';
 import * as BABYLON from 'babylonjs';
 import { DebugLayerTab } from 'babylonjs';
+import {Track} from '../track'
 /**
  * Green River Software
  * don
  * 12/23/20
  */
-class KatoNCurve extends Part {
+class KatoNCurve extends Track {
   mesh2: BABYLON.Mesh;
   constructor(n: string,  radius: number, degrees: number, scene: BABYLON.Scene) {
     super(n, PartType.KATONCURVE);

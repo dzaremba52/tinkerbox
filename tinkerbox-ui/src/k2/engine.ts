@@ -5,7 +5,7 @@ import {Part, PartType} from './basic/part';
 import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
 import { PartFactory } from './part.factory';
 import {CreateSTL} from './STLExport'; 
-import {ConnectEngine} from './connect.engine'
+import {TrackJoiner} from './track/trackjoiner'
 
 /**
  * Green River Software
@@ -207,8 +207,8 @@ class Engine {
         let ca = c['connect'];
         let tindex = 0;
         while(tindex < ca.length-1) {
-          let to = K2.Joiner.getNameAndIndex(ca[tindex]);
-          let from = K2.Joiner.getNameAndIndex(ca[tindex+1]);
+          let to = K2.TrackJoiner.getNameAndIndex(ca[tindex]);
+          let from = K2.TrackJoiner.getNameAndIndex(ca[tindex+1]);
           console.log(to,from);
           let p1 = this.getPart(to.name);
           if (p1 == null) {
@@ -220,8 +220,8 @@ class Engine {
             console.log('Error: can find part',from.name);
             return;
           }
-          let j1 = new K2.Joiner(p1, to.index);
-          let j2 = new K2.Joiner(p2, from.index);
+          let j1 = new K2.TrackJoiner(p1, to.index);
+          let j2 = new K2.TrackJoiner(p2, from.index);
           j1.joinWith(j2);
           tindex+= 2;
 

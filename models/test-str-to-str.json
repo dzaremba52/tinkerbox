@@ -1,4 +1,4 @@
-{"machineName":"lay1","userId":"dzaremba",
+{"machineName":"str-to-str","userId":"dzaremba",
     "parts":[
         {"type":"KATONSTRAIGHT","name":"s1","position":{"x":0,"y":0,"z":0},"euler":{"x":0,"y":1.14,"z":0},
             "rotation":null,"dimension":[0.54,2,24.8],
