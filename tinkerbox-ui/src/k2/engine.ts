@@ -205,23 +205,28 @@ class Engine {
       console.log('connects', connects.length);
       connects.forEach((c)=> {
         let ca = c['connect'];
-        let to = K2.Joiner.getNameAndIndex(ca[0]);
-        let from = K2.Joiner.getNameAndIndex(ca[1]);
-        console.log(to,from);
-        let p1 = this.getPart(to.name);
-        if (p1 == null) {
-          console.log('Error: can find part',to.name);
-          return;
-        }
-        let p2 = this.getPart(from.name);
-        if (p2 == null) {
-          console.log('Error: can find part',from.name);
-          return;
-        }
-        let j1 = new K2.Joiner(p1, to.index);
-        let j2 = new K2.Joiner(p2, from.index);
-        j1.joinWith(j2);
-      })
+        let tindex = 0;
+        while(tindex < ca.length-1) {
+          let to = K2.Joiner.getNameAndIndex(ca[tindex]);
+          let from = K2.Joiner.getNameAndIndex(ca[tindex+1]);
+          console.log(to,from);
+          let p1 = this.getPart(to.name);
+          if (p1 == null) {
+            console.log('Error: can find part',to.name);
+            return;
+          }
+          let p2 = this.getPart(from.name);
+          if (p2 == null) {
+            console.log('Error: can find part',from.name);
+            return;
+          }
+          let j1 = new K2.Joiner(p1, to.index);
+          let j2 = new K2.Joiner(p2, from.index);
+          j1.joinWith(j2);
+          tindex+= 2;
+
+          }
+       })
     }
   }
 

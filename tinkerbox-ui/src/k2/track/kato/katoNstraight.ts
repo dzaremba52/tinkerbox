@@ -65,13 +65,26 @@ class KatoNStraight extends Part {
 
    
     // Add connectors to base
-    let c = BABYLON.MeshBuilder.CreateBox(n, {height: .4, width: .5, depth: 0.5});
-    c.material = material;
+    color = BABYLON.Color3.FromHexString("#ff0000");
+    let rmaterial = new BABYLON.StandardMaterial('Text', scene);
+    rmaterial.backFaceCulling = false;
+    rmaterial.specularColor = color;
+    rmaterial.ambientColor = color;
+    rmaterial.diffuseColor = color;
+    color = BABYLON.Color3.FromHexString("#0000ff");
+    let bmaterial = new BABYLON.StandardMaterial('Text', scene);
+    bmaterial.backFaceCulling = false;
+    bmaterial.specularColor = color;
+    bmaterial.ambientColor = color;
+    bmaterial.diffuseColor = color;
+
+    let c = BABYLON.MeshBuilder.CreateBox(n, {height: .6, width: .5, depth: 0.5});
+    c.material = rmaterial;
     c.position.z = l2+.2;
     c.position.x = 0.5;
     this.mesh.addChild(c);
-    c = BABYLON.MeshBuilder.CreateBox(n, {height: .4, width: .5, depth: 0.5});
-    c.material = material;
+    c = BABYLON.MeshBuilder.CreateBox(n, {height: .6, width: .5, depth: 0.5});
+    c.material = bmaterial;
     c.position.z = -(l2+.2);
     c.position.x = -0.5;
     this.mesh.addChild(c);
