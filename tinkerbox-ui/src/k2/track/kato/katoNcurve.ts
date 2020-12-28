@@ -48,7 +48,7 @@ class KatoNCurve extends Track {
     material.diffuseColor = color;
     
     this.mesh.material = material;
-    scene.addMesh(this.mesh);
+    //scene.addMesh(this.mesh);
     this.mesh.metadata = this;
 
 
@@ -135,6 +135,38 @@ class KatoNCurve extends Track {
   
        angle += delta;
      }
+    // Add connectors to base
+    color = BABYLON.Color3.FromHexString("#ff0000");
+    let rmaterial = new BABYLON.StandardMaterial('Text', scene);
+    rmaterial.backFaceCulling = false;
+    rmaterial.specularColor = color;
+    rmaterial.ambientColor = color;
+    rmaterial.diffuseColor = color;
+    color = BABYLON.Color3.FromHexString("#0000ff");
+    let bmaterial = new BABYLON.StandardMaterial('Text', scene);
+    bmaterial.backFaceCulling = false;
+    bmaterial.specularColor = color;
+    bmaterial.ambientColor = color;
+    bmaterial.diffuseColor = color;
+
+    let c = BABYLON.MeshBuilder.CreateBox(n, {height: .6, width: .5, depth: 0.5});
+    c.material = rmaterial;
+    c.position.z = 0;
+    c.position.x = 0.5+radius;
+    this.mesh.addChild(c);
+    c = BABYLON.MeshBuilder.CreateBox(n, {height: .6, width: .5, depth: 0.5});
+    c.material = bmaterial;
+    c.position.z = radius * Math.sin(degrees*(Math.PI/180));
+    c.position.x = (radius-0.5) * Math.cos(degrees*(Math.PI/180));
+    c.rotation.y = -1*degrees*(Math.PI/180);
+    this.mesh.addChild(c);
+     // Move to center
+     /**
+     let x = radius * Math.sin(degrees*(Math.PI/180)) * -1;
+     let z = radius * Math.cos(degrees*(Math.PI/180)) * -1;
+     this.mesh.position.x += x;
+     this.mesh.position.z += z;
+     */
   }
 }
 export {KatoNCurve};

@@ -6,6 +6,7 @@ import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
 import { PartFactory } from './part.factory';
 import {CreateSTL} from './STLExport'; 
 import {TrackJoiner} from './track/trackjoiner'
+import { Track } from './';
 
 /**
  * Green River Software
@@ -121,7 +122,8 @@ class Engine {
     
     let c = 1;
     for (let i = 0; i < c; i++) {
-    let t1 = new K2.KatoNStraight("k1"+i, 24.8 ,scene);
+      //let t1 = new K2.KatoNStraight("k1"+i, 24.8 ,scene);
+      let t1 = new K2.KatoNCurve("k1"+i, 12.8 ,30,scene);
       t1.mesh.position.x = (i*3.5);
       this.addPart(t1);
     }
@@ -220,8 +222,8 @@ class Engine {
             console.log('Error: can find part',from.name);
             return;
           }
-          let j1 = new K2.TrackJoiner(p1, to.index);
-          let j2 = new K2.TrackJoiner(p2, from.index);
+          let j1 = new K2.TrackJoiner(<Track>p1, to.index);
+          let j2 = new K2.TrackJoiner(<Track>p2, from.index);
           j1.joinWith(j2);
           tindex+= 2;
 
