@@ -133,10 +133,18 @@ class Engine {
       this.addPart(t1);
     }
     */
+   return;
     let t2 = new K2.KatoNCurve("k2", 12.8 ,30,scene);
-    t2.moveToOrigin();
-    //t2.mesh.rotation.y = Math.PI;
+   // t2.moveToOrigin();
+    t2.mesh.rotation.y = Math.PI;
+    t2.mesh.position.x += 1*12.8;
     this.addPart(t2);
+
+    let t3 = new K2.KatoNCurve("k2", 12.8 ,30,scene);
+    // t2.moveToOrigin();
+     //t3.mesh.rotation.y = Math.PI;
+     t3.mesh.position.x -= 1*12.8;
+     this.addPart(t3);
  /*   t1 = new K2.KatoNStraight("k2", 18.6 ,scene);
     t1.mesh.position.x = -5;
     this.addPart(t1);

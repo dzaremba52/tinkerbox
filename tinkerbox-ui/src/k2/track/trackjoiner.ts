@@ -57,7 +57,7 @@ class TrackJoiner {
         }
         let vec : BABYLON.Vector3 = this.track.mesh.rotation;
         console.log('to rotation y', this.track.mesh.rotation.y)
-        j.track.mesh.rotation.y += mult * (this.track.mesh.rotation.y + (Math.PI/180)*j.track.dimension[1] + da);
+        j.track.mesh.rotation.y += mult * (this.track.mesh.rotation.y+(Math.PI/180)*this.track.dimension[1]/2 + (Math.PI/180)*j.track.dimension[1]/2);
         console.log('from rotation y', j.track.mesh.rotation.y)
         
         vec  = this.track.mesh.position;
