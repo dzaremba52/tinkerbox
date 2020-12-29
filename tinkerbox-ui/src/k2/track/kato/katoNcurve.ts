@@ -28,9 +28,9 @@ class KatoNCurve extends Track {
 
     baseShape.push(baseShape[0]);  //close profile
 
-    let endAngle = degrees * (Math.PI/180);
+    let endAngle = degrees /1* (Math.PI/180);
     let delta = Math.PI/180;
-    let angle = -delta;
+    let angle = -1*(delta);
     let apath = [];
     while (angle <= endAngle) {
       angle += delta;
@@ -167,6 +167,16 @@ class KatoNCurve extends Track {
      this.mesh.position.x += x;
      this.mesh.position.z += z;
      */
+  }
+
+  moveToOrigin() {
+    let a = this.dimension[1] * (Math.PI/180);
+    let dx = 2*this.dimension[0]*Math.cos(a);
+    let dz = this.dimension[0]*Math.sin(a);
+    this.mesh.position.x -= dx;
+    //this.mesh.position.x -= (this.dimension[0]/2);
+    //this.mesh.position.x = 0;
+   // this.mesh.position.z -= dz;
   }
 }
 export {KatoNCurve};

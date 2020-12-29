@@ -7,6 +7,7 @@ import { PartFactory } from './part.factory';
 import {CreateSTL} from './STLExport'; 
 import {TrackJoiner} from './track/trackjoiner'
 import { Track } from './';
+import { RawTexture2DArray } from 'babylonjs';
 
 /**
  * Green River Software
@@ -120,13 +121,22 @@ class Engine {
 
   addTrack(scene) {
     
+    /*
     let c = 1;
     for (let i = 0; i < c; i++) {
       //let t1 = new K2.KatoNStraight("k1"+i, 24.8 ,scene);
       let t1 = new K2.KatoNCurve("k1"+i, 12.8 ,30,scene);
       t1.mesh.position.x = (i*3.5);
+      let dx = 2* 12.8;
+      t1.mesh.position.x = dx;
+      t1.mesh.rotation.y = Math.PI;
       this.addPart(t1);
     }
+    */
+    let t2 = new K2.KatoNCurve("k2", 12.8 ,30,scene);
+    t2.moveToOrigin();
+    //t2.mesh.rotation.y = Math.PI;
+    this.addPart(t2);
  /*   t1 = new K2.KatoNStraight("k2", 18.6 ,scene);
     t1.mesh.position.x = -5;
     this.addPart(t1);

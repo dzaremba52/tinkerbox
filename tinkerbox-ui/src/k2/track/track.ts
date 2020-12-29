@@ -9,6 +9,10 @@ class Track extends Part {
         this.isStraight = t == PartType.KATONSTRAIGHT;
         console.log(n, this.isStraight)
     }
+
+    moveToOrigin() {
+        
+    }
 }
 
 export {Track}
