@@ -8,6 +8,7 @@ import {CreateSTL} from './STLExport';
 import {TrackJoiner} from './track/trackjoiner'
 import { Track } from './track/track';
 import { Joint } from './track/joint';
+import { tick } from '@angular/core/testing';
 
 /**
  * Green River Software
@@ -119,6 +120,14 @@ class Engine {
     return this.camera;
   }
   addTrack(scene) {
+    let rad = 30;
+    let angle = 30;
+    let angleRads = angle * Math.PI/180;
+    let t1 = new K2.KatoNCurve('c1',rad, angle, scene); 
+    t1.mesh.rotation.y = Math.PI - angleRads/2;
+    this.addPart(t1);
+  }
+  addTrack1(scene) {
     let s1 = new K2.KatoNStraight('s1',24,scene);
     s1.mesh.position.x = 15;
     s1.mesh.rotation.y = 1.5;
@@ -156,6 +165,7 @@ class Engine {
     t1.mesh.position.z = dz;
 
     this.addPart(t1);
+
 
   }
   addTrack2(scene) {

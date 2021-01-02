@@ -153,8 +153,8 @@ class KatoNCurve extends Track {
     this.mesh.addChild(j.mesh);
 
     j = new Joint('1', this, color1, scene);
-    j.mesh.position.z = -1* (radius * Math.sin(d2)-0.5);
-    j.mesh.position.x = ((radius) * Math.cos(d2))-radius;
+    j.mesh.position.z = -1* (radius * Math.sin(d2)-0.4);
+    j.mesh.position.x = ((radius) * Math.cos(d2))-(radius-0.1);
     j.mesh.rotation.y = 1*(this.dimension[1]/2)*(Math.PI/180);
     this.joints.push(j);
     this.mesh.addChild(j.mesh)   
