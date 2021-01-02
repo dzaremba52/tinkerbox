@@ -6,8 +6,8 @@ import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
 import { PartFactory } from './part.factory';
 import {CreateSTL} from './STLExport'; 
 import {TrackJoiner} from './track/trackjoiner'
-import { Track } from './';
-import { RawTexture2DArray } from 'babylonjs';
+import { Track } from './track/track';
+import { Joint } from './track/joint';
 
 /**
  * Green River Software
@@ -118,47 +118,79 @@ class Engine {
   getCamera() {
     return this.camera;
   }
-
   addTrack(scene) {
-    
-    /*
-    let c = 1;
-    for (let i = 0; i < c; i++) {
-      //let t1 = new K2.KatoNStraight("k1"+i, 24.8 ,scene);
-      let t1 = new K2.KatoNCurve("k1"+i, 12.8 ,30,scene);
-      t1.mesh.position.x = (i*3.5);
-      let dx = 2* 12.8;
-      t1.mesh.position.x = dx;
-      t1.mesh.rotation.y = Math.PI;
-      this.addPart(t1);
-    }
-    */
-   return;
-    let t2 = new K2.KatoNCurve("k2", 12.8 ,30,scene);
-   // t2.moveToOrigin();
-    t2.mesh.rotation.y = Math.PI;
-    t2.mesh.position.x += 1*12.8;
-    this.addPart(t2);
+    let s1 = new K2.KatoNStraight('s1',24,scene);
+    s1.mesh.position.x = 15;
+    s1.mesh.rotation.y = 1.5;
+    s1.mesh.position.z = -10;
+    s1.mesh.computeWorldMatrix(true);
+    this.addPart(s1);
+    s1.mesh.showBoundingBox = true;
 
-    let t3 = new K2.KatoNCurve("k2", 12.8 ,30,scene);
-    // t2.moveToOrigin();
-     //t3.mesh.rotation.y = Math.PI;
-     t3.mesh.position.x -= 1*12.8;
-     this.addPart(t3);
- /*   t1 = new K2.KatoNStraight("k2", 18.6 ,scene);
-    t1.mesh.position.x = -5;
+    let j = <Joint>s1.joints[0]
+    j.mesh.computeWorldMatrix(true)   
+    console.log(j.mesh.getBoundingInfo().boundingBox.centerWorld)  
+    let c1 = j.mesh.getBoundingInfo().boundingBox.centerWorld;
+    j = s1.joints[1]
+    j.mesh.computeWorldMatrix(true)   
+    console.log(j.mesh.getBoundingInfo().boundingBox.centerWorld)
+
+    let rad = 30;
+    let angle = 30;
+    let angleRads = angle * Math.PI/180;
+    let t1 = new K2.KatoNCurve('c1',rad, angle, scene);
+    t1.mesh.rotation.y += (s1.mesh.rotation.y+(angleRads)/2);
+    j = <Joint>t1.joints[0]
+    j.mesh.computeWorldMatrix(true)   
+    console.log('curve joint 0',j.mesh.getBoundingInfo().boundingBox.centerWorld);
+    let c2 = j.mesh.getBoundingInfo().boundingBox.centerWorld;
+    j = t1.joints[1]
+    j.mesh.computeWorldMatrix(true)   
+    console.log('curve joint 1',j.mesh.getBoundingInfo().boundingBox.centerWorld);
+
+    //t1.mesh.rotation.y = 1.3;
+    //t1.mesh.showBoundingBox = true;
+    let dx = c1.x + -1*c2.x;
+    let dz = c1.z + -1*c2.z;
+    t1.mesh.position.x = dx;
+    t1.mesh.position.z = dz;
+
     this.addPart(t1);
-    t1 = new K2.KatoNStraight("k3", 12.4 ,scene);
-    t1.mesh.position.x = 5;
+
+  }
+  addTrack2(scene) {
+    let rad = 30;
+    let angle = 30;
+    let angleRads = angle * Math.PI/180;
+    let t1 = new K2.KatoNCurve('c1',rad, angle, scene);
+    t1.mesh.rotation.y = 1.3;
+    t1.mesh.showBoundingBox = true;
     this.addPart(t1);
-    t1 = new K2.KatoNStraight("k4", 6.2 ,scene);
-    t1.mesh.position.x = 10;
-    this.addPart(t1);  
-    
-    let c1 = new K2.KatoNCurve("c1",14.9,45, scene);
-    c1.mesh.position.x = -13;
-    this.addPart(c1)
-    */
+
+ 
+    let cord = 2*Math.sin(angleRads/4)*rad;
+    console.log('cord',cord);
+    let dx = -1*cord*Math.sin(Math.PI/2-angleRads);
+    let dz = -1*cord*Math.cos(Math.PI/2-angleRads);
+    //let dx = -1*rad*Math.cos(angleRads/2)+rad;
+    //let dz = -1*rad*Math.sin(angleRads/2);
+    //dz = cord;
+    //dx = cord;
+    let dax = Math.cos( (angleRads+t1.mesh.rotation.y)/2)*rad;
+    dx = -1*(rad - Math.cos( (angleRads+t1.mesh.rotation.y)/2)*rad);
+    dz = -1*(rad- Math.sin( ((Math.PI/2-angleRads)+t1.mesh.rotation.y)/2)*rad);
+
+    //dz = rad - Math.sqrt((rad*rad)-(dx*dx) );
+    console.log('Math.cos( (angleRads+t1.mesh.rotation.y)/2)*rad',Math.cos( (angleRads+t1.mesh.rotation.y)/2)*rad);
+    console.log('Math.sin( (angleRads+t1.mesh.rotation.y)/2)*rad',Math.sin( ((Math.PI/2-angleRads)+t1.mesh.rotation.y)/2)*rad)
+    console.log('rad',rad)
+    console.log('dx',dx,'dz',dz, 'dax',dax);
+    let color = new BABYLON.Color3(1.0, 0.0, 0.0);
+    let p1 = new BABYLON.Vector3(dx,2,dz);
+    let p2 = new BABYLON.Vector3(dx,2,0);
+    let line = new K2.Line('l1',p1,p2,color, scene);
+    this.addPart(line);
+
   }
   createGAP(scene) {
    // const cube = new Rod("c1",4,0.5,new BABYLON.Color3(1, 0.0, 1.0), scene);

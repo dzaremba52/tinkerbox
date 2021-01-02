@@ -58,6 +58,8 @@ enum PartType {
   QUARTER_BY_X,
   PLYWOOD,
   KATONSTRAIGHT,
-  KATONCURVE
+  KATONCURVE,
+  LINE,
+  JOINT
 }
 export {Part, PartType};
