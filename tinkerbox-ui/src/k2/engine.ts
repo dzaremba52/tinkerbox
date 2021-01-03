@@ -120,11 +120,22 @@ class Engine {
     return this.camera;
   }
   addTrack(scene) {
+    return;
     let rad = 30;
-    let angle = 30;
+    let angle = 90;
     let angleRads = angle * Math.PI/180;
     let t1 = new K2.KatoNCurve('c1',rad, angle, scene); 
-    t1.mesh.rotation.y = Math.PI - angleRads/2;
+    //t1.mesh.rotation.y = Math.PI - angleRads/2;
+    this.addPart(t1);
+    angle = 45
+    t1 = new K2.KatoNCurve('c1',rad, angle, scene); 
+    t1.mesh.position.x = 5;
+    this.addPart(t1);
+
+    angle = 45
+    rad = 15
+    t1 = new K2.KatoNCurve('c1',rad, angle, scene); 
+    t1.mesh.position.x = 10;
     this.addPart(t1);
   }
   addTrack1(scene) {

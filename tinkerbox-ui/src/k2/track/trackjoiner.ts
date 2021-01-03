@@ -56,13 +56,28 @@ class TrackJoiner {
             da = Math.PI;
         }
         let vec : BABYLON.Vector3 = this.track.mesh.rotation;
-        console.log('to rotation y', this.track.mesh.rotation.y)
+        //console.log('to rotation y', this.track.mesh.rotation.y)
         j.track.mesh.rotation.y += mult * (this.track.mesh.rotation.y+(Math.PI/180)*this.track.dimension[1]/2 + (Math.PI/180)*j.track.dimension[1]/2);
-        console.log('from rotation y', j.track.mesh.rotation.y)
+        //console.log('from rotation y', j.track.mesh.rotation.y)
         
-        vec  = this.track.mesh.position;
-        j.track.mesh.position = new BABYLON.Vector3(vec.x, vec.y, vec.z);
-  
+        //vec  = this.track.mesh.position;
+        //j.track.mesh.position = new BABYLON.Vector3(vec.x, vec.y, vec.z);
+
+        // Do the position
+        let thisJoint = <Joint>this.track.joints[this.index];
+        let thatJoint = j.track.joints[j.index];
+        thisJoint.mesh.computeWorldMatrix(true);
+        thatJoint.mesh.computeWorldMatrix(true);
+        //console.log('thisCenter', thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
+        //console.log('thatCenter', thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
+        //j.track.mesh.position = new BABYLON.Vector3(x, vec.y, z);
+        let c1 = thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
+        let c2 = thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
+        let dx = c1.x + -1*c2.x;
+        let dz = c1.z + -1*c2.z;
+        j.track.mesh.position.x = dx;
+        j.track.mesh.position.z = dz;
+
     }
 
     joinStraightCurves(j: TrackJoiner) {

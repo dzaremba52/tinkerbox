@@ -18,7 +18,7 @@ class KatoNCurve extends Track {
     this.dimension[1] = degrees;
 
     //Shape profile of base
-    let baseWidth = 1.0;
+    let baseWidth = 1.2;
     let baseHeight = 0.26;
     let baseShape = [
       new BABYLON.Vector3(baseWidth,  -baseHeight,0),
@@ -28,7 +28,16 @@ class KatoNCurve extends Track {
     ];
 
     baseShape.push(baseShape[0]);  //close profile
-
+    let bw = 2.4/2;
+    let tw = 2.0/2;
+    let bh = 0.5;
+    baseShape = [
+      new BABYLON.Vector3(-bw, 0 ,0),
+      new BABYLON.Vector3( -tw, bh ,0),
+      new BABYLON.Vector3( tw, bh ,0),
+      new BABYLON.Vector3(bw, 0 ,0),
+      new BABYLON.Vector3(-bw, 0 ,0)
+    ];
     let endAngle = degrees /2* (Math.PI/180);
     let delta = Math.PI/180;
     let angle = -1*(delta+degrees /2* (Math.PI/180));
@@ -80,6 +89,10 @@ class KatoNCurve extends Track {
     material.ambientColor = color;
     material.diffuseColor = color;
 
+    let topRail = 0.68;
+    let bottomRail = 0.6;
+    let tieHeight = 0.6;
+
     // first rail
     angle = -1*(delta+degrees /2* (Math.PI/180));
     apath = [];
@@ -90,12 +103,12 @@ class KatoNCurve extends Track {
 
     let mesh2= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-    mesh2.position = new BABYLON.Vector3(0,0.42,0);
+    mesh2.position = new BABYLON.Vector3(0,topRail,0);
     mesh2.material = material;
     this.mesh.addChild(mesh2);
     let mesh3= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-    mesh3.position = new BABYLON.Vector3(0,0.38,0);
+    mesh3.position = new BABYLON.Vector3(0,bottomRail,0);
     mesh3.material = material;
     this.mesh.addChild(mesh3);
 
@@ -108,12 +121,12 @@ class KatoNCurve extends Track {
     }
     mesh2 = BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-    mesh2.position = new BABYLON.Vector3(0,0.42,0);
+    mesh2.position = new BABYLON.Vector3(0,topRail,0);
     mesh2.material = material;
     this.mesh.addChild(mesh2);
     mesh3= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-    mesh3.position = new BABYLON.Vector3(0,0.38,0);
+    mesh3.position = new BABYLON.Vector3(0,bottomRail,0);
     mesh3.material = material;
     this.mesh.addChild(mesh3);
 
@@ -129,7 +142,7 @@ class KatoNCurve extends Track {
      angle = -1*(degrees /2* (Math.PI/180)-(2*delta));
      while (angle < (endAngle-(1*delta))) {
       let tie = BABYLON.MeshBuilder.CreateBox(n, {height: .015, width: 1.65, depth: 0.2});
-      tie.position = new BABYLON.Vector3(((radius+0.5)*Math.cos(angle))-0.5-radius, 0.28,  (radius+0.5)*Math.sin(angle));
+      tie.position = new BABYLON.Vector3(((radius+0.5)*Math.cos(angle))-0.5-radius, tieHeight,  (radius+0.5)*Math.sin(angle));
       tie.rotation = new BABYLON.Vector3(0,-angle,0); 
       tie.material = material;
       this.mesh.addChild(tie);
@@ -142,19 +155,19 @@ class KatoNCurve extends Track {
   addJoints(scene: BABYLON.Scene) {
     let color0 = BABYLON.Color3.FromHexString("#ff0000");
     let color1 = BABYLON.Color3.FromHexString("#0000ff");
-    let d2 = ((this.dimension[1]/2)+1.5)*(Math.PI/180)
+    let d2 = ((this.dimension[1]/2))*(Math.PI/180)
     let radius = this.dimension[0];
     
     let j = new Joint('0', this, color0, scene);
-    j.mesh.position.z = radius * Math.sin(d2);
-    j.mesh.position.x = ((radius) * Math.cos(d2))-radius;
-    j.mesh.rotation.y = -1*(this.dimension[1]/2)*(Math.PI/180);
+    j.mesh.position.z = radius * Math.sin(d2)-0.0;
+    j.mesh.position.x = ((radius) * Math.cos(d2))-(radius-0.0);
+    j.mesh.rotation.y = -1*((this.dimension[1]/2))*(Math.PI/180);
     this.joints.push(j);
     this.mesh.addChild(j.mesh);
 
     j = new Joint('1', this, color1, scene);
-    j.mesh.position.z = -1* (radius * Math.sin(d2)-0.4);
-    j.mesh.position.x = ((radius) * Math.cos(d2))-(radius-0.1);
+    j.mesh.position.z = -1* (radius * Math.sin(d2)-0.0);
+    j.mesh.position.x = ((radius) * Math.cos(d2))-(radius-0.0);
     j.mesh.rotation.y = 1*(this.dimension[1]/2)*(Math.PI/180);
     this.joints.push(j);
     this.mesh.addChild(j.mesh)   
