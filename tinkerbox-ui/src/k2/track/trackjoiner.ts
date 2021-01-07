@@ -90,7 +90,10 @@ class TrackJoiner {
         let y = 0; 
         if (this.index == 1 && j.index == 1) {
             y = Math.PI/180*this.track.dimension[1]/2 + vec.y;
+        } else if (this.index == 0 && j.index == 1) {
+            y = 1*(Math.PI-Math.PI/180*this.track.dimension[1]/2) + vec.y;
         }
+
         j.track.mesh.rotation = new BABYLON.Vector3(vec.x, y, vec.z);
         console.log('vec.y', vec.y,'y', y,'Math.PI/180*this.track.dimension[1]/2',Math.PI/180*this.track.dimension[1]/2);
 
