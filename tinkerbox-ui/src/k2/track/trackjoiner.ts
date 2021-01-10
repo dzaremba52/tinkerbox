@@ -102,13 +102,17 @@ class TrackJoiner {
         let thatJoint = j.track.joints[j.index];
         thisJoint.mesh.computeWorldMatrix(true);
         thatJoint.mesh.computeWorldMatrix(true);
-        //console.log('thisCenter', thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
-        //console.log('thatCenter', thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
+        console.log('thisCenter', thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
+        console.log('thatCenter', thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
         //j.track.mesh.position = new BABYLON.Vector3(x, vec.y, z);
         let c1 = thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
         let c2 = thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
-        let dx = c1.x + -1*c2.x;
+        let dx = c1.x  + -1*c2.x;
         let dz = c1.z + -1*c2.z;
+        if (dx < -90) {
+            dx = c1.x
+        }
+        console.log('dx',dx,'dz',dz)
         j.track.mesh.position.x = dx;
         j.track.mesh.position.z = dz;       
         
