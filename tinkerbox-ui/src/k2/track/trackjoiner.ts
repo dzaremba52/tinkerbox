@@ -109,7 +109,7 @@ class TrackJoiner {
         let c2 = thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
         let dx = c1.x  + -1*c2.x;
         let dz = c1.z + -1*c2.z;
-        if (dx < -90) {
+        if (dx < -80) {
             dx = c1.x
         }
         console.log('dx',dx,'dz',dz)
