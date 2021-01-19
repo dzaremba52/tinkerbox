@@ -174,9 +174,12 @@ class TrackJoiner {
         j.track.mesh.position.z = dz;
   
     }
-    static getNameAndIndex(token : string) {
+    static getNameAndIndex(machineName : string, token : string) {
         let s = token.split('.');
         let name = s[0];
+        if (!name.includes(machineName)) {
+            name = machineName + '.' + name;
+        }
         let index = parseInt(s[1]);
         return {'name' : name, 'index' : index};
     }

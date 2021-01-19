@@ -264,11 +264,16 @@ class Engine {
   }
   loadMachineFromJSON(data : Object) {
     let parts = data['parts'];
+    let mname = data['machineName']
     if (parts != null) {
       console.log("num parts",parts.length);
       parts.forEach((p)=> {
         let part = PartFactory.createPartFromObject(p, this.scene);
         if (part != null) {
+          if (!part.name.includes(mname)) {
+            part.name = mname +'.' + part.name
+          }
+          console.log(part.name)
           this.addPart(part);
         }
      })
@@ -299,8 +304,8 @@ class Engine {
         let ca = c['connect'];
         let tindex = 0;
         while(tindex < ca.length-1) {
-          let to = K2.TrackJoiner.getNameAndIndex(ca[tindex]);
-          let from = K2.TrackJoiner.getNameAndIndex(ca[tindex+1]);
+          let to = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex]);
+          let from = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex+1]);
           console.log(to,from);
           let p1 = this.getPart(to.name);
           if (p1 == null) {
