@@ -273,6 +273,25 @@ class Engine {
         }
      })
     }
+    let grades = data['grades'];
+    if (grades != null) {
+      grades.forEach((g)=>{
+        let ga = g['grade'];
+        let gindex = 0;
+        while(gindex < ga.length-1) {
+          let tid = ga[gindex];
+          let grade = parseInt(ga[gindex+1]);
+          console.log('Grading ',tid, tid,grade);
+          let track = <Track>this.getPart(tid);
+          if (track == null) {
+            console.log('Error: cant find part', tid);
+            return
+          }
+          track.grade = grade;
+          gindex += 2;
+        }
+      })
+    }
     let connects = data['connections'];
     if (connects != null) {
       console.log('connects', connects.length);
@@ -301,6 +320,7 @@ class Engine {
           }
        })
     }
+
   }
 
   

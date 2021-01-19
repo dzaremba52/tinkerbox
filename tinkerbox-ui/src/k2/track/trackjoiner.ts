@@ -36,14 +36,24 @@ class TrackJoiner {
         let vec : BABYLON.Vector3 = this.track.mesh.position;
         j.track.mesh.position = new BABYLON.Vector3(vec.x, vec.y, vec.z);
         vec = this.track.mesh.rotation;
-        j.track.mesh.rotation = new BABYLON.Vector3(vec.x, vec.y, vec.z);
+        j.track.mesh.rotation = new BABYLON.Vector3(0, vec.y, vec.z);
         let dl = (this.track.dimension[2]+ j.track.dimension[2])/2;
         let dz = (dl * Math.cos(this.track.mesh.rotation.y)) * mult;
         let dx = (dl * Math.sin(this.track.mesh.rotation.y)) * mult;
         console.log(dl,dx,dz)
         j.track.mesh.position.x += dx;
         j.track.mesh.position.z += dz;
-
+        if (j.track.grade != 0) {
+            let rad = (90 * (j.track.grade/100))*Math.PI/180;
+            j.track.mesh.rotation.x = rad;
+            console.log('grade ',j.id,rad)
+            j.track.mesh.position.y = -1*(Math.sin(rad)*(j.track.dimension[2]/2))-(j.track.dimension[0]/1);
+        }
+        let thisJoint = <Joint>this.track.joints[this.index];
+        thisJoint.mesh.computeWorldMatrix(true);
+        console.log('this.y',this.track.mesh.position.y,"j.y",j.track.mesh.position.y,'joint.y',thisJoint.mesh.position.y);
+        
+        //j.track.mesh.position.y +=  thisJoint.mesh.position.y + j.track.mesh.position.y; //+this.track.mesh.position.y
     }
 
     joinCurves(j : TrackJoiner) {
