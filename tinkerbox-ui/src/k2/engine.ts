@@ -284,7 +284,7 @@ class Engine {
         let ga = g['grade'];
         let gindex = 0;
         while(gindex < ga.length-1) {
-          let tid = ga[gindex];
+          let tid = mname+"."+ga[gindex];
           let grade = parseInt(ga[gindex+1]);
           console.log('Grading ',tid, tid,grade);
           let track = <Track>this.getPart(tid);
