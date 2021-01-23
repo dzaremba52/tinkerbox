@@ -44,40 +44,14 @@ class TrackJoiner {
         j.track.mesh.position.x += dx;
         j.track.mesh.position.z += dz;
         this.applyGrades(j);
-        /**  
-        let ny = 0
-        if (j.track.grade != 0) {
-            let rad = (90 * (j.track.grade/100))*Math.PI/180;
-            j.track.mesh.rotation.x = rad;
-            console.log('grade ',j.id,rad)
-            ny = -1*(Math.sin(rad)*(j.track.dimension[2]/2));
-        }
-        let dy = 0;
-        if (this.track.grade != 0) {
-            let grad = (90 * (this.track.grade/100))*Math.PI/180;
-            dy = -1*Math.sin(grad)*(this.track.dimension[2]/2);
-        }
-        let py = this.track.mesh.position.y;
-        console.log('ny',ny,'dy',dy, "py",py); 
-        
-        j.track.mesh.position.y =  dy+ny+py;
-        console.log('final y',j.track.mesh.position.y)
-        **/
     }
     applyGrades(j : TrackJoiner) {
-        let ny = 0
-        if (j.track.grade != 0) {
-            let rad = (90 * (j.track.grade/100))*Math.PI/180;
-            j.track.mesh.rotation.x = rad;
-            console.log('grade ',j.id,rad)
-            ny = -1*(Math.sin(rad)*(j.track.dimension[2]/2));
-        }
-        let dy = 0;
-        if (this.track.grade != 0) {
-            let grad = (90 * (this.track.grade/100))*Math.PI/180;
-            dy = -1*Math.sin(grad)*(this.track.dimension[2]/2);
-        }
+        let ny = this.applyGradeAndComputeY(j.track)
+        let dy = this.computeYFromGrade(this.track);
         let py = this.track.mesh.position.y;
+        if (!j.track.isStraight) {
+            py = 0;
+        }
         console.log('ny',ny,'dy',dy, "py",py); 
         
         j.track.mesh.position.y =  dy+ny+py;
@@ -85,26 +59,42 @@ class TrackJoiner {
 
     }
 
-    applyGradesCurves(j : TrackJoiner) {
-        let ny = 0
-        if (j.track.grade != 0) {
-            let rad = (90 * (j.track.grade/100))*Math.PI/180;
-            j.track.mesh.rotation.x = rad;
-            console.log('grade ',j.id,rad)
-            ny = -1*(Math.sin(rad)*(j.track.dimension[2]/2));
-        }
-        let dy = 0;
-        if (this.track.grade != 0) {
-            let grad = (90 * (this.track.grade/100))*Math.PI/180;
-            dy = -1*Math.sin(grad)*(this.track.dimension[2]/2);
-        }
-        let py = this.track.mesh.position.y;
-        console.log('ny',ny,'dy',dy, "py",py); 
-        
-        j.track.mesh.position.y =  dy+ny+py;
-        console.log('final y',j.track.mesh.position.y)
-
+    applyGradeAndComputeY(t : Track) : number {
+        let dy : number = 0;
+       if (t.grade != 0) {
+            let rad = (90 * (t.grade/100))*Math.PI/180;
+            t.mesh.rotation.x = rad;
+            console.log('grade ',t.name,rad);
+            if (t.isStraight) {
+                dy = -1*(Math.sin(rad)*(t.dimension[2]/2));
+            } else {
+                let joint = <Joint>t.joints[0];
+                joint.mesh.computeWorldMatrix(true);
+                let c1 = joint.mesh.getBoundingInfo().boundingBox.centerWorld;
+                dy = -c1.y;
+            }
+        } 
+        return dy;
     }
+    computeYFromGrade(t : Track) : number {
+        let y = 0;
+        if (t.grade != 0) {
+            let grad = (90 * (t.grade/100))*Math.PI/180;
+            console.log('compute Y for',t.name,t.grade);
+            if (t.isStraight) {
+                y = -1*Math.sin(grad)*(t.dimension[2]/2);
+            } else {
+                let joint = <Joint>t.joints[1];
+                joint.mesh.computeWorldMatrix(true);
+                let c1 = joint.mesh.getBoundingInfo().boundingBox.centerWorld;
+                console.log("c1",c1)
+                y = c1.y/1;                
+            }
+        }
+        return y;
+    }
+
+
     joinCurves(j : TrackJoiner) {
         let mult = 1;
         if (this.index == 1 && j.index == 0) {
@@ -142,7 +132,7 @@ class TrackJoiner {
         j.track.mesh.position.x = dx;
         j.track.mesh.position.z = dz;
 
-        this.applyGradesCurves(j);
+        this.applyGrades(j);
 
     }
     joinCurveStraight(j : TrackJoiner) {
@@ -175,7 +165,10 @@ class TrackJoiner {
         }
         console.log('dx',dx,'dz',dz)
         j.track.mesh.position.x = dx;
-        j.track.mesh.position.z = dz;       
+        j.track.mesh.position.z = dz;   
+        
+        this.applyGrades(j);
+
         
     }
     joinStraightCurves(j: TrackJoiner) {
@@ -223,6 +216,9 @@ class TrackJoiner {
         let dz = c1.z + -1*c2.z;
         j.track.mesh.position.x = dx;
         j.track.mesh.position.z = dz;
+
+        this.applyGrades(j);
+
   
     }
     static getNameAndIndex(machineName : string, token : string) {

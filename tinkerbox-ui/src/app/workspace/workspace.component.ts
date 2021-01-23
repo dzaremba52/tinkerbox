@@ -1,9 +1,9 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import * as K2 from '../../k2';
-import {ConnectorService} from '../services/connector.service'
-import {MachineService} from '../services/machine.service'
-import {PartFactory} from '../../k2/part.factory'
-import {Part} from '../domain/Part'
+import { ConnectorService } from '../services/connector.service'
+import { MachineService } from '../services/machine.service'
+import { PartFactory } from '../../k2/part.factory'
+import { Part } from '../domain/Part'
 import { PickListModule } from 'primeng';
 @Component({
   selector: 'app-workspace',
@@ -18,49 +18,53 @@ export class WorkspaceComponent implements OnInit {
 
   ngOnInit() {
     this.canvas = document.getElementById('theCanvas') as HTMLCanvasElement;
-    this.canvas.addEventListener('dragover',this.onDragOver, false);
-   // this.canvas.addEventListener('drop',this.onDrop, false);
-   
+    this.canvas.addEventListener('dragover', this.onDragOver, false);
+    // this.canvas.addEventListener('drop',this.onDrop, false);
+
     this.engine = new K2.Engine(this.canvas);
     this.connect.setEngine(this.engine);
   }
 
   ngAfterViewInit() {
     console.log('afterview init');
-    let sub = this.machines.downloadMachine("tests/test-12-grade-str.json").subscribe(
-      x => {
-        console.log('next',x);
-        let machine = x['machine'];
-        this.engine.loadMachineFromJSON(machine);
-       },
-      e => console.log('error',e),
-      () => {
-        console.log('complete');
-      }
-    );     
+    //let machineName = "tests/test-13-grade-cur.json";
+    let machineName = "tests/test-12-grade-str.json";
+       if (machineName != null) {
+      let sub = this.machines.downloadMachine(machineName).subscribe(
+        x => {
+          console.log('next', x);
+          let machine = x['machine'];
+          this.engine.loadMachineFromJSON(machine);
+        },
+        e => console.log('error', e),
+        () => {
+          console.log('complete');
+        }
+      );
+    }
   }
-@HostListener('drop', ['$event'])
+  @HostListener('drop', ['$event'])
   onDrop(event) {
-    console.log('drop',this);
+    console.log('drop', this);
     this.connect.objectEditor.display = true;
     this.connect.objectEditor.setPart(this.connect.getSelectedPart());
-    event.preventDefault();   
+    event.preventDefault();
   }
   onDragOver(event) {
     console.log('dragover');
     event.preventDefault();
   }
 
- 
-/*
-  @HostListener('click', ['$event'])
-  onClick(event) {
-    console.log('clicked ', event.clientX, event.clientY);
-    let result = this.engine.scene.pick(event.clientX, event.clientY);
-    console.log('picked', result);
-    if (result.hit) {
-      console.log("Picked object",result.pickedMesh.id,"at distance",result.distance);
-    }
- }
- */
+
+  /*
+    @HostListener('click', ['$event'])
+    onClick(event) {
+      console.log('clicked ', event.clientX, event.clientY);
+      let result = this.engine.scene.pick(event.clientX, event.clientY);
+      console.log('picked', result);
+      if (result.hit) {
+        console.log("Picked object",result.pickedMesh.id,"at distance",result.distance);
+      }
+   }
+   */
 }
