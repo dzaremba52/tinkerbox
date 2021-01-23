@@ -85,6 +85,26 @@ class TrackJoiner {
 
     }
 
+    applyGradesCurves(j : TrackJoiner) {
+        let ny = 0
+        if (j.track.grade != 0) {
+            let rad = (90 * (j.track.grade/100))*Math.PI/180;
+            j.track.mesh.rotation.x = rad;
+            console.log('grade ',j.id,rad)
+            ny = -1*(Math.sin(rad)*(j.track.dimension[2]/2));
+        }
+        let dy = 0;
+        if (this.track.grade != 0) {
+            let grad = (90 * (this.track.grade/100))*Math.PI/180;
+            dy = -1*Math.sin(grad)*(this.track.dimension[2]/2);
+        }
+        let py = this.track.mesh.position.y;
+        console.log('ny',ny,'dy',dy, "py",py); 
+        
+        j.track.mesh.position.y =  dy+ny+py;
+        console.log('final y',j.track.mesh.position.y)
+
+    }
     joinCurves(j : TrackJoiner) {
         let mult = 1;
         if (this.index == 1 && j.index == 0) {
@@ -121,6 +141,8 @@ class TrackJoiner {
         let dz = c1.z + -1*c2.z;
         j.track.mesh.position.x = dx;
         j.track.mesh.position.z = dz;
+
+        this.applyGradesCurves(j);
 
     }
     joinCurveStraight(j : TrackJoiner) {

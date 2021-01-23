@@ -4,6 +4,7 @@ import {Catalog, Part} from '../../domain/Part'
 import { MenuItem } from 'primeng/api';
 import {PartCatalogService} from '../../services/part-catalog.service'
 import { MenuItemContent } from 'primeng';
+
  
 
 @Component({
@@ -45,8 +46,7 @@ export class UiToolbarComponent implements OnInit {
       menuitem.items.push(subitem);
     })
   }
-
-  
+ 
   populateCatalog() {
     this.parts = [];
     let sub = this.catalog.getAll().subscribe(

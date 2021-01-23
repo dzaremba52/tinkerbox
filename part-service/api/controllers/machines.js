@@ -1,6 +1,6 @@
 const AWS = require("aws-sdk");
 const config = require('../../config');
-
+const fs = require('fs');
 console.log('settings', config.endpoint);
 AWS.config.update({
     region: "us-east-1",
@@ -195,11 +195,18 @@ var deleteMachine= function(req, res) {
          
 
 };
-var uploadMachine = function(req,req) {
+var downloadMachine = function(req,res) {
     const user = 'foo';
-    console.log('upload');
-    let resp = {Status:"OK", userId: user};
-    res.status(200).json(resp);
+    const mname = req.params.machineName;
+    const folder = req.params.folder;
+    const fname = '/var/lib/models/'+folder+'/'+mname
+    console.log('download ',fname);
+    fs.readFile(fname, 'utf8', function(err, data) {
+        if (err) throw err;
+        console.log('download success');
+        let resp = {Status:"OK", userId: user, machine: JSON.parse(data)};
+        res.status(200).json(resp);
+       });    
 
 }
 module.exports =  {
@@ -209,5 +216,5 @@ module.exports =  {
     deleteMachine : deleteMachine,
     getMachinesForUser : getMachinesForUser,
     getMachineNames : getMachineNames,
-    uploadMachine : uploadMachine
+    downloadMachine : downloadMachine
 };

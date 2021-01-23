@@ -16,5 +16,8 @@ services:
       - dynamodb
     ports:
         - 3000:3000
+    volumes:
+      - /home/don/code/tinkerbox/models:/var/lib/models
+    
 
 

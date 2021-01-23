@@ -8,7 +8,7 @@ import { UiStateService } from './ui-state.service';
 export class MachineService {
   machinesUrl = "http://localhost:3000/api/machines";
   namesUrl = "http://localhost:3000/api/machine/names";
- 
+  downloadUrl = "http://localhost:3000/api/machine/download";
 
   constructor(private http: HttpClient, private state : UiStateService) { 
   }
@@ -30,5 +30,9 @@ export class MachineService {
   
   getMachine(name : string)  :Observable<Object> {
     return this.http.get<Object>(this.machinesUrl+"/"+this.state.userId+"/"+name);
+  }
+
+  downloadMachine(name : string) : Observable<Object> {
+    return this.http.get<Object>(this.downloadUrl+"/"+name);
   }
 }

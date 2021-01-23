@@ -30,7 +30,7 @@ router
     .route('/machine/names/:userId')
     .get(machines.getMachineNames)
 router
-    .route('/upload/machine')
-    .post(machines.uploadMachine)
+    .route('/machine/download/:folder/:machineName')
+    .get(machines.downloadMachine)
 
 module.exports = router;

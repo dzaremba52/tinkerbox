@@ -23,7 +23,7 @@ var getAll = function(req, res) {
     
     let prom = docClient.scan(params).promise();
     prom.then(data => {
-        console.log(data);
+        //console.log(data);
         res.status(200).json(JSON.stringify(data)) ,
         error => {
             res.status(500).json(JSON.stringify(error));

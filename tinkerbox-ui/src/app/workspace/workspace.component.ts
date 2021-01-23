@@ -1,6 +1,7 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import * as K2 from '../../k2';
 import {ConnectorService} from '../services/connector.service'
+import {MachineService} from '../services/machine.service'
 import {PartFactory} from '../../k2/part.factory'
 import {Part} from '../domain/Part'
 import { PickListModule } from 'primeng';
@@ -12,7 +13,7 @@ import { PickListModule } from 'primeng';
 export class WorkspaceComponent implements OnInit {
 
   canvas: HTMLCanvasElement;
-  constructor(private connect: ConnectorService) { }
+  constructor(private connect: ConnectorService, private machines: MachineService) { }
   engine: K2.Engine;
 
   ngOnInit() {
@@ -24,6 +25,20 @@ export class WorkspaceComponent implements OnInit {
     this.connect.setEngine(this.engine);
   }
 
+  ngAfterViewInit() {
+    console.log('afterview init');
+    let sub = this.machines.downloadMachine("tests/test-12-grade-str.json").subscribe(
+      x => {
+        console.log('next',x);
+        let machine = x['machine'];
+        this.engine.loadMachineFromJSON(machine);
+       },
+      e => console.log('error',e),
+      () => {
+        console.log('complete');
+      }
+    );     
+  }
 @HostListener('drop', ['$event'])
   onDrop(event) {
     console.log('drop',this);
@@ -35,6 +50,8 @@ export class WorkspaceComponent implements OnInit {
     console.log('dragover');
     event.preventDefault();
   }
+
+ 
 /*
   @HostListener('click', ['$event'])
   onClick(event) {
