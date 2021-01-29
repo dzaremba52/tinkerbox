@@ -13,7 +13,7 @@ class TrackJoiner {
     }
 
     joinWith(j: TrackJoiner) {
-        console.log('Joining ', this.track.name, 'with', j.track.name);
+        console.log('Joining ', this.track.name, this.track.grade,'with', j.track.name, j.track.grade);
         if (this.track.isStraight && j.track.isStraight) {
             return this.joinStraights(j);
         } else if (!this.track.isStraight && !j.track.isStraight) {
@@ -43,6 +43,7 @@ class TrackJoiner {
         console.log(dl,dx,dz)
         j.track.mesh.position.x += dx;
         j.track.mesh.position.z += dz;
+        j.track.mesh.position.y += this.track.mesh.position.y
         this.applyGrades(j);
     }
     applyGrades(j : TrackJoiner) {
@@ -52,6 +53,10 @@ class TrackJoiner {
         if (!j.track.isStraight) {
             py = 0;
         }
+        if (this.track.isStraight != j.track.isStraight) {
+            py = 0;
+        }
+ 
         console.log('ny',ny,'dy',dy, "py",py); 
         
         j.track.mesh.position.y =  dy+ny+py;
@@ -61,7 +66,7 @@ class TrackJoiner {
 
     applyGradeAndComputeY(t : Track) : number {
         let dy : number = 0;
-       if (t.grade != 0) {
+        if (t.grade != 0) {
             let rad = (90 * (t.grade/100))*Math.PI/180;
             t.mesh.rotation.x = rad;
             console.log('grade ',t.name,rad);
@@ -145,7 +150,7 @@ class TrackJoiner {
             y = 1*(Math.PI-Math.PI/180*this.track.dimension[1]/2) + vec.y;
         }
 
-        j.track.mesh.rotation = new BABYLON.Vector3(vec.x, y, vec.z);
+        j.track.mesh.rotation = new BABYLON.Vector3(0, y, vec.z);
         console.log('vec.y', vec.y,'y', y,'Math.PI/180*this.track.dimension[1]/2',Math.PI/180*this.track.dimension[1]/2);
 
         // Do the position
@@ -166,7 +171,7 @@ class TrackJoiner {
         console.log('dx',dx,'dz',dz)
         j.track.mesh.position.x = dx;
         j.track.mesh.position.z = dz;   
-        
+        //j.track.mesh.position.y += this.track.mesh.position.y       
         this.applyGrades(j);
 
         

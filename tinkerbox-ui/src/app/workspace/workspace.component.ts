@@ -27,8 +27,10 @@ export class WorkspaceComponent implements OnInit {
 
   ngAfterViewInit() {
     console.log('afterview init');
-    //let machineName = "tests/test-13-grade-cur.json";
-    let machineName = "layouts/thd_graded.json";
+    //let machineName = "tests/test-12-grade-str.json";
+    //let machineName = "tests/test-14-grade-cur-str.json";
+    let machineName = "tests/test-15-grade-str-cur.json";
+    //let machineName = "layouts/thd_graded.json";
        if (machineName != null) {
       let sub = this.machines.downloadMachine(machineName).subscribe(
         x => {
