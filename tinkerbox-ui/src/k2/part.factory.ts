@@ -55,7 +55,10 @@ class PartFactory {
         const position = part['position'];
         const euler = part['euler'];
         const color = part['color'];
-        let bcolor = null;
+        euler.x = this.convertToRadsIfNeeded(euler.x);
+        euler.y = this.convertToRadsIfNeeded(euler.y);
+        euler.z = this.convertToRadsIfNeeded(euler.z);
+               let bcolor = null;
         if (color != null) {
             bcolor = new BABYLON.Color3(color.r, color.g, color.b);
         }
@@ -103,6 +106,13 @@ class PartFactory {
         return k2part;
     }
 
+    static convertToRadsIfNeeded(v : number): number {
+        if (Math.abs(v) < Math.PI*2) {
+            return v
+        } else {
+            return v * (Math.PI/180)
+        }
+    }
     static getColorFromHex(hex : string) : BABYLON.Color3 {
         let r = parseInt(hex.slice(1,3), 16) /255.0;
         let g = parseInt(hex.slice(3,5), 16) /255.0;

@@ -40,61 +40,83 @@ class TrackJoiner {
         let dl = (this.track.dimension[2]+ j.track.dimension[2])/2;
         let dz = (dl * Math.cos(this.track.mesh.rotation.y)) * mult;
         let dx = (dl * Math.sin(this.track.mesh.rotation.y)) * mult;
-        console.log(dl,dx,dz)
+        //console.log(dl,dx,dz)
         j.track.mesh.position.x += dx;
         j.track.mesh.position.z += dz;
         j.track.mesh.position.y += this.track.mesh.position.y
         this.applyGrades(j);
     }
     applyGrades(j : TrackJoiner) {
-        let ny = this.applyGradeAndComputeY(j.track)
-        let dy = this.computeYFromGrade(this.track);
+        // ny is the amount to raise y so that both ends are over 0
+        // ny is always positive
+        let ny = this.applyGradeAndComputeY(j.track, j.index)
+        // dy is the height we pick up from the track we are connecting too
+        let dy = this.computeYFromGrade(this.track, this.index);
         let py = this.track.mesh.position.y;
-        if (!j.track.isStraight) {
+        if (this.track.isStraight  && j.track.isStraight) {
+            py = py;
+        } else if (this.track.isStraight  && !j.track.isStraight) {
+            py = py;
+        } else if (!this.track.isStraight  && j.track.isStraight) {
+            py = 0;
+        } else if (!this.track.isStraight  && !j.track.isStraight) {
             py = 0;
         }
-        if (this.track.isStraight != j.track.isStraight) {
-            py = 0;
+        dy = dy < 0 ? dy*-1 : dy;
+        if (this.track.grade == 0 && j.track.grade == 0) {
+            j.track.mesh.position.y = this.track.mesh.position.y;
+        } else {
+            j.track.mesh.position.y =  dy+ny+py;
         }
- 
-        console.log('ny',ny,'dy',dy, "py",py); 
+        console.log('ny grade of that:',ny,' dy grade of this',dy, "py pos of this",py,'final y',j.track.mesh.position.y); 
         
-        j.track.mesh.position.y =  dy+ny+py;
-        console.log('final y',j.track.mesh.position.y)
+ 
 
     }
 
-    applyGradeAndComputeY(t : Track) : number {
+    applyGradeAndComputeY(t : Track, tid : number) : number {
         let dy : number = 0;
+        console.log('apply grade to ',t.name, ' grade ',t.grade, "index ",tid)
         if (t.grade != 0) {
             let rad = (90 * (t.grade/100))*Math.PI/180;
+            rad = tid == 0 ? rad : rad *-1;
             t.mesh.rotation.x = rad;
             console.log('grade ',t.name,rad);
             if (t.isStraight) {
                 dy = -1*(Math.sin(rad)*(t.dimension[2]/2));
             } else {
-                let joint = <Joint>t.joints[0];
+                let index = t.grade > 0 ? 0 : 1;
+                let joint = <Joint>t.joints[index];
                 joint.mesh.computeWorldMatrix(true);
                 let c1 = joint.mesh.getBoundingInfo().boundingBox.centerWorld;
-                dy = -c1.y;
+                dy = t.grade < 0 ? c1.y : -c1.y;
+                console.log('cy.y', c1.y)
             }
         } 
+        if ( tid == 1 || t.grade < 0) {
+            dy = dy * -1;
+        }
         return dy;
     }
-    computeYFromGrade(t : Track) : number {
+    computeYFromGrade(t : Track, tid : number) : number {
         let y = 0;
         if (t.grade != 0) {
             let grad = (90 * (t.grade/100))*Math.PI/180;
-            console.log('compute Y for',t.name,t.grade);
+            //console.log('compute Y for',t.name,t.grade);
             if (t.isStraight) {
                 y = -1*Math.sin(grad)*(t.dimension[2]/2);
             } else {
-                let joint = <Joint>t.joints[1];
+
+                let index =tid;
+                let joint = <Joint>t.joints[index];
                 joint.mesh.computeWorldMatrix(true);
                 let c1 = joint.mesh.getBoundingInfo().boundingBox.centerWorld;
-                console.log("c1",c1)
+                //console.log("c1",c1)
                 y = c1.y/1;                
             }
+        }
+        if (t.grade < 0 ) {
+            y = y * -1;
         }
         return y;
     }
@@ -112,12 +134,12 @@ class TrackJoiner {
             da = Math.PI;
         }
         let vec : BABYLON.Vector3 = this.track.mesh.rotation;
-        console.log('to rotation y', this.track.mesh.rotation.y)
+        //console.log('to rotation y', this.track.mesh.rotation.y)
         j.track.mesh.rotation.y += mult * (mult*this.track.mesh.rotation.y+(Math.PI/180)*this.track.dimension[1]/2 
             + 1*(Math.PI/180)*j.track.dimension[1]/2);
-        console.log('this.track.dimension[1]/2',this.track.dimension[1]/2,(Math.PI/180)*this.track.dimension[1]/2)
-        console.log('j.track.dimension[1]/2',j.track.dimension[1]/2,(Math.PI/180)*j.track.dimension[1]/2)
-        console.log('from rotation y', j.track.mesh.rotation.y)
+        //console.log('this.track.dimension[1]/2',this.track.dimension[1]/2,(Math.PI/180)*this.track.dimension[1]/2)
+        //console.log('j.track.dimension[1]/2',j.track.dimension[1]/2,(Math.PI/180)*j.track.dimension[1]/2)
+        //console.log('from rotation y', j.track.mesh.rotation.y)
         
         //vec  = this.track.mesh.position;
         //j.track.mesh.position = new BABYLON.Vector3(vec.x, vec.y, vec.z);
@@ -151,15 +173,15 @@ class TrackJoiner {
         }
 
         j.track.mesh.rotation = new BABYLON.Vector3(0, y, vec.z);
-        console.log('vec.y', vec.y,'y', y,'Math.PI/180*this.track.dimension[1]/2',Math.PI/180*this.track.dimension[1]/2);
+        //console.log('vec.y', vec.y,'y', y,'Math.PI/180*this.track.dimension[1]/2',Math.PI/180*this.track.dimension[1]/2);
 
         // Do the position
         let thisJoint = <Joint>this.track.joints[this.index];
         let thatJoint = j.track.joints[j.index];
         thisJoint.mesh.computeWorldMatrix(true);
         thatJoint.mesh.computeWorldMatrix(true);
-        console.log('thisCenter', thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
-        console.log('thatCenter', thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
+        //console.log('thisCenter', thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
+        //console.log('thatCenter', thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
         //j.track.mesh.position = new BABYLON.Vector3(x, vec.y, z);
         let c1 = thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
         let c2 = thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
@@ -168,7 +190,7 @@ class TrackJoiner {
         if (dx < -80) {
             dx = c1.x
         }
-        console.log('dx',dx,'dz',dz)
+        //console.log('dx',dx,'dz',dz)
         j.track.mesh.position.x = dx;
         j.track.mesh.position.z = dz;   
         //j.track.mesh.position.y += this.track.mesh.position.y       
@@ -203,8 +225,8 @@ class TrackJoiner {
                 y = vec.y + Math.PI + Math.PI/180*j.track.dimension[1]/2;
             }
         }
-        j.track.mesh.rotation = new BABYLON.Vector3(vec.x, y, vec.z);
-        console.log(m2*vec.y,m1*Math.PI/180*j.track.dimension[1]/2, 'vec.y', vec.y,'y', y)
+        j.track.mesh.rotation = new BABYLON.Vector3(0, y, vec.z);
+        //console.log(m2*vec.y,m1*Math.PI/180*j.track.dimension[1]/2, 'vec.y', vec.y,'y', y)
 
 
         // Do the position

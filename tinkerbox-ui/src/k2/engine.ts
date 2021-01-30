@@ -268,61 +268,69 @@ class Engine {
     if (parts != null) {
       console.log("num parts",parts.length);
       parts.forEach((p)=> {
-        let part = PartFactory.createPartFromObject(p, this.scene);
-        if (part != null) {
-          if (!part.name.includes(mname)) {
-            part.name = mname +'.' + part.name
+
+        if ( !p.hasOwnProperty('REM')) {
+          let part = PartFactory.createPartFromObject(p, this.scene);
+          if (part != null) {
+            if (!part.name.includes(mname)) {
+              part.name = mname +'.' + part.name
+            }
+            console.log(part.name)
+            this.addPart(part);
           }
-          console.log(part.name)
-          this.addPart(part);
-        }
+      }
      })
+    
     }
     let grades = data['grades'];
     if (grades != null) {
       grades.forEach((g)=>{
-        let ga = g['grade'];
-        let gindex = 0;
-        while(gindex < ga.length-1) {
-          let tid = mname+"."+ga[gindex];
-          let grade = parseInt(ga[gindex+1]);
-          console.log('Grading ',tid, tid,grade);
-          let track = <Track>this.getPart(tid);
-          if (track == null) {
-            console.log('Error: cant find part', tid);
-            return
+        if (!g.hasOwnProperty('REM')) {
+          let ga = g['grade'];
+          let gindex = 0;
+          while(gindex < ga.length-1) {
+            let tid = mname+"."+ga[gindex];
+            let grade = parseInt(ga[gindex+1]);
+            console.log('Grading ',tid, tid,grade);
+            let track = <Track>this.getPart(tid);
+            if (track == null) {
+              console.log('Error: cant find part', tid);
+              return
+            }
+            track.grade = grade;
+            gindex += 2;
           }
-          track.grade = grade;
-          gindex += 2;
-        }
+      }
       })
     }
     let connects = data['connections'];
     if (connects != null) {
       console.log('connects', connects.length);
       connects.forEach((c)=> {
-        let ca = c['connect'];
-        let tindex = 0;
-        while(tindex < ca.length-1) {
-          let to = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex]);
-          let from = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex+1]);
-          console.log(to,from);
-          let p1 = this.getPart(to.name);
-          if (p1 == null) {
-            console.log('Error: can find part',to.name);
-            return;
-          }
-          let p2 = this.getPart(from.name);
-          if (p2 == null) {
-            console.log('Error: can find part',from.name);
-            return;
-          }
-          let j1 = new K2.TrackJoiner(<Track>p1, to.index);
-          let j2 = new K2.TrackJoiner(<Track>p2, from.index);
-          j1.joinWith(j2);
-          tindex+= 2;
+        if (!c.hasOwnProperty('REM')) {
+          let ca = c['connect'];
+          let tindex = 0;
+          while(tindex < ca.length-1) {
+            let to = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex]);
+            let from = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex+1]);
+            console.log(to,from);
+            let p1 = this.getPart(to.name);
+            if (p1 == null) {
+              console.log('Error: can find part',to.name);
+              return;
+            }
+            let p2 = this.getPart(from.name);
+            if (p2 == null) {
+              console.log('Error: can find part',from.name);
+              return;
+            }
+            let j1 = new K2.TrackJoiner(<Track>p1, to.index);
+            let j2 = new K2.TrackJoiner(<Track>p2, from.index);
+            j1.joinWith(j2);
+            tindex+= 2;
 
           }
+        }
        })
     }
 
