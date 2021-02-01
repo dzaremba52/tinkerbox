@@ -11,6 +11,7 @@ export * from './basic/numbercube';
 export * from './basic/CubeConnector6';
 export * from './basic/connect6';
 export * from './basic/line';
+export * from './utils';
 
 export * from './gap/beam';
 export * from './gap/column';
@@ -34,5 +35,7 @@ export * from './track/track';
 export * from './track/trackjoiner';
 export * from './track/kato/katoNstraight';
 export * from './track/kato/katoNcurve';
+export * from './track/kato/katoNturnout';
+export * from './track/kato/katoutil';
 export * from './track/joint'
 

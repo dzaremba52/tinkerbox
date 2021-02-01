@@ -62,6 +62,10 @@ class KatoNCurve extends Track {
     this.mesh.metadata = this;
 
 
+    let topRail = 0.68;
+    let bottomRail = 0.6;
+    let tieHeight = 0.6;
+
     
     // Rails
     let railWidth = 0.015;
@@ -88,10 +92,6 @@ class KatoNCurve extends Track {
     material.specularColor = color;
     material.ambientColor = color;
     material.diffuseColor = color;
-
-    let topRail = 0.68;
-    let bottomRail = 0.6;
-    let tieHeight = 0.6;
 
     // first rail
     angle = -1*(delta+degrees /2* (Math.PI/180));

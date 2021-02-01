@@ -24,6 +24,8 @@ class PartFactory {
             k2part = new K2.KatoNStraight(part.name,part.dimension[2],scene);
         } else if (part.type == 'KATONCURVE') {
             k2part = new K2.KatoNCurve(part.name,part.dimension[0], part.dimension[1],scene);
+        } else if (part.type == 'KATONTURNOUT') {
+            k2part = new K2.KatoNTurnout(part.name,part.dimension[0], part.dimension[1],scene);
          } else if (part.type == '2BYX') {
             k2part = new K2.TwoByX(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'QUARTERBYX') {
@@ -78,6 +80,8 @@ class PartFactory {
             k2part = new K2.KatoNStraight(part['name'], part['dimension'][2], scene);
         } else if (part['type'] == 'KATONCURVE') {
             k2part = new K2.KatoNCurve(part['name'], part['dimension'][0], part['dimension'][1],scene);
+        } else if (part['type'] == 'KATONTURNOUT') {
+            k2part = new K2.KatoNTurnout(part['name'], part['dimension'][0], part['dimension'][1],scene);
         } else if (part['type'] == '2BYX') {
             k2part = new K2.TwoByX(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'QUARTERBYX') {

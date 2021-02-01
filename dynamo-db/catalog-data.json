@@ -284,4 +284,22 @@
   "dimension" : [101, 182, 1.0],
 "smallImage" : "base-small.png"
 }
+,{ 
+  "partId" : "612",
+  "name" : "Turnout #4 Left",
+  "group" : "KATO",
+  "type" : "KATONTURNOUT",
+  "description" : "Turnout",
+  "dimension" : [4, 1, 0],
+"smallImage" : "turnout-4-left.png"
+}
+,{ 
+  "partId" : "613",
+  "name" : "Turnout #4 Right",
+  "group" : "KATO",
+  "type" : "KATONTURNOUT",
+  "description" : "Turnout",
+  "dimension" : [4, 0, 0],
+"smallImage" : "turnout-4-right.png"
+}
 ]

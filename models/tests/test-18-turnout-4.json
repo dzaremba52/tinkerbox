@@ -1,0 +1,12 @@
+{"machineName":"18","userId":"dzaremba",
+    "parts":[
+        {"type":"KATONTURNOUT","name":"t1","position":{"x":-6,"y":0,"z":0},"euler":{"x":0,"y":0,"z":0},
+            "rotation":null,"dimension":[4,0,0]}
+        ,{"type":"KATONTURNOUT","name":"t2","position":{"x":6,"y":0,"z":0},"euler":{"x":0,"y":0,"z":0},
+            "rotation":null,"dimension":[4,1,0]}
+     ],
+      "connections" : [ 
+         {"connect": []}
+ 
+      ]
+    }
