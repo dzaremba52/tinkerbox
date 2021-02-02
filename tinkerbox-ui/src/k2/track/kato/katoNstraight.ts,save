@@ -1,0 +1,67 @@
+import {Part, PartType} from '../../basic/part';
+import {Track} from '../track'
+import {Joint} from '../joint'
+import {KU} from "./katoutil"
+import * as BABYLON from 'babylonjs';
+/**
+ * Green River Software
+ * don
+ * 10/20/20
+ */
+class KatoNStraight extends Track{
+   
+
+
+  constructor(n: string,  l: number, scene: BABYLON.Scene) {
+    super(n, PartType.KATONSTRAIGHT);
+     
+    this.dimension[0] = 0.54;
+    this.dimension[1] = 2.0;
+    this.dimension[2] = l;      
+  
+  
+    this.mesh = KU.staightBase(l, scene);
+    this.mesh.metadata = this;
+    KU.straightRail(l,this.mesh, scene);
+    this.addJoints(scene);
+
+
+
+   
+    
+   
+    // Create the tie materal
+    let color = BABYLON.Color3.FromHexString("#654321");
+    let material = new BABYLON.StandardMaterial('Text', scene);
+    material.backFaceCulling = false;
+    material.specularColor = color;
+    material.ambientColor = color;
+    material.diffuseColor = color;
+
+    let tieDelta = 0.46;
+    let l2 = l /2;
+    let zpos = -l2 +0.15;
+    while (zpos < l2) {
+      let tie = BABYLON.MeshBuilder.CreateBox(n, {height: .015, width: 1.65, depth: 0.2});
+      tie.position = new BABYLON.Vector3(0,0.29,zpos);
+      tie.material = material;
+      this.mesh.addChild(tie);
+      zpos += tieDelta;
+    }
+  }
+
+  addJoints(scene: BABYLON.Scene) {
+    let color0 = BABYLON.Color3.FromHexString("#ff0000");
+    let color1 = BABYLON.Color3.FromHexString("#0000ff");
+    let j = new Joint('0', this, color0, scene);
+    j.mesh.position.z = -1*this.dimension[2]/2;
+    this.joints.push(j);
+    this.mesh.addChild(j.mesh)
+    j = new Joint('1', this, color1, scene);
+    j.mesh.position.z = 1*this.dimension[2]/2;
+    this.joints.push(j);
+    this.mesh.addChild(j.mesh)   
+  }
+  
+}
+export {KatoNStraight};

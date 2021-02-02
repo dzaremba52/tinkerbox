@@ -1,7 +1,6 @@
 import {Part, PartType} from '../../basic/part';
 import {Track} from '../track'
 import {Joint} from '../joint'
-import {KU} from "./katoutil"
 import * as BABYLON from 'babylonjs';
 /**
  * Green River Software
@@ -53,7 +52,6 @@ class KatoNStraight extends Track{
 
   
     this.mesh.material = material;
-    this.mesh = KU.staightBase(l, scene);
     this.mesh.metadata = this;
 
     this.addJoints(scene);

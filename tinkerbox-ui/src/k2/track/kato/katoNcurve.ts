@@ -22,9 +22,9 @@ class KatoNCurve extends Track {
     let baseHeight = 0.26;
     let baseShape = [
       new BABYLON.Vector3(baseWidth,  -baseHeight,0),
-    new BABYLON.Vector3( -baseWidth, -baseHeight ,0),
-    new BABYLON.Vector3( -baseWidth,  baseHeight,0),
-    new BABYLON.Vector3( baseWidth,  baseHeight,0)
+      new BABYLON.Vector3( -baseWidth, -baseHeight ,0),
+      new BABYLON.Vector3( -baseWidth,  baseHeight,0),
+      new BABYLON.Vector3( baseWidth,  baseHeight,0)
     ];
 
     baseShape.push(baseShape[0]);  //close profile
