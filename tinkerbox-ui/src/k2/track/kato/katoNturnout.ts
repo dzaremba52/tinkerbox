@@ -27,182 +27,35 @@ class KatoNTurnout extends Track{
     this.dimension[1] = 2.0;
     this.dimension[2] = 18.6;      
   
-    this.createStraight(n, scene);
-   // this.createTurnout(n, scene);
+    this.mesh = this.createStraight(this.dimension[2], scene);
+    this.mesh.metadata = this;
+    let turnout = this.createTurnout(scene);
+    this.mesh.addChild(turnout);
     this.addJoints(scene);
 
    }
-   createTurnout(n: string, scene: BABYLON.Scene) {
-        let color = BABYLON.Color3.FromHexString("#d3d3d3");
-        
-        //Shape profile of base
-        let baseWidth = 1.2;
-        let baseHeight = 0.26;
-        let baseShape = [
-            new BABYLON.Vector3(baseWidth,  -baseHeight,0),
-        new BABYLON.Vector3( -baseWidth, -baseHeight ,0),
-        new BABYLON.Vector3( -baseWidth,  baseHeight,0),
-        new BABYLON.Vector3( baseWidth,  baseHeight,0)
-        ];
+   createStraight(l : number, scene: BABYLON.Scene) : BABYLON.Mesh{
+ 
+    let mesh = KU.staightBase(l, scene);
 
-        baseShape.push(baseShape[0]);  //close profile
-        let bw = 2.4/2;
-        let tw = 2.0/2;
-        let bh = 0.5;
-        baseShape = [
-            new BABYLON.Vector3(-bw, 0 ,0),
-            new BABYLON.Vector3( -tw, bh ,0),
-            new BABYLON.Vector3( tw, bh ,0),
-            new BABYLON.Vector3(bw, 0 ,0),
-            new BABYLON.Vector3(-bw, 0 ,0)
-        ];
-        let endAngle = this.degrees /2* (Math.PI/180);
-        let delta = Math.PI/180;
-        let angle = -1*(delta+this.degrees /2* (Math.PI/180));
-        let apath = [];
-        while (angle <= endAngle) {
-            angle += delta;
-            apath.push(new BABYLON.Vector3( (this.radius*Math.cos(angle))-this.radius, 0,  this.radius*Math.sin(angle)))
-        }
+    KU.straightRails(l, mesh,scene);
+    KU.straightTies(l,  mesh,scene);
 
-        let basemesh = BABYLON.MeshBuilder.ExtrudeShape("base", {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
-            path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-        
-        // Compute adjusments to place the turnout in the right place
-        let ry = this.degrees/2;
-        let dx = -1*(bw/2)-0.15;
-        let dz = 0;
-        if (this.isLeft) {
-            ry = 180 - ry;
-            dx = dx * -1;
-            dz = 1;
-        }
+    return mesh;
+  }
 
-        // apply adjustments
-        basemesh.rotation.y = UT.ToRad(ry); 
-        basemesh.position.x = dx;
-        basemesh.position.z = dz;
-        this.mesh.addChild(basemesh)
+  createTurnout(scene: BABYLON.Scene) : BABYLON.Mesh {
 
-        let topRail = 0.68;
-        let bottomRail = 0.6;
-        let tieHeight = 0.6;
+    let mesh = KU.curvedBase(this.radius, this.degrees, this.isLeft, scene);
+    this.adjustCurvedBase(mesh)
     
-        // Rails
-        let railWidth = 0.015;
-        let railHeight = 0.05;
-        let railShape = [
-            new BABYLON.Vector3(railWidth,  -railHeight,0),
-            new BABYLON.Vector3( -railWidth, -railHeight ,0),
-            new BABYLON.Vector3( -railWidth,  railHeight,0),
-            new BABYLON.Vector3( railWidth,  railHeight,0)
-        ];
-    
-        railWidth = 0.05;
-        railHeight = 0.015;
-        let railBottomShape = [
-            new BABYLON.Vector3(railWidth,  -railHeight,0),
-            new BABYLON.Vector3( -railWidth, -railHeight ,0),
-            new BABYLON.Vector3( -railWidth,  railHeight,0),
-            new BABYLON.Vector3( railWidth,  railHeight,0)
-        ];
-        railBottomShape.push(railBottomShape[0]);  //close profile
-        color = BABYLON.Color3.FromHexString("#6c7a86");
-        let material = new BABYLON.StandardMaterial('Text', scene);
-        material.backFaceCulling = false;
-        material.specularColor = color;
-        material.ambientColor = color;
-        material.diffuseColor = color;
+    KU.curvedRails(this.radius, this.degrees, this.isLeft, mesh, scene);
 
-        // first rail
-        angle = -1*(delta+this.degrees /2* (Math.PI/180));
-        apath = [];
-        while (angle <= endAngle) {
-            angle += delta;
-            apath.push(new BABYLON.Vector3( (this.radius+0.5)*Math.cos(angle)-this.radius, 0,  (this.radius+0.5)*Math.sin(angle)))
-        }
-    
-        let mesh2= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
-        path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-        mesh2.position = new BABYLON.Vector3(0,topRail,0);
-        mesh2.material = material;
-        this.mesh.addChild(mesh2);
-        let mesh3= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
-        path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-        mesh3.position = new BABYLON.Vector3(0,bottomRail,0);
-        mesh3.material = material;
-        this.mesh.addChild(mesh3);
+  
 
-
-    // 2nd rail
-    angle = -1*(delta+this.degrees /2* (Math.PI/180));
-    apath = [];
-    while (angle <= endAngle) {
-      angle += delta;
-      apath.push(new BABYLON.Vector3( (this.radius-0.5)*Math.cos(angle)-this.radius, 0,  (this.radius-0.5)*Math.sin(angle)))
-    }
-    mesh2 = BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
-      path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-    mesh2.position = new BABYLON.Vector3(0,topRail,0);
-    mesh2.material = material;
-    this.mesh.addChild(mesh2);
-    mesh3= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
-      path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
-    mesh3.position = new BABYLON.Vector3(0,bottomRail,0);
-    mesh3.material = material;
-    this.mesh.addChild(mesh3);
-
-        ry = this.degrees/2;
-        dx = -1*(bw/2)-0.15;
-        dz = 0;
-        if (this.isLeft) {
-            ry = 180 - ry;
-            dx = dx * -1;
-            dz = 1;
-        }
-        // apply adjustments
-        mesh3.rotation.y = UT.ToRad(ry); 
-        mesh3.position.x = dx;
-        mesh3.position.z = dz;
-        mesh2.rotation.y = UT.ToRad(ry); 
-        mesh2.position.x = dx;
-        mesh2.position.z = dz;
-
-        
-
-    
+    return mesh;
 
    }
-   createStraight(n: string, scene: BABYLON.Scene) {
-        let l = this.dimension[2]
- 
-        this.mesh = KU.staightBase(l, scene);
-        this.mesh.metadata = this;
-
-        KU.straightRails(l, this.mesh,scene);
-        KU.straightTies(l, this.mesh,scene);
-        // Create the tie materal
-        // let color = BABYLON.Color3.FromHexString("#654321");
-        // let material = new BABYLON.StandardMaterial('Text', scene);
-        // material.backFaceCulling = false;
-        // material.specularColor = color;
-        // material.ambientColor = color;
-        // material.diffuseColor = color;
-
-        // let l2 = l /2;
-        // let zpos = -(l2 ) ;
-        // let tieDelta = 0.46;
-        // l2 = l /2;
-        // zpos = -l2 +0.15;
-        // while (zpos < l2) {
-        // let tie = BABYLON.MeshBuilder.CreateBox(n, {height: .015, width: 1.65, depth: 0.2});
-        // tie.position = new BABYLON.Vector3(0,0.29,zpos);
-        // tie.material = material;
-        // this.mesh.addChild(tie);
-        // zpos += tieDelta;
-        // }
-
-  }
 
   addJoints(scene: BABYLON.Scene) {
     let color0 = BABYLON.Color3.FromHexString("#ff0000");
@@ -237,6 +90,175 @@ class KatoNTurnout extends Track{
     this.mesh.addChild(j.mesh)   
 
   }
+
+ 
+  adjustCurvedBase(mesh : BABYLON.Mesh) {
+    // Compute adjusments to place the turnout in the right place
+    let bw = 2.4/2;
+    let ry = this.degrees/2;
+    let dx = -1*(bw/2)-0.15;
+    let dz = 0;
+    let dy = -0.27;
+    if (this.isLeft) {
+        ry = 180 - ry;
+        dx = dx * -1;
+        dz = 1;
+    }
+
+    // apply adjustments
+    mesh.rotation.y = UT.ToRad(ry); 
+    mesh.position.x = dx;
+    mesh.position.y = dy;
+    mesh.position.z = dz;
+ }
+
+  createTurnout2(n: string, scene: BABYLON.Scene) : BABYLON.Mesh {
+
+    //  //this.mesh = KU.staightBase(l, scene);
+      let color = BABYLON.Color3.FromHexString("#d3d3d3");
+      
+      //Shape profile of base
+      let baseWidth = 1.2;
+      let baseHeight = 0.26;
+      let baseShape = [
+          new BABYLON.Vector3(baseWidth,  -baseHeight,0),
+      new BABYLON.Vector3( -baseWidth, -baseHeight ,0),
+      new BABYLON.Vector3( -baseWidth,  baseHeight,0),
+      new BABYLON.Vector3( baseWidth,  baseHeight,0)
+      ];
+
+      baseShape.push(baseShape[0]);  //close profile
+      let bw = 2.4/2;
+      let tw = 2.0/2;
+      let bh = 0.5;
+      baseShape = [
+          new BABYLON.Vector3(-bw, 0 ,0),
+          new BABYLON.Vector3( -tw, bh ,0),
+          new BABYLON.Vector3( tw, bh ,0),
+          new BABYLON.Vector3(bw, 0 ,0),
+          new BABYLON.Vector3(-bw, 0 ,0)
+      ];
+      let endAngle = this.degrees /2* (Math.PI/180);
+      let delta = Math.PI/180;
+      let angle = -1*(delta+this.degrees /2* (Math.PI/180));
+      let apath = [];
+      while (angle <= endAngle) {
+          angle += delta;
+          apath.push(new BABYLON.Vector3( (this.radius*Math.cos(angle))-this.radius, 0,  this.radius*Math.sin(angle)))
+      }
+
+      let basemesh = BABYLON.MeshBuilder.ExtrudeShape("base", {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
+          path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
+      
+       //basemesh = KU.curvedBase(this.radius, this.degrees, scene);
+
+    bw = 2.4/2;
+      tw = 2.0/2;
+        bh = 0.5;
+      // Compute adjusments to place the turnout in the right place
+      let ry = this.degrees/2;
+      let dx = -1*(bw/2)-0.15;
+      let dz = 0;
+      if (this.isLeft) {
+          ry = 180 - ry;
+          dx = dx * -1;
+          dz = 1;
+      }
+
+      // apply adjustments
+      basemesh.rotation.y = UT.ToRad(ry); 
+      basemesh.position.x = dx;
+      basemesh.position.z = dz;
+      this.mesh.addChild(basemesh)
+
+      let topRail = 0.68;
+      let bottomRail = 0.6;
+      let tieHeight = 0.6;
   
+      // Rails
+      let railWidth = 0.015;
+      let railHeight = 0.05;
+      let railShape = [
+          new BABYLON.Vector3(railWidth,  -railHeight,0),
+          new BABYLON.Vector3( -railWidth, -railHeight ,0),
+          new BABYLON.Vector3( -railWidth,  railHeight,0),
+          new BABYLON.Vector3( railWidth,  railHeight,0)
+      ];
+  
+      railWidth = 0.05;
+      railHeight = 0.015;
+      let railBottomShape = [
+          new BABYLON.Vector3(railWidth,  -railHeight,0),
+          new BABYLON.Vector3( -railWidth, -railHeight ,0),
+          new BABYLON.Vector3( -railWidth,  railHeight,0),
+          new BABYLON.Vector3( railWidth,  railHeight,0)
+      ];
+      railBottomShape.push(railBottomShape[0]);  //close profile
+      color = BABYLON.Color3.FromHexString("#6c7a86");
+      let material = new BABYLON.StandardMaterial('Text', scene);
+      material.backFaceCulling = false;
+      material.specularColor = color;
+      material.ambientColor = color;
+      material.diffuseColor = color;
+
+      // first rail
+      angle = -1*(delta+this.degrees /2* (Math.PI/180));
+      apath = [];
+      while (angle <= endAngle) {
+          angle += delta;
+          apath.push(new BABYLON.Vector3( (this.radius+0.5)*Math.cos(angle)-this.radius, 0,  (this.radius+0.5)*Math.sin(angle)))
+      }
+  
+      let mesh2= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
+      path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
+      mesh2.position = new BABYLON.Vector3(0,topRail,0);
+      mesh2.material = material;
+      this.mesh.addChild(mesh2);
+      let mesh3= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
+      path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
+      mesh3.position = new BABYLON.Vector3(0,bottomRail,0);
+      mesh3.material = material;
+      this.mesh.addChild(mesh3);
+
+
+  // 2nd rail
+  angle = -1*(delta+this.degrees /2* (Math.PI/180));
+  apath = [];
+  while (angle <= endAngle) {
+    angle += delta;
+    apath.push(new BABYLON.Vector3( (this.radius-0.5)*Math.cos(angle)-this.radius, 0,  (this.radius-0.5)*Math.sin(angle)))
+  }
+  mesh2 = BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
+    path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
+  mesh2.position = new BABYLON.Vector3(0,topRail,0);
+  mesh2.material = material;
+  this.mesh.addChild(mesh2);
+  mesh3= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
+    path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
+  mesh3.position = new BABYLON.Vector3(0,bottomRail,0);
+  mesh3.material = material;
+  this.mesh.addChild(mesh3);
+
+      ry = this.degrees/2;
+      dx = -1*(bw/2)-0.15;
+      dz = 0;
+      if (this.isLeft) {
+          ry = 180 - ry;
+          dx = dx * -1;
+          dz = 1;
+      }
+      // apply adjustments
+      mesh3.rotation.y = UT.ToRad(ry); 
+      mesh3.position.x = dx;
+      mesh3.position.z = dz;
+      mesh2.rotation.y = UT.ToRad(ry); 
+      mesh2.position.x = dx;
+      mesh2.position.z = dz;
+
+      
+
+  return basemesh;
+
+ }
 }
 export {KatoNTurnout};

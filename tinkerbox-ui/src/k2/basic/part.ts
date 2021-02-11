@@ -13,7 +13,7 @@ class Part {
   constructor(n: string, t: PartType) {
     this.name = n;
     this.type = t;
-    this.dimension = [0,0,0];
+    this.dimension = [0,0,0,0];
   }
 
   onSelectStart() {
@@ -61,6 +61,8 @@ enum PartType {
   KATONCURVE,
   KATONTURNOUT,
   LINE,
-  JOINT
+  JOINT,
+  RBS_STRAIGHT,
+  RBS_CURVE
 }
 export {Part, PartType};

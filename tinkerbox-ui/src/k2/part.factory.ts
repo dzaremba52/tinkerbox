@@ -46,7 +46,12 @@ class PartFactory {
             k2part = new K2.Shaft(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'BALLBEARING') {
             k2part = new K2.Ballbearing(part.name,part.dimension[0], part.dimension[1], part.dimension[2],scene);
-        }   
+        }  else if (part.type == 'RBS_STRAIGHT') {
+            k2part = new K2.RBSStraight(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        }   else if (part.type == 'RBS_CURVE') {
+            k2part = new K2.RBSCurve(part.name,part.dimension[0], part.dimension[1],part.dimension[2],part.dimension[3],scene);
+        }  
+
    
         k2part.mesh.position = new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]);
         k2part.mesh.rotation = new BABYLON.Vector3(part.rotation[0],part.rotation[1],part.rotation[2]);
@@ -102,9 +107,13 @@ class PartFactory {
             k2part = new K2.Shaft(part['name'],part['dimension'][0], part['dimension'][1], scene);
         } else if (part['type'] == 'BALLBEARING') {
             k2part = new K2.Ballbearing(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
-        }  else if (part['type'] == 'BASE') {
-        k2part = new K2.Base(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
-        }   
+        } else if (part['type'] == 'BASE') {
+            k2part = new K2.Base(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
+        } else if (part['type'] == 'RBS_STRAIGHT') {
+            k2part = new K2.RBSStraight(part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],scene);
+        }  else if (part['type'] == 'RBS_CURVE') {
+            k2part = new K2.RBSCurve(part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],part['dimension'][3],scene);
+        }  
         k2part.mesh.position = position;
         k2part.mesh.rotation = euler;
         return k2part;

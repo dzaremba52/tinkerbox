@@ -1,0 +1,12 @@
+{"machineName":"rbs-test-2","userId":"dzaremba",
+    "parts":[
+        {"type":"RBS_CURVE","name":"r1","position":{"x":0,"y":0,"z":0},
+            "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[16, 180,0.125,1.25]}  
+    ],
+     "connections" : [ 
+  
+
+       ]
+    }
+
+  
