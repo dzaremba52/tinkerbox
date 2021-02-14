@@ -1,6 +1,6 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../basic/part';
-import {RU} from './rbsutils'
+import {RU, Axis} from './rbsutils'
 import {UT} from '../utils'
 class RBSStraight extends Part {
 
@@ -26,7 +26,7 @@ class RBSStraight extends Part {
         let x = -len/2+0.2;
         let xdelta = 1.9;
         while (x <= (len/2)) {
-            let spacer = RU.create_curved_rod(1.25/2, diameter, 180, scene)
+            let spacer = RU.create_curved_rod(Axis.XY, 1.25/2, diameter, 180, scene)
             spacer.rotation.y = UT.ToRad(90)
             spacer.rotation.z = UT.ToRad(90)     
             spacer.position.x = x;  

@@ -23,7 +23,7 @@ class RU {
         return mesh;
     }
 
-    static create_curved_rod( radius: number, diameter : number, degrees : number, scene : BABYLON.Scene) {
+    static create_curved_rod( axis : Axis, radius: number, diameter : number, degrees : number, scene : BABYLON.Scene) {
   
         const material = new BABYLON.StandardMaterial('Text', scene);
         material.backFaceCulling = false;
@@ -35,9 +35,20 @@ class RU {
         let adelta = 1;
         var path = [];
         while (angle < degrees) {
-            let x = Math.sin(UT.ToRad(angle)) * radius;
-            let y = Math.cos(UT.ToRad(angle)) * radius;
-            path.push(new BABYLON.Vector3(x, y, 0.0))
+            let x,y,z = 0
+            if (axis == Axis.XY) {
+                x = Math.sin(UT.ToRad(angle)) * radius;
+                y = Math.cos(UT.ToRad(angle)) * radius;
+            } else if (axis == Axis.XZ) {
+                x = Math.sin(UT.ToRad(angle)) * radius;
+                z = Math.cos(UT.ToRad(angle)) * radius;
+
+            } else if (axis == Axis.YZ) {
+                y = Math.sin(UT.ToRad(angle)) * radius;
+                z = Math.cos(UT.ToRad(angle)) * radius;
+
+            }
+            path.push(new BABYLON.Vector3(x, y, z))
             angle += adelta;
         }
           var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: diameter/2, 
@@ -51,5 +62,7 @@ class RU {
         return tube;
     }
 }
-
-export {RU}
+enum Axis {
+    XY, XZ, YZ
+}
+export {RU, Axis}

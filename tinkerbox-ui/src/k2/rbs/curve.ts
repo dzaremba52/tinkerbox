@@ -1,6 +1,6 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../basic/part';
-import {RU} from './rbsutils'
+import {RU, Axis} from './rbsutils'
 import {UT} from '../utils'
 class RBSCurve extends Part {
 
@@ -15,28 +15,27 @@ class RBSCurve extends Part {
         this.mesh.visibility = 0;
         this.mesh.rotation.x = UT.ToRad(180)
 
-        let rod = RU.create_curved_rod(radius, diameter, degrees,   scene);
+        let rod = RU.create_curved_rod(Axis.XY, radius, diameter, degrees,   scene);
         rod.rotation = new BABYLON.Vector3(0,0,1.5707);
         rod.position.z = width/2;
         this.mesh.addChild(rod)
 
-        rod = RU.create_curved_rod(radius, diameter, degrees,   scene);
+        rod = RU.create_curved_rod(Axis.XY, radius, diameter, degrees,   scene);
         rod.rotation = new BABYLON.Vector3(0,0,1.5707);
         rod.position.z = -width/2;
         this.mesh.addChild(rod)
 
-        let x = -degrees/2+0.2;
-        let xdelta = 1.9;
-        while (x <= (degrees/2)) {
-            // let spacer = RU.create_curved_rod(1.25/2, diameter, 180, scene)
-            // spacer.rotation.y = UT.ToRad(90)
-            // spacer.rotation.z = UT.ToRad(90)     
-            // spacer.position.x = x;  
-            // this.mesh.addChild(spacer);    
-            x += xdelta;
+        let angle = 0;
+        let xdelta = 10;
+        while (angle <= (degrees)) {
+            let spacer = RU.create_curved_rod(Axis.YZ, 1.25/2, diameter, 180, scene)
+            let rz = angle <= 90 ? 90 - angle : -1*(angle - 90);
+            spacer.rotation.z = UT.ToRad(rz)        
+            spacer.position.x = Math.cos(UT.ToRad(180-angle))*radius;  
+            spacer.position.y = Math.sin(UT.ToRad(180-angle))*radius; 
+            this.mesh.addChild(spacer);    
+            angle += xdelta;             
         }
-
-
         this.mesh.metadata = this;
        
     }
