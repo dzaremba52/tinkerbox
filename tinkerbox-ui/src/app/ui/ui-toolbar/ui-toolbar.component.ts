@@ -111,6 +111,10 @@ export class UiToolbarComponent implements OnInit {
 
   }
  
+  showEngineDialog() {
+    this.connect.getEngineDialog().showDialog();
+  }
+
   editMachine() {
     this.connect.getEditMachineDialog().showDialog();
     

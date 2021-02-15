@@ -6,6 +6,7 @@ class Part {
     smallImage : string;  
     type : string;
     dimension : number[];
+    textureFile : string;
     color : string;
     position : number[] = [0,0,0];
     rotation : number[] = [0,0,0];

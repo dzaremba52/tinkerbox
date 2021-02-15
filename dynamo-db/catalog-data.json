@@ -311,4 +311,22 @@
   "dimension" : [12, 0.125, 1.25],
 "smallImage" : "rbs_straight.png"
 }
+,{ 
+  "partId" : "702",
+  "name" : "Curve 1/8",
+  "group" : "RBS",
+  "type" : "RBS_CURVE",
+  "description" : "Curve",
+  "dimension" : [12, 360,0.125,1.25],
+"smallImage" : "rbs_straight.png"
+}
+,{ 
+  "partId" : "703",
+  "name" : "Ball",
+  "group" : "RBS",
+  "type" : "RBS_BALL",
+  "description" : "Ball",
+  "dimension" : [1],
+"smallImage" : "rbs_straight.png"
+}
 ]

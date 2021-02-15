@@ -1,8 +1,10 @@
 import * as BABYLON from 'babylonjs';
-import {Part, PartType} from '../basic/part';
-import {RU, Axis} from './rbsutils'
-import {UT} from '../utils'
-class RBSCurve extends Part {
+import {Part, PartType} from '../../basic/part';
+import {RU, Axis} from '../rbsutils'
+import {UT} from '../../utils'
+import {RBSPart} from './rbspart'
+
+class RBSCurve extends RBSPart {
 
     constructor(n : string, radius: number, degrees: number, diameter : number, width : number, scene : BABYLON.Scene) {
         super(n, PartType.RBS_CURVE);

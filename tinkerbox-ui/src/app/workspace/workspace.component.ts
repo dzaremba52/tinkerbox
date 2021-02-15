@@ -21,7 +21,7 @@ export class WorkspaceComponent implements OnInit {
     this.canvas.addEventListener('dragover', this.onDragOver, false);
     // this.canvas.addEventListener('drop',this.onDrop, false);
 
-    this.engine = new K2.Engine(this.canvas);
+    this.engine = K2.Engine.getInstance(this.canvas);
     this.connect.setEngine(this.engine);
   }
 
@@ -36,8 +36,10 @@ export class WorkspaceComponent implements OnInit {
     //let machineName = "tests/test-17-up-down.json";
     //let machineName = "tests/test-18-turnout-4.json";
     //let machineName = "layouts/thd_graded.json";
-    let machineName = "rbs_tests/2-curve.json";
-    //let machineName = "layouts/toronto_hamilton_detroit.json";
+    //let machineName = "rbs_tests/2-curve.json";
+    //let machineName = "rbs_tests/3-balls.json";  
+    //let machineName = "rbs_tests/4-animate-str.json";  
+    let machineName = "layouts/toronto_hamilton_detroit.json";
           if (machineName != null) {
       let sub = this.machines.downloadMachine(machineName).subscribe(
         x => {

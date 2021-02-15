@@ -9,7 +9,9 @@ class Part {
   type: PartType;
   mesh: BABYLON.Mesh;
   color: BABYLON.Color3;
+  textureFile : string;
   dimension : number[];
+  hasSegment : boolean = false;
   constructor(n: string, t: PartType) {
     this.name = n;
     this.type = t;
@@ -63,6 +65,7 @@ enum PartType {
   LINE,
   JOINT,
   RBS_STRAIGHT,
-  RBS_CURVE
+  RBS_CURVE,
+  RBS_BALL
 }
 export {Part, PartType};

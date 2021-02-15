@@ -28,6 +28,8 @@
           <p-tieredMenu  #menu [model]="items" [popup]="true" (click)="partSelected($event)"></p-tieredMenu>
          <button  pButton type="button"  label="Parts"  (click)="menu.toggle($event)" style="margin-left: 1.5em"></button> 
          <button  pButton type="button"  label="Machines"  style="margin-left: 1.5em"></button> 
+
+         <button  pButton type="button"  label="Engine"   (click)="showEngineDialog()" style="margin-left: 10.5em"></button> 
       </div>   
   <!--    <h5> Speed: {{speed}}</h5>
       <p-slider [(ngModel)]="speed" (onChange)="speedChange(event)"  [min]="0" [max]="30"></p-slider>

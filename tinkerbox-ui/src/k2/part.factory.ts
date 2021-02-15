@@ -50,7 +50,9 @@ class PartFactory {
             k2part = new K2.RBSStraight(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         }   else if (part.type == 'RBS_CURVE') {
             k2part = new K2.RBSCurve(part.name,part.dimension[0], part.dimension[1],part.dimension[2],part.dimension[3],scene);
-        }  
+        }   else if (part.type == 'RBS_BALL') {
+            k2part = new K2.RBSBall(part.name,part.dimension[0],part.textureFile, scene);
+       }  
 
    
         k2part.mesh.position = new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]);
@@ -113,7 +115,10 @@ class PartFactory {
             k2part = new K2.RBSStraight(part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],scene);
         }  else if (part['type'] == 'RBS_CURVE') {
             k2part = new K2.RBSCurve(part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],part['dimension'][3],scene);
-        }  
+        }  else if (part['type'] == 'RBS_BALL') {
+            console.log('textureFile',part['textureFile'])
+            k2part = new K2.RBSBall(part['name'],part['dimension'][0],part['textureFile'], scene);
+        } 
         k2part.mesh.position = position;
         k2part.mesh.rotation = euler;
         return k2part;

@@ -34,6 +34,7 @@ import { ExportMachineComponent } from './ui/dialogs/export-machine/export-machi
 import { CameraDialogComponent } from './ui/dialogs/camera-dialog/camera-dialog.component';
 import {TieredMenuModule} from 'primeng/tieredmenu';
 import {MenuItem} from 'primeng/api';
+import { EngineDialogComponent } from './ui/dialogs/engine-dialog/engine-dialog.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +44,7 @@ import {MenuItem} from 'primeng/api';
     UiToolbarComponent,
     NewMachineComponent, 
 
-    LeftNavComponent, SaveMachineComponent, LoadMachineComponent, ImportMachineComponent, EditMachineComponent, ObjectEditorComponent, ExportMachineComponent, CameraDialogComponent
+    LeftNavComponent, SaveMachineComponent, LoadMachineComponent, ImportMachineComponent, EditMachineComponent, ObjectEditorComponent, ExportMachineComponent, CameraDialogComponent, EngineDialogComponent
   ],
   imports: [
     BrowserModule,

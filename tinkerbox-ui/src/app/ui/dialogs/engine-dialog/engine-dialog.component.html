@@ -1,0 +1,17 @@
+<p-dialog class="object-dialog" header="Engine Control" [(visible)]="display">
+
+    <div>
+        Speed:
+        <p-slider [(ngModel)]="speed" [min]="0" [max]="100" (onChange)="handleChangePosX($event)"></p-slider><br>
+   
+    </div>
+    <div>
+        <button  pButton type="button"  (click)="start()" label="Start"  style="margin-left: 2.5em"></button> 
+        <button  pButton type="button"  (click)="run()" label="Run"  style="margin-left: 2.5em"></button> 
+        <button  pButton type="button"  (click)="stop()" label="Stop"  style="margin-left: 2.5em"></button> 
+        <button  pButton type="button"   (click)="step()" label="Step"  style="margin-left: 2.5em"></button> 
+
+ 
+        </div>
+ 
+</p-dialog>

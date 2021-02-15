@@ -8,6 +8,7 @@ import { EditMachineComponent } from '../ui/dialogs/edit-machine/edit-machine.co
 import { ExportMachineComponent } from '../ui/dialogs/export-machine/export-machine.component';
 import { ObjectEditorComponent } from '../ui/editors/object-editor/object-editor.component';
 import {CameraDialogComponent} from '../ui/dialogs/camera-dialog/camera-dialog.component';
+import {EngineDialogComponent} from '../ui/dialogs/engine-dialog/engine-dialog.component'
 @Injectable({
   providedIn: 'root'
 })
@@ -20,6 +21,7 @@ export class ConnectorService {
   objectEditor: ObjectEditorComponent;
   exportDialog: ExportMachineComponent;
   cameraDialog : CameraDialogComponent;
+  engineDialog : EngineDialogComponent;
   selectedPart: Part;
   constructor() { }
 
@@ -79,5 +81,11 @@ export class ConnectorService {
  
   getSelectedPart(): Part {
     return this.selectedPart;
+  }
+  setEngineDialog(dialog) {
+    this.engineDialog = dialog;
+  }
+  getEngineDialog() {
+    return this.engineDialog;
   }
 }
