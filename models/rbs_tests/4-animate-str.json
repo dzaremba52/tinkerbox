@@ -5,6 +5,8 @@
             "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"red.jpg"}  
         ,{"type":"RBS_STRAIGHT","name":"s1","position":{"x":0,"y":0,"z":0},
                 "euler":{"x":0,"y":0,"z":0.3},"rotation":null,"dimension":[12,0.125,1.25]}  
+        ,{"type":"RBS_STRAIGHT","name":"s2","position":{"x":-12,"y":-3.7,"z":0},
+                "euler":{"x":0,"y":0,"z":0.3},"rotation":null,"dimension":[12,0.125,1.25]}  
      
    ],
      "animators" : [  

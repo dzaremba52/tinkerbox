@@ -1,0 +1,31 @@
+import {Part} from '../../basic/part'
+import * as BABYLON from 'babylonjs';
+
+class Actor {
+    part : Part;
+    speed : number;
+    index : number;
+    points : BABYLON.Vector3[];
+    constructor(part : Part) {
+        this.part = part;
+    }
+
+    moveTo(v : BABYLON.Vector3) {
+        this.part.mesh.position = v.clone();
+    }
+
+    startSegment(points : BABYLON.Vector3[]) {
+        this.points = points;
+        this.index = 0;
+    }
+
+    step() : boolean{
+        console.log('step',this.part.name,this.index ,this.points.length);
+        this.moveTo(this.points[this.index]);
+        this.index ++;
+        return this.index < this.points.length ? false : true; 
+ 
+    }
+}
+
+export {Actor}

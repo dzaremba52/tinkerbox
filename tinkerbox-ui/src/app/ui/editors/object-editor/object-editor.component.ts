@@ -58,7 +58,7 @@ export class ObjectEditorComponent implements OnInit {
      // console.log(this.part)
       const k2part : K2.Part = PartFactory.createPart(this.part, this.connect.engine.scene);
       if (k2part != null) {
-        this.connect.engine.addPart(k2part);
+        this.connect.engine.machine.addPart(k2part);
       }
     }
   }

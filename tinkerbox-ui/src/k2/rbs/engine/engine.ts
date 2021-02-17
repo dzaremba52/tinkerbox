@@ -1,5 +1,6 @@
 import {RU, Axis} from '../rbsutils'
 import {Animator} from './animator'
+
 enum RBSEngineState {
     STARTING,
     IDLE,
@@ -34,7 +35,7 @@ class RBSEngine {
             anim.start()
             }  
         )
-        this.state = RBSEngineState.RUNNING;
+
     }
     addAnimator(anim : Animator) {
         this.animations.push(anim);
@@ -45,7 +46,7 @@ class RBSEngine {
             //console.log('rbsEngine in stride')
             this.count = 0;
             this.animations.forEach((anim) => {    
-                anim.step(1)
+                anim.step()
                 }  
             )
         }  

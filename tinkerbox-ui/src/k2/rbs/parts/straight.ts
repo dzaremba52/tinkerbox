@@ -5,6 +5,7 @@ import {UT} from '../../utils'
 import {RBSPart} from './rbspart'
 import {StraightSegment} from '../engine/straightsegment'
 import {Segment} from '../engine/segment'
+import { CloneVisitor } from '@angular/compiler/src/i18n/i18n_ast';
 
 class RBSStraight extends RBSPart {
 
@@ -47,17 +48,22 @@ class RBSStraight extends RBSPart {
         let mesh = BABYLON.Mesh.CreateBox(this.name, width/2);
         mesh.position.x = -len/2;
         this.endPoints.push(mesh);
-        this.mesh.isVisible = false;
+        mesh.isVisible = false;
         this.mesh.addChild(mesh);
         mesh = BABYLON.Mesh.CreateBox(this.name, width/2);
         mesh.position.x = len/2;
         this.endPoints.push(mesh);
-        this.mesh.isVisible = false;
+        mesh.isVisible = false;
         this.mesh.addChild(mesh);
        
     }
      getSegment() : Segment{
-         return new StraightSegment(this.endPoints[0].position.clone(), this.endPoints[1].position.clone())
+         this.endPoints[0].computeWorldMatrix(true);
+         this.endPoints[1].computeWorldMatrix(true);
+         let c1 = this.endPoints[0].getBoundingInfo().boundingBox.centerWorld;
+         let c2 = this.endPoints[1].getBoundingInfo().boundingBox.centerWorld;      
+         console.log('get segment',c1,c2)   
+         return new StraightSegment(c2,c1)
      }
   
 }

@@ -10,7 +10,7 @@ import { Track } from './track/track';
 import { Joint } from './track/joint';
 import { tick } from '@angular/core/testing';
 import { RBSEngine } from './rbs/engine/engine'
-import { Movable } from './rbs/engine/moveable'
+import { Actor } from './rbs/engine/actor'
 import { Animator } from './rbs/engine/animator'
 import { Path } from './rbs/engine/path'
 import { RBSPart } from './rbs/parts/rbspart'
@@ -30,7 +30,7 @@ class Engine {
   scene: BABYLON.Scene;
   selected: Part = null;
   planeRotation: BABYLON.PlaneRotationGizmo;
-  parts: Map<string, Part> = new Map<string, Part>();
+
   camera: BABYLON.Camera;
   static rbsEngine: RBSEngine = null;
   machine : Machine;
@@ -44,7 +44,7 @@ class Engine {
   }
   private constructor(canvas) {//: HTMLCanvasElement) {
     this.canvas = canvas;
-    this.machine = new Machine();
+    this.machine = new Machine("default");
     this.engine = new BABYLON.Engine(this.canvas, true);
 
     // tslint:disable-next-line:prefer-const
@@ -91,11 +91,11 @@ class Engine {
     this.planeRotation.attachedMesh = p.mesh;
     this.selected = p;
     p.onSelectStart();
-    for (const part of this.parts) {
-      // if (part !== p) {
-      p.checkCollision(part);
-      // }
-    }
+    // for (const part of this.parts) {
+    //   // if (part !== p) {
+    //   p.checkCollision(part);
+    //   // }
+    // }
   }
   createScene() {
     // tslint:disable-next-line:prefer-const
@@ -150,26 +150,14 @@ class Engine {
     return this.camera;
   }
 
-
-
-
-  addPart(part: Part) {
-    this.parts.set(part.name, part);
-  }
-
-  getPart(name: string): Part {
-    let p = this.parts.get(name);
-    return p;
-  }
   newMachine() {
-    this.parts.forEach((p) => { p.mesh.dispose() });
-    this.parts = new Map<string, Part>();
-
+    this.machine.dispose();
+    this.machine = new Machine('default');
   }
 
   getMachineJSON(user: String, machineName: String): Object {
     let parts = [];
-    this.parts.forEach((p) => {
+    this.machine.getParts().forEach((p) => {
       console.log("part ", p);
       let jp = {};
       jp['type'] = PartType[p.type];
@@ -194,6 +182,8 @@ class Engine {
     let mname = data['machineName']
     let mtype = data['type']
     let path: Path = null;
+    this.machine.dispose();
+    this.machine = new Machine(mname);
     if (mtype == "RBS") {
       path = new Path();
     }
@@ -211,7 +201,7 @@ class Engine {
             if (part.hasSegment && path != null) {
               path.appendSegment((<RBSStraight>part).getSegment())
             }
-            this.addPart(part);
+            this.machine.addPart(part);
           }
         }
       })
@@ -227,7 +217,7 @@ class Engine {
             let tid = mname + "." + ga[gindex];
             let grade = parseInt(ga[gindex + 1]);
             console.log('Grading ', tid, tid, grade);
-            let track = <Track>this.getPart(tid);
+            let track = <Track>this.machine.getPart(tid);
             if (track == null) {
               console.log('Error: cant find part', tid);
               return
@@ -249,12 +239,12 @@ class Engine {
             let to = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex]);
             let from = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex + 1]);
             console.log(to, from);
-            let p1 = this.getPart(to.name);
+            let p1 = this.machine.getPart(to.name);
             if (p1 == null) {
               console.log('Error: can find part', to.name);
               return;
             }
-            let p2 = this.getPart(from.name);
+            let p2 = this.machine.getPart(from.name);
             if (p2 == null) {
               console.log('Error: can find part', from.name);
               return;
@@ -274,9 +264,9 @@ class Engine {
       animators.forEach((a) => {
         if (!a.hasOwnProperty("REM")) {
           console.log(a, a['model']);
-          let p = this.getPart(mname + "." + a['model']);
-          let movable = new Movable(p)
-          let animator = new Animator(a["name"], path, movable, 10);
+          let p = this.machine.getPart(mname + "." + a['model']);
+          let movable = new Actor(p)
+          let animator = new Animator(a["name"], this.machine, movable);
           Engine.rbsEngine.addAnimator(animator);
           console.log(p)
         }
@@ -352,7 +342,7 @@ class Engine {
 
   getMachineSTL(name: String): string {
     let meshes: BABYLON.Mesh[] = [];
-    for (let value of this.parts.values()) {
+    for (let value of this.machine.getParts().values()) {
       meshes.push(value.mesh)
     }
     return CreateSTL.exportSTL(name, meshes);
