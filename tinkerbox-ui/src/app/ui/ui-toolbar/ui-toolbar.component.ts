@@ -1,9 +1,12 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import {ConnectorService} from '../../services/connector.service';
 import {Catalog, Part} from '../../domain/Part'
+import {LoaderName} from '../../domain/LoaderName'
 import { MenuItem } from 'primeng/api';
 import {PartCatalogService} from '../../services/part-catalog.service'
-import { MenuItemContent } from 'primeng';
+import {LoaderService} from '../../services/loader.service'
+import { GalleriaThumbnails, MenuItemContent } from 'primeng';
+import { MachineService } from 'src/app/services/machine.service';
 
  
 
@@ -19,30 +22,94 @@ export class UiToolbarComponent implements OnInit {
  
   items: MenuItem[];
   parts : Part [] = [];
+  loaderItems : MenuItem[];
+  loaders : LoaderName[] = [];
 
-  constructor(private connect : ConnectorService,private catalog : PartCatalogService) { }
+  constructor(private connect : ConnectorService,private catalog : PartCatalogService, private machines: MachineService,private loaderService : LoaderService) { }
 
   ngOnInit() {
-    this.populateCatalog();   
+    this.populateCatalog(); 
+    this.populateLoaders();  
   }
 
+  populateLoaders() {
+    this.loaders = [];
+    let sub = this.loaderService.getAll().subscribe(
+       x => { 
+         let files = x['files'];
+         files.forEach(f => {
+           console.log(f['directory'],f['filename'])
+           let loader = new LoaderName(f['directory'],f['filename']);
+           this.loaders.push(loader);
+         });
+       },
+       e => console.log('error',e),
+       () => {
+         console.log('completed loaders');
+         this.populateLoaderItems();
+       }
+     );
+
+  }
+
+  populateLoaderItems() {
+    this.loaderItems = [];
+    let dir : string = "";
+    let menuitem : MenuItem = null;
+    let subitem : MenuItem = null; 
+    this.loaders.forEach(l => {
+      if (l.directory != dir) {
+        menuitem  = {label: l.directory, items: []};
+        //console.log('loader menu',menuitem);
+        this.loaderItems.push(menuitem);
+        dir = l.directory;
+      }
+      subitem = {label:l.filename, command: (event: any) => {
+        this.loaderSelected(l);
+        //console.log();
+      }};
+      menuitem.items.push(subitem)
+    });  
+  }
+
+  loaderSelected(loader: LoaderName) {
+    console.log('loading ', loader);
+    let machineName = loader.directory + "/" + loader.filename;
+
+    if (machineName != null) {
+      let sub = this.machines.downloadMachine(machineName).subscribe(
+        x => {
+          console.log('next', x);
+          let machine = x['machine'];
+          this.connect.engine.loadMachineFromJSON(machine);
+        },
+        e => console.log('error', e),
+        () => {
+          console.log('complete');
+        }
+      );
+    }
+
+  }
   populateItems() {
     this.items = [];
-    let group : string = "";
-    let menuitem : MenuItem = null;
-    let subitem : MenuItem = null;
+    let group: string = "";
+    let menuitem: MenuItem = null;
+    let subitem: MenuItem = null;
     this.parts.forEach(p => {
-     //console.log(p); 
+      //console.log(p); 
       if (p.group != group) {
-        menuitem  = {label: p.group, items: []};
-        console.log('menu',menuitem);
+        menuitem = { label: p.group, items: [] };
+        //console.log('menu',menuitem);
         this.items.push(menuitem);
         group = p.group;
       }
-      subitem = {label: p.name,  command: (event: any) => {
-        this.partSelected(p.partId);
-        console.log();}
-        } 
+      subitem = {
+        label: p.name, command: (event: any) => {
+          this.partSelected(p.partId);
+          //console.log();
+        }
+      }
       menuitem.items.push(subitem);
     })
   }

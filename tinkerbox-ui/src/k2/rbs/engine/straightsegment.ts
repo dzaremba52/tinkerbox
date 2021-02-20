@@ -1,37 +1,59 @@
 import {Segment} from './segment'
-import * as BABYLON from 'babylonjs';
+import {UT} from '../../utils'
+import {Vector3} from 'babylonjs';
+
+let SC  = 100;
+
 class StraightSegment extends Segment {
 
-    p1 : BABYLON.Vector3;
-    p2 : BABYLON.Vector3;
-  
-     constructor(p1 : BABYLON.Vector3, p2 : BABYLON.Vector3) {
+    p1 : Vector3;
+    p2 : Vector3;
+
+     constructor(p1 : Vector3, p2 : Vector3) {
         super();
         this.p1 = p1.clone();
         this.p2 = p2.clone();
+        this.distance = UT.distance(p1, p2);
+    }
+    /**
+     * a funtion to compute how much an object should travel this step
+     */
+    amtToTravel(speed : number) : number {
+        // let t = -1*(this.p2.y-this.p1.y)/SC;
+        // if (t == 0) {
+        //     t = .2;
+        // }
+        return speed;
     }
 
-    computePoints(stride : number) {
-        this.points = [];
-        let dx : number = (this.p1.x - this.p2.x)/stride;
-        let dy : number = (this.p1.y - this.p2.y)/stride;
-        let dz : number = (this.p1.z - this.p2.z)/stride;
-        let x = this.p1.x;
-        let y = this.p1.y;
-        let z = this.p1.z
-        for (let i = 0; i <= stride; i++) {
-            this.points.push(new BABYLON.Vector3(x,y,z));
-            x -= dx;
-            y -= dy;
-            z -= dz;
-            console.log(dx,dy,dz,x,y,z);
+    computeSpeed(inSpeed : number) : number {
+        let sdelta = (this.p1.y-this.p2.y);
+        if (sdelta == 0) {
+            sdelta = -0.8;
         }
-   
+        console.log(inSpeed, sdelta)
+        return inSpeed+(sdelta/SC);
+    }
+    amtToRotate(speed : number) : number {
+        let a = this.amtToTravel(speed)/.01
+        return UT.ToRad(a);
+    }
+    getNextPosition(speed : number) : Vector3 {
+        let amt = this.amtToTravel(speed);
+        this.traveled += amt;
+        let newPos = UT.pointOnLine(this.p1,this.p2,this.traveled);
+
+        //console.log('nextPos', newPos)
+        return newPos;
     }
 
-    getStartPosition() : BABYLON.Vector3 {
-        return new BABYLON.Vector3(this.p1.x,this.p1.y,this.p1.z);
+    getStartPosition() : Vector3 {
+        return this.p1;
     }
+
+
+
+
 }
 
 export {StraightSegment}

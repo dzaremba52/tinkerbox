@@ -1,22 +1,34 @@
-import * as BABYLON from 'babylonjs';
+import {Vector3} from 'babylonjs';
 
-class Segment {
-    points : BABYLON.Vector3[];
+abstract class Segment {
+
+    distance: number = 0; // how far must object travel in segment
+    traveled: number = 0; // how far has it gone so far
+
+    constructor() {
+    }
+
+    reset() {
+        this.traveled = 0;
+    }
+    atEnd(): boolean {
+        return this.traveled >= this.distance;
+    }
+
+    abstract computeSpeed(inSpeed : number) : number; 
+    /**
+     * a funtion to compute how much an object should travel this step
+     */
+    abstract amtToTravel(speed : number) : number ;
  
-    numPoints() : number {
-        return this.points.length;
-    }
-    getPoints() : BABYLON.Vector3[] {
-        return this.points;
-    }
 
-    getStartPosition() : BABYLON.Vector3 {
-        return new BABYLON.Vector3(0,0,0);
-    }
+    abstract amtToRotate(speed : number) : number;
+ 
+    abstract getNextPosition(speed : number) : Vector3 ;
 
-    computePoints(stride : number) {
-        
-    }
+    abstract getStartPosition() : Vector3 ;
+ 
+
 }
 
-export {Segment}
+export { Segment }

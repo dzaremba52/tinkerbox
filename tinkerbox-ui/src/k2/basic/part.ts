@@ -12,6 +12,7 @@ class Part {
   textureFile : string;
   dimension : number[];
   hasSegment : boolean = false;
+  children : Part[] = [];
   constructor(n: string, t: PartType) {
     this.name = n;
     this.type = t;
@@ -21,7 +22,10 @@ class Part {
   onSelectStart() {
    console.log(this.name, 'onSelectStart');
   }
-
+  addChild(part : Part) {
+    this.children.push(part);
+  }
+  
   onSelectEnd() {
     console.log(this.name, 'onSelectEnd');
   }

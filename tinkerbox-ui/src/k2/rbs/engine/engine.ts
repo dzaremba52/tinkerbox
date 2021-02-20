@@ -42,7 +42,7 @@ class RBSEngine {
     }
 
     step(forced: boolean) {
-        if (forced || (this.state == RBSEngineState.RUNNING &&  this.count >= this.stride)) {
+        if (forced || (this.state == RBSEngineState.RUNNING )) {
             //console.log('rbsEngine in stride')
             this.count = 0;
             this.animations.forEach((anim) => {    

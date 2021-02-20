@@ -32,5 +32,8 @@ router
 router
     .route('/machine/download/:folder/:machineName')
     .get(machines.downloadMachine)
+router
+    .route('/loaders')
+    .get(machines.listLoaders)
 
 module.exports = router;

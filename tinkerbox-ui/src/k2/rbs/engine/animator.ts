@@ -1,12 +1,13 @@
- 
-import {Actor} from './actor'
+
+import { Actor } from './actor'
 import * as BABYLON from 'babylonjs';
-import {Path} from './path'
+import { Path } from './path'
 import { Node } from '../../datastruct/node';
 import { Segment } from './segment';
-import {Machine} from '../../basic/machine';
+import { Machine } from '../../basic/machine';
 import { Graph } from 'src/k2/datastruct/graph';
-import {RBSPart} from '../parts/rbspart'
+import { RBSPart } from '../parts/rbspart'
+import { Part } from 'src/k2/basic/part';
 enum AnimationState {
     STARTING,
     RUNNING,
@@ -14,65 +15,79 @@ enum AnimationState {
     STEPPING
 }
 class Animator {
-    model : Actor;
-    name : string;
-    state : AnimationState;
-    position: BABYLON.Vector3;
-    path : Path;
-    segment : Segment;
-    machine : Machine;
-    graph : Graph;
-    endSegment : boolean;
-    constructor(name : string, machine : Machine, model : Actor) {
+    model: Actor;
+    name: string;
+    state: AnimationState;
+    segment: Segment;
+    machine: Machine;
+    startAt: RBSPart;
+    speed: number;
+    atEnd: boolean = false;
+    part : RBSPart;
+    constructor(name: string, machine: Machine, model: Actor, startAt: RBSPart) {
         this.name = name;
         this.machine = machine;
-        this.path = null;
         this.model = model;
+        this.startAt = startAt;
         this.state = AnimationState.STARTING;
 
     }
 
     start() {
-        console.log('starting animation of ',this.name);
-        this.graph = new Graph();
-        let mgraph = this.machine.graph;
-        mgraph.reset();
-        while (mgraph.hasNext(0)) {
-            let n = mgraph.next(0);
-            let p = n.data as RBSPart;
-            if (p.hasSegment) {
-                let s : Segment = p.getSegment();
-                s.computePoints(10);
-                this.graph.appendNode(new Node(s),0);
-                //console.log("next ",n,p.name,p.getSegment());
-            }
-        } 
-        this.segment = this.graph.root.data as Segment;
+        console.log('starting animation of ', this.name);
+        this.speed = 0.1;
+        // this.graph = new Graph();
+        // let mgraph = this.machine.graph;
+        // mgraph.reset();
+        // while (mgraph.hasNext(0)) {
+        //     let n = mgraph.next(0);
+        //     let p = n.data as RBSPart;
+        //     if (p.hasSegment) {
+        //         let s: Segment = p.getSegment();
+        //         s.reset()
+        //         this.graph.appendNode(new Node(s), 0);
+        //         console.log("next ", n, p.name, p.getSegment());
+        //     }
+        // }
+        // this.graph.reset();
+        // this.graph.next(0)
+        this.atEnd = false;
+        this.part = this.startAt;
+        this.segment = this.startAt.getSegment()
         let pos = this.segment.getStartPosition();
         this.model.moveTo(pos);
-        this.model.startSegment(this.segment.getPoints());
-        console.log('startPos',pos)
-        this.endSegment = false;
+
     }
     step() {
-         if (!this.endSegment) {
-            console.log('Animator ',this.name,"step")
-             this.endSegment = this.model.step()
-         }
-        //console.log('Animator ',this.name,"step")
+        if (!this.atEnd) {
+            if (!this.segment.atEnd()) {
+                //console.log('Animator ',this.name,"step")
+                this.speed = this.segment.computeSpeed(this.speed);
+                this.model.moveTo(this.segment.getNextPosition(this.speed));
+                let r = this.segment.amtToRotate(this.speed);
+                this.model.rotate(r)
+            } else {
+                console.log('atEnd')
+                if (this.part.children.length > 0) {
+                    console.log('hasNext');
+                    this.part = this.part.children[0] as RBSPart;
+                    this.segment = this.part.getSegment();
+                    this.segment.reset();
+                } else {
+                    this.atEnd = true;
+                }
+            }
+        }
     }
 
-    setPosition(v : BABYLON.Vector3) : void{
-        this.position = v;
- 
-    }
-    setState(s : AnimationState) {
+
+    setState(s: AnimationState) {
         this.state = s;
-      //  console.log(this.name, 'State:',this.state.valueOf());
+        //  console.log(this.name, 'State:',this.state.valueOf());
     }
-    getState() : AnimationState {
+    getState(): AnimationState {
         return this.state;
     }
 }
 
-export {Animator, AnimationState}
+export { Animator, AnimationState }

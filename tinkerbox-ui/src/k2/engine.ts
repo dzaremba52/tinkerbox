@@ -181,12 +181,9 @@ class Engine {
     let parts = data['parts'];
     let mname = data['machineName']
     let mtype = data['type']
-    let path: Path = null;
     this.machine.dispose();
     this.machine = new Machine(mname);
-    if (mtype == "RBS") {
-      path = new Path();
-    }
+
     if (parts != null) {
       console.log("num parts", parts.length);
       parts.forEach((p) => {
@@ -198,9 +195,6 @@ class Engine {
               part.name = mname + '.' + part.name
             }
             console.log(part.name)
-            if (part.hasSegment && path != null) {
-              path.appendSegment((<RBSStraight>part).getSegment())
-            }
             this.machine.addPart(part);
           }
         }
@@ -249,6 +243,7 @@ class Engine {
               console.log('Error: can find part', from.name);
               return;
             }
+            p1.addChild(p2);
             let j1 = new K2.TrackJoiner(<Track>p1, to.index);
             let j2 = new K2.TrackJoiner(<Track>p2, from.index);
             j1.joinWith(j2);
@@ -265,8 +260,9 @@ class Engine {
         if (!a.hasOwnProperty("REM")) {
           console.log(a, a['model']);
           let p = this.machine.getPart(mname + "." + a['model']);
-          let movable = new Actor(p)
-          let animator = new Animator(a["name"], this.machine, movable);
+          let movable = new Actor(p);
+          let startAt = this.machine.getPart(mname+"."+a['startAt']) as RBSPart;
+          let animator = new Animator(a["name"], this.machine, movable, startAt);
           Engine.rbsEngine.addAnimator(animator);
           console.log(p)
         }

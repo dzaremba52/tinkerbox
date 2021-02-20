@@ -5,6 +5,7 @@ class Node {
     constructor(data : any) {
         this.data = data;
         this.children = [];
+        this.parent = null;
     }
     addChild(n : Node) {
         n.parent = this;

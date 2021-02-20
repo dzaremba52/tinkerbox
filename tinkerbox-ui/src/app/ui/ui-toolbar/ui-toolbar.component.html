@@ -27,7 +27,8 @@
          <button  pButton type="button"  label="Camera"  (click)="showCameraDialog()" style="margin-left: 10.5em"></button> 
           <p-tieredMenu  #menu [model]="items" [popup]="true" (click)="partSelected($event)"></p-tieredMenu>
          <button  pButton type="button"  label="Parts"  (click)="menu.toggle($event)" style="margin-left: 1.5em"></button> 
-         <button  pButton type="button"  label="Machines"  style="margin-left: 1.5em"></button> 
+         <p-tieredMenu  #loadermenu [model]="loaderItems" [popup]="true" (click)="partSelected($event)"></p-tieredMenu>
+         <button  pButton type="button"  label="Loaders"  (click)="loadermenu.toggle($event)" style="margin-left: 1.5em"></button> 
 
          <button  pButton type="button"  label="Engine"   (click)="showEngineDialog()" style="margin-left: 10.5em"></button> 
       </div>   

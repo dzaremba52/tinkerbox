@@ -38,8 +38,9 @@ export class WorkspaceComponent implements OnInit {
     //let machineName = "layouts/thd_graded.json";
     //let machineName = "rbs_tests/2-curve.json";
     //let machineName = "rbs_tests/3-balls.json";  
-    let machineName = "rbs_tests/4-animate-str.json";  
-    //let machineName = "layouts/toronto_hamilton_detroit.json";
+    //let machineName = "rbs_tests/4-animate-str.json";  
+     let machineName = "rbs_tests/5-anim-straights.json"; 
+     //let machineName = "layouts/toronto_hamilton_detroit.json";
           if (machineName != null) {
       let sub = this.machines.downloadMachine(machineName).subscribe(
         x => {

@@ -14,6 +14,9 @@ class Actor {
         this.part.mesh.position = v.clone();
     }
 
+    rotate(n : number) {
+        this.part.mesh.rotation.z += n;
+    }
     startSegment(points : BABYLON.Vector3[]) {
         this.points = points;
         this.index = 0;

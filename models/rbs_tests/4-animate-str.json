@@ -3,13 +3,22 @@
  
         {"type":"RBS_BALL","name":"b1","position":{"x":4,"y":0,"z":0},
             "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"red.jpg"}  
+        ,{"type":"RBS_BALL","name":"b2","position":{"x":4,"y":0,"z":0},
+                "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"green.jpg"}  
+        ,{"type":"RBS_BALL","name":"b3","position":{"x":4,"y":0,"z":0},
+                    "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"orange.jpg"}  
         ,{"type":"RBS_STRAIGHT","name":"s1","position":{"x":0,"y":0,"z":0},
-                "euler":{"x":0,"y":0,"z":0.3},"rotation":null,"dimension":[12,0.125,1.25]}  
-        ,{"type":"RBS_STRAIGHT","name":"s2","position":{"x":-12,"y":-3.7,"z":0},
-                "euler":{"x":0,"y":0,"z":0.3},"rotation":null,"dimension":[12,0.125,1.25]}  
-     
+                "euler":{"x":0,"y":0,"z":0.1},"rotation":null,"dimension":[24,0.125,1.25]}  
+        ,{"type":"RBS_STRAIGHT","name":"s2","position":{"x":0,"y":0,"z":-4},
+                "euler":{"x":0,"y":0,"z":0.3},"rotation":null,"dimension":[24,0.125,1.25]}  
+        ,{"type":"RBS_STRAIGHT","name":"s3","position":{"x":0,"y":0,"z":-8},
+                "euler":{"x":0,"y":0,"z":0.8},"rotation":null,"dimension":[24,0.125,1.25]}  
+    
    ],
      "animators" : [  
-        {"name" : "a1", "model": "b1", "start" : "s1"}
+        {"name" : "a1", "model": "b1", "startAt" : "s1"}
+        ,{"name" : "a2", "model": "b2", "startAt" : "s2"}
+        ,{"name" : "a3", "model": "b3", "startAt" : "s3"}
+
        ]
     }
