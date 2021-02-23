@@ -41,4 +41,6 @@ export * from './track/joint'
 
 export * from './rbs/parts/straight'
 export * from './rbs/parts/curve'
+export * from './rbs/parts/loop'
 export * from './rbs/parts/ball'
+export * from './rbs/parts/spiral'

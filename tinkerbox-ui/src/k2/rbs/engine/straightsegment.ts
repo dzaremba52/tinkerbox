@@ -2,7 +2,7 @@ import {Segment} from './segment'
 import {UT} from '../../utils'
 import {Vector3} from 'babylonjs';
 
-let SC  = 100;
+let SC  = 500;
 
 class StraightSegment extends Segment {
 
@@ -29,10 +29,14 @@ class StraightSegment extends Segment {
     computeSpeed(inSpeed : number) : number {
         let sdelta = (this.p1.y-this.p2.y);
         if (sdelta == 0) {
-            sdelta = -0.8;
+            sdelta = -8.8;
         }
-        console.log(inSpeed, sdelta)
-        return inSpeed+(sdelta/SC);
+        let newSpeed = inSpeed+(sdelta/SC);
+        if (newSpeed < 0) {
+            newSpeed = 0;
+        }
+        console.log(inSpeed, sdelta, newSpeed)
+        return newSpeed;
     }
     amtToRotate(speed : number) : number {
         let a = this.amtToTravel(speed)/.01

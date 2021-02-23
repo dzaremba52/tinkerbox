@@ -23,6 +23,46 @@ class RU {
         return mesh;
     }
 
+    static create_spiral_rod( axis : Axis, radius: number, diameter : number, 
+        degrees : number, dy : number, dr : number,scene : BABYLON.Scene) {
+  
+        const material = new BABYLON.StandardMaterial('Text', scene);
+        material.backFaceCulling = false;
+        material.specularColor = RU.color;
+        material.ambientColor = RU.color;
+        material.diffuseColor = RU.color;
+ 
+        let angle = 0;
+        let adelta = 1;
+        var path = [];
+        let down = 0;
+        let rin = 0;
+
+        while (angle < degrees) {
+            let x,y,z = 0
+            if (axis == Axis.XY) {
+                x = Math.sin(UT.ToRad(angle)) * radius;
+                y = Math.cos(UT.ToRad(angle)) * radius;
+            } else if (axis == Axis.XZ) {
+                x = Math.sin(UT.ToRad(angle)) * (radius-rin);
+                z = Math.cos(UT.ToRad(angle)) * (radius-rin);
+                y = 1 * down;
+                console.log('x',x,'y',y,'z',z, "rin",rin)
+            } else if (axis == Axis.YZ) {
+                y = Math.sin(UT.ToRad(angle)) * radius;
+                z = Math.cos(UT.ToRad(angle)) * radius;
+            }
+            down += dy;
+            rin += dr;
+            path.push(new BABYLON.Vector3(x, y, z))
+            angle += adelta;
+        }
+          var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: diameter/2, 
+                sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: false, cap: BABYLON.Mesh.CAP_ALL}, scene);
+          tube.material = material;
+         
+        return tube;
+    }   
     static create_curved_rod( axis : Axis, radius: number, diameter : number, degrees : number, scene : BABYLON.Scene) {
   
         const material = new BABYLON.StandardMaterial('Text', scene);
@@ -42,7 +82,6 @@ class RU {
             } else if (axis == Axis.XZ) {
                 x = Math.sin(UT.ToRad(angle)) * radius;
                 z = Math.cos(UT.ToRad(angle)) * radius;
-
             } else if (axis == Axis.YZ) {
                 y = Math.sin(UT.ToRad(angle)) * radius;
                 z = Math.cos(UT.ToRad(angle)) * radius;
@@ -55,10 +94,6 @@ class RU {
                 sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: false, cap: BABYLON.Mesh.CAP_ALL}, scene);
           tube.material = material;
          
-      
-     
-  
-  
         return tube;
     }
 }

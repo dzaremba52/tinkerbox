@@ -16,6 +16,7 @@ import { Path } from './rbs/engine/path'
 import { RBSPart } from './rbs/parts/rbspart'
 import { RBSStraight } from './rbs/parts/straight'
 import {Machine} from './basic/machine';
+import {UT} from './utils'
 
 /**
  * Green River Software
@@ -230,8 +231,8 @@ class Engine {
           let ca = c['connect'];
           let tindex = 0;
           while (tindex < ca.length - 1) {
-            let to = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex]);
-            let from = K2.TrackJoiner.getNameAndIndex(mname, ca[tindex + 1]);
+            let to = UT.getNameAndIndex(mname, ca[tindex]);
+            let from = UT.getNameAndIndex(mname, ca[tindex + 1]);
             console.log(to, from);
             let p1 = this.machine.getPart(to.name);
             if (p1 == null) {
@@ -244,9 +245,11 @@ class Engine {
               return;
             }
             p1.addChild(p2);
-            let j1 = new K2.TrackJoiner(<Track>p1, to.index);
-            let j2 = new K2.TrackJoiner(<Track>p2, from.index);
-            j1.joinWith(j2);
+            if (p1 instanceof Track) {
+              let j1 = new K2.TrackJoiner(<Track>p1, to.index);
+              let j2 = new K2.TrackJoiner(<Track>p2, from.index);
+              j1.joinWith(j2);
+            }
             tindex += 2;
 
           }

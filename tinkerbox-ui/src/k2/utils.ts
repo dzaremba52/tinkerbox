@@ -23,5 +23,15 @@ class UT {
     static distance(p1: Vector3, p2: Vector3) : number {
         return Math.sqrt(Math.pow(p1.x-p2.x,2)+Math.pow(p1.y-p2.y,2)+Math.pow(p1.z-p2.z,2))
     }
+
+    static getNameAndIndex(machineName : string, token : string) {
+        let s = token.split('.');
+        let name = s[0];
+        if (!name.includes(machineName)) {
+            name = machineName + '.' + name;
+        }
+        let index = parseInt(s[1]);
+        return {'name' : name, 'index' : index};
+    }
 }
 export {UT}

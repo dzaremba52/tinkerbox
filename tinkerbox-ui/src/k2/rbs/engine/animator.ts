@@ -30,12 +30,12 @@ class Animator {
         this.model = model;
         this.startAt = startAt;
         this.state = AnimationState.STARTING;
-
+        console.log('new animator',name,model,startAt);
     }
 
     start() {
         console.log('starting animation of ', this.name);
-        this.speed = 0.1;
+        this.speed = 0.01;
         // this.graph = new Graph();
         // let mgraph = this.machine.graph;
         // mgraph.reset();
