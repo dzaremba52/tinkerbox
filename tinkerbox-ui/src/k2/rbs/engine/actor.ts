@@ -29,6 +29,10 @@ class Actor {
         return this.index < this.points.length ? false : true; 
  
     }
-}
+
+    getCurrentPosition() : BABYLON.Vector3 {
+        return this.part.mesh.position;
+    }
+ }
 
 export {Actor}

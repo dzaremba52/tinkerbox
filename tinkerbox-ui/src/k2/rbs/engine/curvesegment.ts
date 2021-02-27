@@ -46,7 +46,7 @@ class CurveSegment extends Segment {
         let a = this.amtToTravel(speed)/.01
         return UT.ToRad(a);
     }
-    getNextPosition(speed : number) : Vector3 {
+    getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
         let x = Math.sin(UT.ToRad(this.traveled)) * this.radius;
         let z = Math.cos(UT.ToRad(this.traveled)) * this.radius;

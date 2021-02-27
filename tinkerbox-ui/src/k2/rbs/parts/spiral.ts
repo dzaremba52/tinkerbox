@@ -51,15 +51,15 @@ class RBSSpiral extends RBSPart {
            let x = 0;
            let z = 0;
            let y= 0;
-           let mesh = BABYLON.Mesh.CreateBox(this.name, 0.5);
+           let mesh = BABYLON.Mesh.CreateBox(this.name, 1.5);
            z = Math.sin(UT.ToRad(0)) * radius;
            x = Math.cos(UT.ToRad(0)) * radius;
            mesh.position.x = x;
            mesh.position.z = z;
            mesh.position.y = y;
-           console.log(x,y,z)
+           console.log('end point',x,y,z)
            this.endPoints.push(mesh);
-           //mesh.isVisible = false;
+           mesh.isVisible = false;
            this.mesh.addChild(mesh);
    
            mesh = BABYLON.Mesh.CreateBox(this.name, 0.5);
@@ -68,8 +68,9 @@ class RBSSpiral extends RBSPart {
            mesh.position.x = x;
            mesh.position.z = z;
            mesh.position.y = y;
+           console.log('end point',x,y,z)
            this.endPoints.push(mesh);
-           //mesh.isVisible = false;
+           mesh.isVisible = false;
            this.mesh.addChild(mesh);
     
 }

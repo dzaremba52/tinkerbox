@@ -47,7 +47,7 @@ class RU {
                 x = Math.sin(UT.ToRad(angle)) * (radius-rin);
                 z = Math.cos(UT.ToRad(angle)) * (radius-rin);
                 y = 1 * down;
-                console.log('x',x,'y',y,'z',z, "rin",rin)
+                //console.log('x',x,'y',y,'z',z, "rin",rin)
             } else if (axis == Axis.YZ) {
                 y = Math.sin(UT.ToRad(angle)) * radius;
                 z = Math.cos(UT.ToRad(angle)) * radius;

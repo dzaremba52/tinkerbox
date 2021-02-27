@@ -42,7 +42,7 @@ class StraightSegment extends Segment {
         let a = this.amtToTravel(speed)/.01
         return UT.ToRad(a);
     }
-    getNextPosition(speed : number) : Vector3 {
+    getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
         this.traveled += amt;
         let newPos = UT.pointOnLine(this.p1,this.p2,this.traveled);

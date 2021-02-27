@@ -24,7 +24,7 @@ abstract class Segment {
 
     abstract amtToRotate(speed : number) : number;
  
-    abstract getNextPosition(speed : number) : Vector3 ;
+    abstract getNextPosition(current : Vector3, speed : number) : Vector3 ;
 
     abstract getStartPosition() : Vector3 ;
  

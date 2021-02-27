@@ -63,7 +63,7 @@ class Animator {
             if (!this.segment.atEnd()) {
                 //console.log('Animator ',this.name,"step")
                 this.speed = this.segment.computeSpeed(this.speed);
-                this.model.moveTo(this.segment.getNextPosition(this.speed));
+                this.model.moveTo(this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed));
                 let r = this.segment.amtToRotate(this.speed);
                 this.model.rotate(r)
             } else {

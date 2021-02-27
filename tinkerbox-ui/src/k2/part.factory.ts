@@ -59,8 +59,8 @@ class PartFactory {
             k2part = new K2.RBSBall(part.name,part.dimension[0],part.textureFile, scene);
        }  
 
-   
-        k2part.mesh.position = new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]);
+        k2part.setTranslate(new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]))
+        //k2part.mesh.position = new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]);
         k2part.mesh.rotation = new BABYLON.Vector3(part.rotation[0],part.rotation[1],part.rotation[2]);
        return k2part;
     }
@@ -129,7 +129,8 @@ class PartFactory {
             console.log('textureFile',part['textureFile'])
             k2part = new K2.RBSBall(part['name'],part['dimension'][0],part['textureFile'], scene);
         } 
-        k2part.mesh.position = position;
+        //k2part.mesh.position = position;
+        k2part.setTranslate(position);
         k2part.mesh.rotation = euler;
         return k2part;
     }
