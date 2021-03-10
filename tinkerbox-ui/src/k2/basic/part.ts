@@ -8,7 +8,7 @@ class Part {
   name: string;
   type: PartType;
   mesh: BABYLON.Mesh;
-  translate : BABYLON.Vector3;
+  position: BABYLON.Vector3;
   color: BABYLON.Color3;
   textureFile : string;
   dimension : number[];
@@ -40,10 +40,9 @@ class Part {
     return this.dimension[0];
   }
 
-  setTranslate(v : BABYLON.Vector3) {
-    this.translate = v;
+  translate(v : BABYLON.Vector3) {
+    this.position = v;
     this.mesh.position = v;
-    console.log('setTranslate',v)
   }
 
 }

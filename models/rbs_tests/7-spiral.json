@@ -1,10 +1,10 @@
 {"machineName":"rbs-test-7","userId":"dzaremba",
     "parts":[
-        {"type":"RBS_SPIRAL","name":"r1","position":{"x":4,"y":0,"z":3},
-            "euler":{"x":0,"y":0,"z":0},"rotation":null,
+        {"type":"RBS_SPIRAL","name":"r1","position":{"x":0,"y":-1.2,"z":-7.2},
+            "euler":{"x":0,"y":180,"z":0},"rotation":null,
                 "dimension":[7, 1720,0.125,1.25,0.01,0.003]}  
         ,{"type":"RBS_BALL","name":"b1","position":{"x":4,"y":0,"z":0},
-                "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"red.jpg"}  
+                "euler":{"x":0,"y":90,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"red.jpg"}  
     
     ],
      "connections" : [ 

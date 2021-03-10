@@ -61,18 +61,18 @@ class Animator {
     step() {
         if (!this.atEnd) {
             if (!this.segment.atEnd()) {
-                //console.log('Animator ',this.name,"step")
+                console.log('Animator ',this.name,"step",this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed))
                 this.speed = this.segment.computeSpeed(this.speed);
                 this.model.moveTo(this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed));
                 let r = this.segment.amtToRotate(this.speed);
                 this.model.rotate(r)
             } else {
-                console.log('atEnd')
+                console.log('atEnd',this.model.position)
                 if (this.part.children.length > 0) {
                     console.log('hasNext');
                     this.part = this.part.children[0] as RBSPart;
                     this.segment = this.part.getSegment();
-                    this.segment.reset();
+                    this.segment.reset(this.model.position);
                 } else {
                     this.atEnd = true;
                 }

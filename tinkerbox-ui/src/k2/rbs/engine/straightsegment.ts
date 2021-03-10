@@ -35,7 +35,7 @@ class StraightSegment extends Segment {
         if (newSpeed < 0) {
             newSpeed = 0;
         }
-        console.log(inSpeed, sdelta, newSpeed)
+        //console.log(inSpeed, sdelta, newSpeed)
         return newSpeed;
     }
     amtToRotate(speed : number) : number {
