@@ -2,7 +2,7 @@ import {Segment} from './segment'
 import {UT} from '../../utils'
 import {Vector3} from 'babylonjs';
 
-let SC  = 500;
+let SC  = 50;
 
 class SpiralSegment extends Segment {
 
@@ -37,14 +37,14 @@ class SpiralSegment extends Segment {
     computeSpeed(inSpeed : number) : number {
         let sdelta = (this.p1.y-this.p2.y);
         if (sdelta == 0) {
-            sdelta = -8.8;
+  //          sdelta = -8.8;
         }
         let newSpeed = inSpeed+(sdelta/SC);
         if (newSpeed < 0) {
-            newSpeed = 0;
+  //         newSpeed = -newSpeed;
         }
-        newSpeed = 4;
-        //console.log(inSpeed, sdelta, newSpeed)
+        //newSpeed = 2;
+        console.log("spiral speed:", newSpeed, sdelta)
         return newSpeed;
     }
     amtToRotate(speed : number) : number {
@@ -53,12 +53,12 @@ class SpiralSegment extends Segment {
     }
     getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
-        console.log('traveled', this.traveled, 'this.traveled-90-this.rotation.y',this.traveled-90-this.rotation.y)
+        //console.log('traveled', this.traveled, 'this.traveled-90-this.rotation.y',this.traveled-90-this.rotation.y)
         let z = Math.sin(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
         //let z = Math.sin(UT.ToRad(this.traveled-90) ) * this.radius;
         let x = Math.cos(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
         let y = this.down;
-        console.log('getNext',x,y,z, this.translation, this.rotation.y)
+        //console.log('getNext',x,y,z, this.translation, this.rotation.y)
         this.down += -speed*this.dy;
         this.traveled += amt;
         let newPos = new Vector3(0,0,0);

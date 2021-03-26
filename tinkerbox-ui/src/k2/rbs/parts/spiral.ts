@@ -79,7 +79,9 @@ getSegment() : Segment{
     this.endPoints[1].computeWorldMatrix(true);
     let c1 = this.endPoints[0].getBoundingInfo().boundingBox.centerWorld;
     let c2 = this.endPoints[1].getBoundingInfo().boundingBox.centerWorld;      
-    console.log('get segment',c1,c2)   
+    console.log('get segment',c1,c2)   ;
+  // return new SpiralSegment(this.endPoints[0].position,c2, this.endPoints[1].position, this.mesh.rotation, this.dimension[3], this.dimension[0],this.dimension[4],this.dimension[5])
+
     return new SpiralSegment(this.endPoints[0].position,c2, this.position, this.mesh.rotation, this.dimension[3], this.dimension[0],this.dimension[4],this.dimension[5])
 }
   

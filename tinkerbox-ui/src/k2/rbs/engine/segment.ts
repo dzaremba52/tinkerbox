@@ -9,11 +9,9 @@ abstract class Segment {
     constructor() {
     }
 
-    reset(t : Vector3) {
-    //    console.log(".......reset",t)
-        this.traveled = 0;
-       // this.translation = t;
-    }
+    reset() {
+         this.traveled = 0;
+     }
     atEnd(): boolean {
         return this.traveled >= this.distance;
     }

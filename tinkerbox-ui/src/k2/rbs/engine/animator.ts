@@ -18,7 +18,7 @@ class Animator {
     model: Actor;
     name: string;
     state: AnimationState;
-    segment: Segment;
+    segment: Segment = null;
     machine: Machine;
     startAt: RBSPart;
     speed: number;
@@ -59,9 +59,9 @@ class Animator {
 
     }
     step() {
-        if (!this.atEnd) {
+        if ((this.segment != null) && !this.atEnd) {
             if (!this.segment.atEnd()) {
-                console.log('Animator ',this.name,"step",this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed))
+                //console.log('Animator ',this.name,"step",this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed))
                 this.speed = this.segment.computeSpeed(this.speed);
                 this.model.moveTo(this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed));
                 let r = this.segment.amtToRotate(this.speed);
@@ -72,7 +72,9 @@ class Animator {
                     console.log('hasNext');
                     this.part = this.part.children[0] as RBSPart;
                     this.segment = this.part.getSegment();
-                    this.segment.reset(this.model.position);
+                    this.segment.reset();
+                    console.log("..... speed :",this.speed)
+                   // this.speed = 0;
                 } else {
                     this.atEnd = true;
                 }
