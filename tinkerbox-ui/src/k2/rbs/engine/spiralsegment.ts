@@ -56,10 +56,10 @@ class SpiralSegment extends Segment {
     getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
         //console.log('traveled', this.traveled, 'this.traveled-90-this.rotation.y',this.traveled-90-this.rotation.y)
-        //let z = Math.sin(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
-        let z = Math.sin(UT.ToRad(this.traveled-90) ) * this.radius;
-        //let x = Math.cos(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
-        let x = Math.cos(UT.ToRad(this.traveled-90)) * this.radius;
+        let z = Math.sin(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
+        //let z = Math.sin(UT.ToRad(this.traveled-90) ) * this.radius;
+        let x = Math.cos(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
+        //let x = Math.cos(UT.ToRad(this.traveled-90)) * this.radius;
         let y = this.down;
         //console.log('down ',this.down)
         //console.log('getNext',x,y,z, this.translation, this.rotation.y)
