@@ -66,9 +66,9 @@ class SpiralSegment extends Segment {
         this.down += -speed*this.dy;
         this.traveled += amt;
         let newPos = new Vector3(0,0,0);
-        newPos.x = x// + this.translation.x;
-        newPos.y = y //+ this.translation.y  ;
-        newPos.z = 1*z + this.translation.z ;
+        newPos.x = x + this.translation.x;
+        newPos.y = y + this.translation.y  ;
+        newPos.z = z + this.translation.z ;
         this.radius = this.radius - (speed*this.dr/1);
         //console.log('nextPos', newPos, this.rotation)
         return newPos;
