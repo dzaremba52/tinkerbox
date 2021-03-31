@@ -37,7 +37,7 @@ class RU {
         var path = [];
         let down = 0;
         let rin = 0;
-
+        console.log('spiral rod dy',dy,"dr",dr,"radius",radius,"degrees",degrees);
         while (angle < degrees) {
             let x,y,z = 0
             if (axis == Axis.XY) {
@@ -47,7 +47,7 @@ class RU {
                 x = Math.sin(UT.ToRad(angle)) * (radius-rin);
                 z = Math.cos(UT.ToRad(angle)) * (radius-rin);
                 y = 1 * down;
-                //console.log('x',x,'y',y,'z',z, "rin",rin)
+                //console.log('x',x,'y',y,'z',z, "rin",rin,"down",down)
             } else if (axis == Axis.YZ) {
                 y = Math.sin(UT.ToRad(angle)) * radius;
                 z = Math.cos(UT.ToRad(angle)) * radius;

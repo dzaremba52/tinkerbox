@@ -13,7 +13,8 @@ class SpiralSegment extends Segment {
     dy : number;
     dr : number;
     down : number;
-     constructor(p1 : Vector3, p2 : Vector3,t : Vector3, r: Vector3, radius: number, degrees: number, dy : number, dr : number) {
+     constructor(p1 : Vector3, p2 : Vector3, t : Vector3, r: Vector3, 
+        radius: number, degrees: number, dy : number, dr : number) {
         super();
         this.p1 = p1.clone();
         this.p2 = p2.clone();
@@ -25,7 +26,8 @@ class SpiralSegment extends Segment {
         this.dy = dy;
         this.dr = dr;
         this.down = 0;
-        console.log('spiral segment',p1,p2)
+   //     console.log('spiral segment',p1,p2)
+        console.log('spiral segment dy',dy,"dr",dr,"radius",radius, "degrees", degrees)
     }
     /**
      * a funtion to compute how much an object should travel this step
@@ -37,14 +39,14 @@ class SpiralSegment extends Segment {
     computeSpeed(inSpeed : number) : number {
         let sdelta = (this.p1.y-this.p2.y);
         if (sdelta == 0) {
-  //          sdelta = -8.8;
+           sdelta = -8.8;
         }
         let newSpeed = inSpeed+(sdelta/SC);
         if (newSpeed < 0) {
-  //         newSpeed = -newSpeed;
+           newSpeed = -newSpeed;
         }
-        //newSpeed = 2;
-        console.log("spiral speed:", newSpeed, sdelta)
+        newSpeed = 8;
+        //console.log("spiral speed:", newSpeed, sdelta)
         return newSpeed;
     }
     amtToRotate(speed : number) : number {
@@ -54,32 +56,23 @@ class SpiralSegment extends Segment {
     getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
         //console.log('traveled', this.traveled, 'this.traveled-90-this.rotation.y',this.traveled-90-this.rotation.y)
-        let z = Math.sin(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
-        //let z = Math.sin(UT.ToRad(this.traveled-90) ) * this.radius;
-        let x = Math.cos(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
+        //let z = Math.sin(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
+        let z = Math.sin(UT.ToRad(this.traveled-90) ) * this.radius;
+        //let x = Math.cos(UT.ToRad(this.traveled-90)-this.rotation.y) * this.radius;
+        let x = Math.cos(UT.ToRad(this.traveled-90)) * this.radius;
         let y = this.down;
+        //console.log('down ',this.down)
         //console.log('getNext',x,y,z, this.translation, this.rotation.y)
         this.down += -speed*this.dy;
         this.traveled += amt;
         let newPos = new Vector3(0,0,0);
-        newPos.x = x + this.translation.x;
-        newPos.y = y + this.translation.y;
-        newPos.z = 1*z + this.translation.z;
+        newPos.x = x// + this.translation.x;
+        newPos.y = y //+ this.translation.y  ;
+        newPos.z = 1*z + this.translation.z ;
         this.radius = this.radius - (speed*this.dr/1);
         //console.log('nextPos', newPos, this.rotation)
         return newPos;
-    }
-
-    getStartPosition() : Vector3 {
-       /// let p = new Vector3(0,-1.2,-7.2);
-        //return p;
-        console.log("spiral start pos",this.p1)
-        return this.p1;
-    }
-
-
-
-
+    } 
 }
 
-export {SpiralSegment}
+export {SpiralSegment} 

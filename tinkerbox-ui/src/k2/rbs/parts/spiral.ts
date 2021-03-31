@@ -16,7 +16,7 @@ class RBSSpiral extends RBSPart {
         this.dimension[3] = radius;
         this.dimension[4] = dy;
         this.dimension[5] = dr;   
-
+        console.log('spiral dy',dy,"dr",dr,"radius",radius, "degrees", degrees)
         this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: 0.2, width: 10, depth: width},scene)
         this.mesh.visibility = 0;
         this.mesh.rotation.x = UT.ToRad(180)
@@ -80,9 +80,13 @@ getSegment() : Segment{
     let c1 = this.endPoints[0].getBoundingInfo().boundingBox.centerWorld;
     let c2 = this.endPoints[1].getBoundingInfo().boundingBox.centerWorld;      
     console.log('get segment',c1,c2)   ;
-  // return new SpiralSegment(this.endPoints[0].position,c2, this.endPoints[1].position, this.mesh.rotation, this.dimension[3], this.dimension[0],this.dimension[4],this.dimension[5])
+    // return new SpiralSegment(this.endPoints[0].position,c2, this.endPoints[1].position, 
+    //     this.mesh.rotation, this.dimension[3], this.dimension[0],this.dimension[4],
+    //     this.dimension[5])
 
-    return new SpiralSegment(this.endPoints[0].position,c2, this.position, this.mesh.rotation, this.dimension[3], this.dimension[0],this.dimension[4],this.dimension[5])
+    return new SpiralSegment(this.endPoints[0].position,c2, this.position, 
+        this.mesh.rotation, this.dimension[3], this.dimension[0],this.dimension[4],
+        this.dimension[5])
 }
   
 }
