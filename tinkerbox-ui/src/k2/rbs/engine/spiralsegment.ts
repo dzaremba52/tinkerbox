@@ -2,7 +2,7 @@ import {Segment} from './segment'
 import {UT} from '../../utils'
 import {Vector3} from 'babylonjs';
 
-let SC  = 50;
+let SC  = .1;
 
 class SpiralSegment extends Segment {
 
@@ -33,11 +33,13 @@ class SpiralSegment extends Segment {
      * a funtion to compute how much an object should travel this step
      */
     amtToTravel(speed : number) : number {
-        return speed;
+        return speed/1;
     }
 
     computeSpeed(inSpeed : number) : number {
         let sdelta = (this.p1.y-this.p2.y);
+        sdelta = this.dy;
+       // console.log("inSpeed",inSpeed,"sdelta",sdelta)
         if (sdelta == 0) {
            sdelta = -8.8;
         }
@@ -45,7 +47,7 @@ class SpiralSegment extends Segment {
         if (newSpeed < 0) {
            newSpeed = -newSpeed;
         }
-        newSpeed = 8;
+       // newSpeed = 1;
         //console.log("spiral speed:", newSpeed, sdelta)
         return newSpeed;
     }
@@ -70,9 +72,14 @@ class SpiralSegment extends Segment {
         newPos.y = y + this.translation.y  ;
         newPos.z = z + this.translation.z ;
         this.radius = this.radius - (speed*this.dr/1);
+        //console.log('spiral traveled:',this.traveled, "speed:",speed, "radius:", this.radius)
         //console.log('nextPos', newPos, this.rotation)
         return newPos;
     } 
+    getStartPosition() : Vector3 {
+        return this.p1;
+    }
+
 }
 
 export {SpiralSegment} 

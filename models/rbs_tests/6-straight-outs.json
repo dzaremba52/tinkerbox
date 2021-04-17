@@ -12,11 +12,11 @@
         ,{"type":"RBS_STRAIGHT","name":"s2","position":{"x":-23.6,"y":-3.5,"z":0},
                 "euler":{"x":0,"y":0,"z":0.0},"rotation":null,"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","name":"s3","position":{"x":0,"y":0,"z":-4},
-                "euler":{"x":0,"y":0,"z":0.3},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "euler":{"x":0,"y":0,"z":0.5},"rotation":null,"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","name":"s4","position":{"x":-23.6,"y":-3.5,"z":-4},
                 "euler":{"x":0,"y":0,"z":0.0},"rotation":null,"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","name":"s5","position":{"x":0,"y":0,"z":-8},
-                "euler":{"x":0,"y":0,"z":0.3},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "euler":{"x":0,"y":0,"z":0.7},"rotation":null,"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","name":"s6","position":{"x":-23.6,"y":-3.5,"z":-8},
                 "euler":{"x":0,"y":0,"z":0.0},"rotation":null,"dimension":[24,0.125,1.25]}  
      

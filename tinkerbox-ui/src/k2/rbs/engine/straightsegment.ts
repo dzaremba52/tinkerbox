@@ -2,7 +2,7 @@ import {Segment} from './segment'
 import {UT} from '../../utils'
 import {Vector3} from 'babylonjs';
 
-let SC  = 5000;
+let SC  = 500;
 
 class StraightSegment extends Segment {
 
@@ -35,7 +35,7 @@ class StraightSegment extends Segment {
         if (newSpeed < 0) {
           //  newSpeed = 0;
         }
-        console.log("straight speed:", newSpeed)
+        //console.log("straight speed:", newSpeed)
         return newSpeed;
     }
     amtToRotate(speed : number) : number {

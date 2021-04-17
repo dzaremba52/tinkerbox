@@ -56,7 +56,7 @@ class Animator {
         this.segment = this.startAt.getSegment()
         let pos = this.segment.getStartPosition();
         this.model.moveTo(pos);
-
+        console.log("..... speed :",this.speed)
     }
     step() {
         if ((this.segment != null) && !this.atEnd) {

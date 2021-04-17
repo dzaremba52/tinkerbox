@@ -24,7 +24,7 @@ class RU {
     }
 
     static create_spiral_rod( axis : Axis, radius: number, diameter : number, 
-        degrees : number, dy : number, dr : number,scene : BABYLON.Scene) {
+        degrees : number, dy : number, dr : number,scene : BABYLON.Scene, endPoint : BABYLON.Vector3) {
   
         const material = new BABYLON.StandardMaterial('Text', scene);
         material.backFaceCulling = false;
@@ -37,9 +37,12 @@ class RU {
         var path = [];
         let down = 0;
         let rin = 0;
+        let x,y,z = 0
         console.log('spiral rod dy',dy,"dr",dr,"radius",radius,"degrees",degrees);
         while (angle < degrees) {
-            let x,y,z = 0
+            x = 0;
+            y = 0;
+            z = 0;
             if (axis == Axis.XY) {
                 x = Math.sin(UT.ToRad(angle)) * radius;
                 y = Math.cos(UT.ToRad(angle)) * radius;
@@ -57,6 +60,9 @@ class RU {
             path.push(new BABYLON.Vector3(x, y, z))
             angle += adelta;
         }
+        endPoint.x = x;
+        endPoint.y = y;
+        endPoint.z = z;
           var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: diameter/2, 
                 sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: false, cap: BABYLON.Mesh.CAP_ALL}, scene);
           tube.material = material;
