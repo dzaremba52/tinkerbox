@@ -35,7 +35,7 @@ class Animator {
 
     start() {
         console.log('starting animation of ', this.name);
-        this.speed = 0.01;
+        this.speed = 0.1
         // this.graph = new Graph();
         // let mgraph = this.machine.graph;
         // mgraph.reset();

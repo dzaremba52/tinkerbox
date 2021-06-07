@@ -2,8 +2,8 @@ import {Segment} from './segment'
 import {UT} from '../../utils'
 import {Vector3} from 'babylonjs';
 
-let SC  = .1;
-
+let SCz  = .1;
+let SC  = 800;
 class SpiralSegment extends Segment {
 
     p1 : Vector3;
@@ -35,8 +35,14 @@ class SpiralSegment extends Segment {
     amtToTravel(speed : number) : number {
         return speed/1;
     }
-
     computeSpeed(inSpeed : number) : number {
+        let sdelta = (this.p1.y-this.p2.y);
+        let newSpeed = inSpeed+(sdelta/SC);
+        //console.log("straight speed:", newSpeed)
+        //return inSpeed;
+        return newSpeed;
+    }
+    computeSpeedZ(inSpeed : number) : number {
         let sdelta = (this.p1.y-this.p2.y);
         sdelta = this.dy;
        // console.log("inSpeed",inSpeed,"sdelta",sdelta)
