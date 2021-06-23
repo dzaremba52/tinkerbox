@@ -3,7 +3,7 @@ import { Actor } from './actor'
 import * as BABYLON from 'babylonjs';
 import { Path } from './path'
 import { Node } from '../../datastruct/node';
-import { Segment } from './segment';
+import { Segment } from '../segments/segment';
 import { Machine } from '../../basic/machine';
 import { Graph } from 'src/k2/datastruct/graph';
 import { RBSPart } from '../parts/rbspart'

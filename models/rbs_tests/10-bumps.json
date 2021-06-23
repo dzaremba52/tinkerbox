@@ -1,0 +1,10 @@
+{"machineName":"10-bumps","userId":"dzaremba",
+    "parts":[
+        {"type":"RBS_BUMPS","name":"b1","position":{"x":0,"y":0,"z":0},
+            "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[30,360,0.125,1.25,3,3]}  
+    ],
+     "connections" : [ 
+  
+
+       ]
+    }

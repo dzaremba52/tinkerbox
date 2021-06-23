@@ -53,7 +53,10 @@ class PartFactory {
         }   else if (part.type == 'RBS_SPIRAL') {
             k2part = new K2.RBSSpiral(part.name,part.dimension[0], part.dimension[1],
                 part.dimension[2],part.dimension[3],part.dimension[4],part.dimension[5],scene);
-       }   else if (part.type == 'RBS_LOOP') {
+        }   else if (part.type == 'RBS_BUMPS') {
+            k2part = new K2.RBSBumps(part.name,part.dimension[0], part.dimension[1],
+                part.dimension[2],part.dimension[3],part.dimension[4],part.dimension[5],scene);
+          }   else if (part.type == 'RBS_LOOP') {
             k2part = new K2.RBSLoop(part.name,part.dimension[0], part.dimension[1],part.dimension[2],part.dimension[3],scene);
         }   else if (part.type == 'RBS_BALL') {
             k2part = new K2.RBSBall(part.name,part.dimension[0],part.textureFile, scene);
@@ -124,7 +127,10 @@ class PartFactory {
         }  else if (part['type'] == 'RBS_SPIRAL') {
             k2part = new K2.RBSSpiral(part['name'],part['dimension'][0], part['dimension'][1],
                 part['dimension'][2],part['dimension'][3],part['dimension'][4],part['dimension'][5],scene);
-       }  else if (part['type'] == 'RBS_BALL') {
+        }  else if (part['type'] == 'RBS_BUMPS') {
+                k2part = new K2.RBSBumps(part['name'],part['dimension'][0], part['dimension'][1],
+                    part['dimension'][2],part['dimension'][3],part['dimension'][4],part['dimension'][5],scene);
+        }  else if (part['type'] == 'RBS_BALL') {
             console.log('textureFile',part['textureFile'])
             k2part = new K2.RBSBall(part['name'],part['dimension'][0],part['textureFile'], scene);
         } 

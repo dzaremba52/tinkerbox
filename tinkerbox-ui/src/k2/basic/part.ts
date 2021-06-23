@@ -79,6 +79,8 @@ enum PartType {
   RBS_CURVE,
   RBS_BALL,
   RBS_LOOP,
-  RBS_SPIRAL
+  RBS_SPIRAL,
+  RBS_BUMPS,
+  RBS_NWAY_SWITCH
 }
 export {Part, PartType};

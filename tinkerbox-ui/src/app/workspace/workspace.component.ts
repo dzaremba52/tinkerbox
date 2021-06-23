@@ -37,7 +37,8 @@ export class WorkspaceComponent implements OnInit {
     //let machineName = "tests/test-18-turnout-4.json";
     //let machineName = "layouts/thd_graded.json";
     //let machineName = "rbs_tests/2-curve.json";
-    let machineName = "rbs_tests/9-stairway.json";
+    //let machineName = "rbs_tests/9-stairway.json";
+    let machineName = "rbs_tests/10-bumps.json";
     //let machineName = "rbs_tests/8-str-spiral.json";
     //let machineName = "rbs_tests/3-balls.json";  
     //let machineName = "rbs_tests/7-spiral-rotate.json";  

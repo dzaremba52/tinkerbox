@@ -1,5 +1,5 @@
 import {Nodes} from '../node'
-import {Segment} from './segment'
+import {Segment} from '../segments/segment'
 class Path {
     root : Nodes = null;
     tail : Nodes = null;

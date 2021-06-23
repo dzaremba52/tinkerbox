@@ -3,8 +3,8 @@ import {Part, PartType} from '../../basic/part';
 import {RU, Axis} from '../rbsutils'
 import {UT} from '../../utils'
 import {RBSPart} from './rbspart'
-import {SpiralSegment} from '../engine/spiralsegment'
-import {Segment} from '../engine/segment'
+import {SpiralSegment} from '../segments/spiralsegment'
+import {Segment} from '../segments/segment'
 
 class RBSSpiral extends RBSPart {
     endPoints: BABYLON.Mesh [] = [];

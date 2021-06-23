@@ -1,6 +1,6 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../../basic/part';
-import {Segment} from '../engine/segment'
+import {Segment} from '../segments/segment'
 
 class RBSPart extends Part {
 

@@ -22,7 +22,41 @@ class RU {
  
         return mesh;
     }
+    static create_bumped_rod( bumps : number, len : number, diameter : number, height: number, width : number, radius: number, scene : BABYLON.Scene) {
+        const material = new BABYLON.StandardMaterial('Text', scene);
+        material.backFaceCulling = false;
+        material.specularColor = RU.color;
+        material.ambientColor = RU.color;
+        material.diffuseColor = RU.color;
+        const pointsPerBump = 20;
+        var path = [];
 
+        var xoff = 0;
+        var bl = len /bumps;
+        var dx = bl / pointsPerBump;
+        var angle = 0;
+        const da = 20;
+        var xstart = 0;
+        for (var i = 0; i < bumps;i++) {
+           //xoff = 0;
+            //angle = 0;
+            while ((xoff-xstart)  < bl) {
+                let x,y,z = 0
+                x = xoff;
+                y = Math.cos(UT.ToRad(angle))* 1;
+                path.push(new BABYLON.Vector3(x, y, z))
+                xoff += dx;
+                angle += da;
+            }
+            xstart+=bl;
+        }   
+        var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: diameter/2, 
+            sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: false, cap: BABYLON.Mesh.CAP_ALL}, scene);
+            tube.material = material;
+     
+    return tube;
+    
+    }
     static create_spiral_rod( axis : Axis, radius: number, diameter : number, 
         degrees : number, dy : number, dr : number,scene : BABYLON.Scene, endPoint : BABYLON.Vector3) {
   
@@ -63,9 +97,9 @@ class RU {
         endPoint.x = x;
         endPoint.y = y;
         endPoint.z = z;
-          var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: diameter/2, 
+        var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: diameter/2, 
                 sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: false, cap: BABYLON.Mesh.CAP_ALL}, scene);
-          tube.material = material;
+        tube.material = material;
          
         return tube;
     }   

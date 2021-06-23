@@ -3,9 +3,9 @@ import {Part, PartType} from '../../basic/part';
 import {RU, Axis} from '../rbsutils'
 import {UT} from '../../utils'
 import {RBSPart} from './rbspart'
-import {StraightSegment} from '../engine/straightsegment'
-import {Segment} from '../engine/segment'
-import { CloneVisitor } from '@angular/compiler/src/i18n/i18n_ast';
+import {StraightSegment} from '../segments/straightsegment'
+import {Segment} from '../segments/segment'
+
 
 class RBSStraight extends RBSPart {
 

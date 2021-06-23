@@ -27,7 +27,7 @@ class SpiralSegment extends Segment {
         this.dr = dr;
         this.down = 0;
    //     console.log('spiral segment',p1,p2)
-        console.log('spiral segment dy',dy,"dr",dr,"radius",radius, "degrees", degrees)
+    //    console.log('spiral segment dy',dy,"dr",dr,"radius",radius, "degrees", degrees)
     }
     /**
      * a funtion to compute how much an object should travel this step

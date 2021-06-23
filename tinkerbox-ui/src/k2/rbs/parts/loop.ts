@@ -16,7 +16,7 @@ class RBSLoop extends RBSPart {
         this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: 0.2, width: 10, depth: width},scene)
         this.mesh.visibility = 0;
         this.mesh.rotation.x = UT.ToRad(180)
-
+   
         let rod = RU.create_curved_rod(Axis.XY, radius, diameter, degrees,   scene);
         rod.rotation = new BABYLON.Vector3(0,0,1.5707);
         rod.position.z = width/2;
