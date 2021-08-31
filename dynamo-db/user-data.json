@@ -1,0 +1,14 @@
+[
+    {
+    "userId" : "daz",
+    "name" : "Don Zaremba",
+    "email" : "dzaremba@gmail.com",
+    "roles" : "Player, Admin, Root"
+    },
+    {
+    "userId" : "kag",
+    "name" : "Kathryn Garcia",
+    "email" : "kagtimes3@yahoo.com",
+    "roles" : "Player, Admin"
+    }
+]

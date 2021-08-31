@@ -28,7 +28,7 @@ class MetalRod extends Part {
     path.push(this.mesh.up);
     const lmesh = BABYLON.Mesh.CreateLines('lines', path, scene, true);
     lmesh.material = material;
-    this.mesh.addChild(lmesh);
+  //  this.mesh.addChild(lmesh);
   }
 }
 export {MetalRod};

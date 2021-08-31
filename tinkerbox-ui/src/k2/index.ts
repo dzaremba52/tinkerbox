@@ -16,12 +16,18 @@ export * from './utils';
 export * from './gap/beam';
 export * from './gap/column';
 export * from './gap/base';
+
 export * from './metal/metalrod';
 export * from './metal/angleiron';
 export * from './metal/flatiron';
+export * from './metal/bentrod';
+
+
 export * from './gears/sprocket';
 export * from './gears/shaft';
 export * from './gears/ballbearing';
+export * from './gears/bushing';
+
 export * from './pipes/blackpipe';
 export * from './pipes/copperpipe';
 export * from './pipes/copperelbow';
@@ -45,3 +51,4 @@ export * from './rbs/parts/loop'
 export * from './rbs/parts/ball'
 export * from './rbs/parts/spiral'
 export * from './rbs/parts/bumps'
+export * from './rbs/parts/gateswitch'

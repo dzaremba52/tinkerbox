@@ -1,0 +1,12 @@
+{"machineName":"rbs-test-11","userId":"dzaremba",
+    "parts":[
+        {"type":"RBS_BALL","name":"b1","position":{"x":0,"y":0.5,"z":0},
+        "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"red.jpg"}  
+        ,{"type":"RBS_GATE_SWITCH","name":"r1","position":{"x":0,"y":0,"z":0},
+            "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[3,0.125,1.25]}  
+    ],
+     "connections" : [ 
+  
+
+       ]
+    }

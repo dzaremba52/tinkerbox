@@ -25,7 +25,7 @@ var getAll = function (req, res) {
 
     let prom = docClient.scan(params).promise();
     prom.then(data => {
-        console.log(data);
+        //console.log(data);
         res.status(200).json(JSON.stringify(data)),
             error => {
                 res.status(500).json(JSON.stringify(error));
@@ -44,14 +44,14 @@ var addMachine = function (req, res) {
     let now = Date();
     let date = now.substring(4, 24);
     req.body.created = date;
-    console.log('addMachine', req.body);
+    //console.log('addMachine', req.body);
     const params = {
         TableName: "Machines",
         Item: req.body
     }
-    console.log(typeof (req.body))
+    //console.log(typeof (req.body))
     let user = req.body['userId'];
-    console.log(user);
+    //console.log(user);
     if (user == null) {
         res.status(400).json(JSON.stringify('Missing userId'));
         return;
@@ -79,7 +79,7 @@ var addMachine = function (req, res) {
 var getMachine = function (req, res) {
     const user = req.params.userId;
     const mname = req.params.machineName;
-    console.log('getMachine', user, mname);
+    //console.log('getMachine', user, mname);
     const params = {
         TableName: "Machines",
         KeyConditionExpression: 'userId = :u AND machineName = :m',
@@ -94,7 +94,7 @@ var getMachine = function (req, res) {
                 throw ("Not Found");
             } else {
                 //console.log(data);
-                console.log(data.Items[0]);
+                //console.log(data.Items[0]);
                 res.status(200).json(data.Items[0]),
                     error => {
                         res.status(500).json(JSON.stringify(error));
@@ -135,7 +135,7 @@ var getMachinesForUser = function (req, res) {
 }
 var getMachineNames = function (req, res) {
     const user = req.params.userId;
-    console.log('getMachinesNames', user);
+    //console.log('getMachinesNames', user);
     const params = {
         TableName: "Machines",
         KeyConditionExpression: 'userId = :u',
@@ -152,10 +152,10 @@ var getMachineNames = function (req, res) {
                 let names = [];
                 for (let i in data.Items) {
                     let m = data.Items[i];
-                    console.log(m)
+                    //console.log(m)
                     let l = (m.parts == undefined) ? 0 : m.parts.length;
                     let item = { userId: m.userId, machineName: m.machineName, created: m.created, count: l };
-                    console.log(item)
+                    //console.log(item)
                     names.push(item);
                 }
                 let result = { Items: names, Count: names.length };
@@ -217,7 +217,7 @@ var listLoaders = function (req, res) {
 
     let loaders = [];
     fs.readdirSync(loaderRoot).forEach(dir => {
-        console.log('directory', dir);
+        //console.log('directory', dir);
         let file = loaderRoot + dir;
         if (fs.statSync(file).isDirectory()) {
             fs.readdirSync(file).forEach(f => {

@@ -136,6 +136,49 @@ class RU {
          
         return tube;
     }
+    static create_gate(diameter : number, width: number, scene : BABYLON.Scene) {
+        const material = new BABYLON.StandardMaterial('Text', scene);
+        material.backFaceCulling = false;
+        material.specularColor = RU.color;
+        material.ambientColor = RU.color;
+        material.diffuseColor = RU.color;
+
+        let mesh = BABYLON.MeshBuilder.CreateBox("gate", {height: 1, width: 1, depth: 1},scene)
+        mesh.visibility = 0;
+  
+        const dh = 0.5;
+        var path = [];
+        path.push(new BABYLON.Vector3(0, diameter*3, (width/2)+diameter));
+        path.push(new BABYLON.Vector3(0, -dh+diameter*3, (width/2)+diameter));
+        var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: diameter/2, 
+            sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: false, cap: BABYLON.Mesh.CAP_ALL}, scene);
+        tube.material = material;
+        mesh.addChild(tube);
+
+        path = [];
+        const numPoints = 8;
+        const radius = 1;
+        let p = 0;
+        let delta = 90 / numPoints;
+        let angle = 0;
+        while (p <= numPoints) {
+            let x = radius * Math.cos(UT.ToRad(angle));
+            let y = diameter*3;
+            let z = (radius * Math.sin(UT.ToRad(angle))-(width/2)+(diameter*3));
+            path.push(new BABYLON.Vector3(x, y, z));
+            p++;
+            angle += delta;
+        }
+
+  
+        var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: diameter/2, 
+            sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: false, cap: BABYLON.Mesh.CAP_ALL}, scene);
+        tube.material = material;
+        mesh.addChild(tube);
+       
+        return mesh;
+    
+    }
 }
 enum Axis {
     XY, XZ, YZ

@@ -2,6 +2,9 @@
     "parts":[
         {"type":"RBS_BUMPS","name":"b1","position":{"x":0,"y":0,"z":0},
             "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[30,360,0.125,1.25,3,3]}  
+        ,{"type":"RBS_BALL","name":"b1","position":{"x":4,"y":0,"z":0},
+            "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"red.jpg"}  
+
     ],
      "connections" : [ 
   

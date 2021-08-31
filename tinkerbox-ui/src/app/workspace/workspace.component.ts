@@ -5,6 +5,10 @@ import { MachineService } from '../services/machine.service'
 import { PartFactory } from '../../k2/part.factory'
 import { Part } from '../domain/Part'
 import { PickListModule } from 'primeng';
+import { UserService } from 'src/app/services/user.service';
+import { UiStateService } from 'src/app/services/ui-state.service';
+import {User} from 'src/app/domain/User';
+
 @Component({
   selector: 'app-workspace',
   templateUrl: './workspace.component.html',
@@ -13,7 +17,8 @@ import { PickListModule } from 'primeng';
 export class WorkspaceComponent implements OnInit {
 
   canvas: HTMLCanvasElement;
-  constructor(private connect: ConnectorService, private machines: MachineService) { }
+  constructor(private connect: ConnectorService, private machines: MachineService,
+    private users : UserService, private state : UiStateService) { }
   engine: K2.Engine;
 
   ngOnInit() {
@@ -26,7 +31,7 @@ export class WorkspaceComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    console.log('afterview init');
+    //console.log('afterview init');
     //let machineName = "tests/test-12-grade-str.json";
     //let machineName = "tests/test-13-grade-cur.json";
     //let machineName = "tests/test-13b-grade-cur.json";
@@ -38,26 +43,38 @@ export class WorkspaceComponent implements OnInit {
     //let machineName = "layouts/thd_graded.json";
     //let machineName = "rbs_tests/2-curve.json";
     //let machineName = "rbs_tests/9-stairway.json";
-    let machineName = "rbs_tests/10-bumps.json";
-    //let machineName = "rbs_tests/8-str-spiral.json";
+    //let machineName = "rbs_tests/10-bumps.json";
+    let machineName = "rbs_tests/11-gateswitch.json";
+    //let machineName = "metal/1-bent-rods.json";
+       //let machineName = "rbs_tests/8-str-spiral.json";
     //let machineName = "rbs_tests/3-balls.json";  
     //let machineName = "rbs_tests/7-spiral-rotate.json";  
     // let machineName = "rbs_tests/5-anim-straights.json"; 
      //let machineName = "rbs_tests/6-straight-outs.json";     
      //let machineName = "layouts/toronto_hamilton_detroit.json";
-          if (machineName != null) {
-      let sub = this.machines.downloadMachine(machineName).subscribe(
-        x => {
-          console.log('next', x);
-          let machine = x['machine'];
-          this.engine.loadMachineFromJSON(machine);
-        },
-        e => console.log('error', e),
-        () => {
-          console.log('complete');
+     this.users.getUser(this.state.userId).subscribe(
+      x => { 
+        console.log('getUser',x);
+        let user : User = User.fromObject(x);
+        if (user.machineToLoad != null) {
+          machineName  = user.machineToLoad.toString();
         }
-      );
-    }
+        let sub = this.machines.downloadMachine(machineName).subscribe(
+          x => {
+            //console.log('next', x);
+            let machine = x['machine'];
+            this.engine.loadMachineFromJSON(machine);
+          },
+          e => console.log('error', e),
+          () => {
+            console.log('complete');
+          }
+        );
+      },
+      e => console.log('error',e),
+      () => console.log('complete')
+    );
+
   }
   @HostListener('drop', ['$event'])
   onDrop(event) {

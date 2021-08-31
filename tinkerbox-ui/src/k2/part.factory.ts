@@ -16,9 +16,12 @@ class PartFactory {
             k2part = new K2.Base(part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
         } else if (part.type == 'METAL_ROD') {
             k2part = new K2.MetalRod(part.name,part.dimension[0], part.dimension[1],scene);
-        } else if (part.type == 'ANGLE_IRON') {
+        } else if (part.type == 'METAL_BENT_ROD') {
+            let rod : K2.MetalBentRod = (<any>part) as K2.MetalBentRod;
+             k2part = new K2.MetalBentRod(rod.name,rod.dimension[0], rod.dimension[1],rod.dimension[2],rod.bendLens, rod.bendAngles,scene);
+       } else if (part.type == 'METAL_ANGLE_IRON') {
             k2part = new K2.AngleIron(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
-        } else if (part.type == 'FLAT_IRON') {
+        } else if (part.type == 'METAL_FLAT_IRON') {
             k2part = new K2.FlatIron(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'KATONSTRAIGHT') {
             k2part = new K2.KatoNStraight(part.name,part.dimension[2],scene);
@@ -40,14 +43,18 @@ class PartFactory {
             k2part = new K2.CopperElbow(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'COPPER_TEE') {
             k2part = new K2.CopperTee(part.name,part.dimension[0], part.dimension[1], part.dimension[2],scene);
+        } else if (part.type == 'BUSHING') {
+            k2part = new K2.Bushing(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'SPROCKET') {
             k2part = new K2.Sprocket(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
-        } else if (part.type == 'SHAFT') {
+       } else if (part.type == 'SHAFT') {
             k2part = new K2.Shaft(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'BALLBEARING') {
             k2part = new K2.Ballbearing(part.name,part.dimension[0], part.dimension[1], part.dimension[2],scene);
         }  else if (part.type == 'RBS_STRAIGHT') {
             k2part = new K2.RBSStraight(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        }  else if (part.type == 'RBS_GATE_SWITCH') {
+            k2part = new K2.RBSGateSwitch(part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         }   else if (part.type == 'RBS_CURVE') {
             k2part = new K2.RBSCurve(part.name,part.dimension[0], part.dimension[1],part.dimension[2],part.dimension[3],scene);
         }   else if (part.type == 'RBS_SPIRAL') {
@@ -74,21 +81,26 @@ class PartFactory {
         euler.x = this.convertToRadsIfNeeded(euler.x);
         euler.y = this.convertToRadsIfNeeded(euler.y);
         euler.z = this.convertToRadsIfNeeded(euler.z);
-               let bcolor = null;
+        let bcolor = null;
         if (color != null) {
             bcolor = new BABYLON.Color3(color.r, color.g, color.b);
         }
-        console.log("create part euler, position",euler, position);
-      //  console.log('part type',part['type'], part["'type'"]);
+        const bendLens = part['bendLens'];
+        const bendAngles = part['bendAngles'];
+        //console.log("create part euler, position",euler, position);
+        console.log('part type',part['type'], part["'type'"]);
         if (part['type'] == 'COLUMN') {
             k2part = new K2.Column(part['name'], bcolor, scene, part['dimension'][0]); 
         } else if (part['type'] == 'BEAM') {
             k2part = new K2.Beam(part['name'], bcolor, scene, part['dimension'][0]);
         } else if (part['type'] == 'METAL_ROD') {
             k2part = new K2.MetalRod(part['name'],part['dimension'][0], part['dimension'][1],scene);
-        } else if (part['type'] == 'ANGLE_IRON') {
+        } else if (part['type'] == 'METAL_BENT_ROD') {
+            k2part = new K2.MetalBentRod(part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],
+                        bendLens, bendAngles,scene);
+       } else if (part['type'] == 'METAL_ANGLE_IRON') {
             k2part = new K2.AngleIron(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
-        } else if (part['type'] == 'FLAT_IRON') {
+        } else if (part['type'] == 'METAL_FLAT_IRON') {
             k2part = new K2.FlatIron(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'KATONSTRAIGHT') {
             k2part = new K2.KatoNStraight(part['name'], part['dimension'][2], scene);
@@ -110,6 +122,8 @@ class PartFactory {
             k2part = new K2.CopperElbow(part['name'],part['dimension'][0], part['dimension'][1], scene);
         }else if (part['type'] == 'COPPER_TEE') {
             k2part = new K2.CopperTee(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        } else if (part['type'] == 'BUSHING') {
+            k2part = new K2.Bushing(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'SPROCKET') {
             k2part = new K2.Sprocket(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'SHAFT') {
@@ -124,7 +138,9 @@ class PartFactory {
             k2part = new K2.RBSCurve(part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],part['dimension'][3],scene);
         }  else if (part['type'] == 'RBS_LOOP') {
             k2part = new K2.RBSLoop(part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],part['dimension'][3],scene);
-        }  else if (part['type'] == 'RBS_SPIRAL') {
+        }  else if (part['type'] == 'RBS_GATE_SWITCH') {
+            k2part = new K2.RBSGateSwitch(part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],scene);
+       }  else if (part['type'] == 'RBS_SPIRAL') {
             k2part = new K2.RBSSpiral(part['name'],part['dimension'][0], part['dimension'][1],
                 part['dimension'][2],part['dimension'][3],part['dimension'][4],part['dimension'][5],scene);
         }  else if (part['type'] == 'RBS_BUMPS') {

@@ -32,7 +32,7 @@ export class ObjectEditorComponent implements OnInit {
     this.display=false;
   }
   onChange(event) {
-    console.log(this.colorHex);
+    //console.log(this.colorHex);
   }
   setPart(p : Part) {
     this.part = p;

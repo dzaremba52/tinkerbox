@@ -63,7 +63,7 @@ var deleteOne= function(req, res) {
 
 var getOne = function(req, res) {
     const id = req.params.partId;
-    console.log('catalog.get', id);
+    //console.log('catalog.get', id);
     const params = {
         TableName : "PartsCatalog",
         KeyConditionExpression: 'partId = :i',
@@ -76,8 +76,8 @@ var getOne = function(req, res) {
             if (data.Count == 0) {
                throw("Not Found");
             } else {
-            console.log(data);
-            console.log(data.Items[0]);
+           // console.log(data);
+            //console.log(data.Items[0]);
             res.status(200).json(data.Items[0]),
             error => {
                 res.status(500).json(JSON.stringify(error));

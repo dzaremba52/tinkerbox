@@ -4,10 +4,10 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class UiStateService {
-  userId: String;
-  machineName : String;
+  userId: string;
+  machineName : string;
   constructor() { 
-    this.userId = 'dzaremba';
+    this.userId = 'daz';
     this.machineName = 'default';
   }
 }

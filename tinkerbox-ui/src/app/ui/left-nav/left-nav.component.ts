@@ -52,7 +52,7 @@ export class LeftNavComponent implements OnInit {
      this.parts = [];
      let sub = this.catalog.getAll().subscribe(
         x => {
-          console.log('next',x);
+          //console.log('next',x);
           JSON.parse(x).Items.forEach(p => {
             console.log(p);
             if (p.group == this.selectedGroup) {

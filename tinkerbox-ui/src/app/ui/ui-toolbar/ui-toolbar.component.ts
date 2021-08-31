@@ -7,8 +7,9 @@ import {PartCatalogService} from '../../services/part-catalog.service'
 import {LoaderService} from '../../services/loader.service'
 import { GalleriaThumbnails, MenuItemContent } from 'primeng';
 import { MachineService } from 'src/app/services/machine.service';
-
- 
+import { UserService } from 'src/app/services/user.service';
+import { UiStateService } from 'src/app/services/ui-state.service';
+import {User} from 'src/app/domain/User';
 
 @Component({
   selector: 'app-ui-toolbar',
@@ -25,7 +26,9 @@ export class UiToolbarComponent implements OnInit {
   loaderItems : MenuItem[];
   loaders : LoaderName[] = [];
 
-  constructor(private connect : ConnectorService,private catalog : PartCatalogService, private machines: MachineService,private loaderService : LoaderService) { }
+  constructor(private connect : ConnectorService,private catalog : PartCatalogService, 
+    private machines: MachineService,private loaderService : LoaderService,
+    private users : UserService, private state : UiStateService) { }
 
   ngOnInit() {
     this.populateCatalog(); 
@@ -38,14 +41,14 @@ export class UiToolbarComponent implements OnInit {
        x => { 
          let files = x['files'];
          files.forEach(f => {
-           console.log(f['directory'],f['filename'])
+           //console.log(f['directory'],f['filename'])
            let loader = new LoaderName(f['directory'],f['filename']);
            this.loaders.push(loader);
          });
        },
        e => console.log('error',e),
        () => {
-         console.log('completed loaders');
+         //console.log('completed loaders');
          this.populateLoaderItems();
        }
      );
@@ -79,7 +82,7 @@ export class UiToolbarComponent implements OnInit {
     if (machineName != null) {
       let sub = this.machines.downloadMachine(machineName).subscribe(
         x => {
-          console.log('next', x);
+          //console.log('next', x);
           let machine = x['machine'];
           this.connect.engine.loadMachineFromJSON(machine);
         },
@@ -88,9 +91,12 @@ export class UiToolbarComponent implements OnInit {
           console.log('complete');
         }
       );
+      this.users.saveUserMachineToLoad(this.state.userId, machineName);
+
     }
 
   }
+
   populateItems() {
     this.items = [];
     let group: string = "";
@@ -120,7 +126,7 @@ export class UiToolbarComponent implements OnInit {
        x => {
          //console.log('next',x);
          JSON.parse(x).Items.forEach(p => {
-           console.log('part:',p);
+           //console.log('part:',p);
             this.parts.push(p);
            });
        },
@@ -133,17 +139,17 @@ export class UiToolbarComponent implements OnInit {
             else 
               return 1;
          })
-         console.log('sorted:',this.parts);
+         //console.log('sorted:',this.parts);
          this.populateItems();
        }
      );
   }
   partSelected(id : string) {
-    console.log('partSelected: ',id);
+  //  console.log('partSelected: ',id);
     let selectedPart = null;
     for (let i = 0; i < this.parts.length; i++) {
       let p = this.parts[i]
-      console.log(p);
+      //console.log(p);
       if (p['partId'] == id) {
         selectedPart = p;
       }

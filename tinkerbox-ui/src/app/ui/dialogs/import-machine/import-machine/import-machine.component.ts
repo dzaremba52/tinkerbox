@@ -22,7 +22,7 @@ export class ImportMachineComponent implements OnInit {
     this.display=false;
   }
   onUpload(event) {
-    console.log(event.files);
+    //console.log(event.files);
   }
 
 }

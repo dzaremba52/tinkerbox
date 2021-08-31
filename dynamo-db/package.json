@@ -7,7 +7,8 @@
     "create-catalog": "node create-catalog.js",
     "load-catalog": "node load-catalog.js",
     "create-machines": "node create-machines.js",
-    "load-machines": "node load-machines.js"
+    "create-users": "node create-users.js",
+    "load-users": "node load-users.js"
   },
   "dependencies": {
     "aws-sdk": "^2.642.0",

@@ -9,7 +9,7 @@ import { UiStateService } from 'src/app/services/ui-state.service';
 export class NewMachineComponent implements OnInit {
   display = false;
   constructor( private connect : ConnectorService, private state : UiStateService) { }
-  machineName : String;
+  machineName : string;
   ngOnInit() {
     this.connect.setNewMachineDialog(this);
   

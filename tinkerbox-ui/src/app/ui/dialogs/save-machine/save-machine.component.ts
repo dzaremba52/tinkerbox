@@ -10,7 +10,7 @@ import { MachineService } from 'src/app/services/machine.service';
 export class SaveMachineComponent implements OnInit {
 
   display = false;
-  machineName : String;
+  machineName : string;
   constructor( private connect : ConnectorService, private state : UiStateService, private machineService : MachineService) { }
   ngOnInit() {
     this.connect.setSaveMachineDialog(this);

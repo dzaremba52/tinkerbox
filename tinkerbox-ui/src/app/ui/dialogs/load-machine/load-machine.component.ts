@@ -3,7 +3,7 @@ import { ConnectorService } from 'src/app/services/connector.service';
 import { UiStateService } from 'src/app/services/ui-state.service';
 import { MachineService } from 'src/app/services/machine.service';
 import {MachineName} from 'src/app/domain/MachineName';
-
+import { UserService } from 'src/app/services/user.service';
 @Component({
   selector: 'app-load-machine',
   templateUrl: './load-machine.component.html',
@@ -11,7 +11,8 @@ import {MachineName} from 'src/app/domain/MachineName';
 })
 export class LoadMachineComponent implements OnInit {
   display = false;
-  constructor( private connect : ConnectorService, private state : UiStateService , private machine : MachineService) { }
+  constructor( private connect : ConnectorService, private state : UiStateService 
+    , private machine : MachineService,private users : UserService) { }
  
   machines : MachineName [];
   selectedMachine: string;
@@ -40,6 +41,7 @@ export class LoadMachineComponent implements OnInit {
   loadMachine() {
     if (this.selectedMachine != null) {
       console.log("Loading machine",this.selectedMachine);
+      this.state.machineName = this.selectedMachine;
       this.machine.getMachine(this.selectedMachine).subscribe(
         x => { 
           console.log('getMachine',x);
@@ -47,12 +49,15 @@ export class LoadMachineComponent implements OnInit {
           if (!this.addToCurrent) {
             this.connect.getEngine().newMachine();
           }
-          this.connect.getEngine().loadMachineFromJSON(x);    
+          this.connect.getEngine().loadMachineFromJSON(x);   
+
+        
         },
         e => console.log('error',e),
         () => console.log('complete')
       );
       this.display=false;
+
     }
   }
 
