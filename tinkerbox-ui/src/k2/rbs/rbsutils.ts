@@ -22,7 +22,8 @@ class RU {
  
         return mesh;
     }
-    static create_bumped_rod( bumps : number, len : number, diameter : number, height: number, width : number, radius: number, scene : BABYLON.Scene) {
+    static create_bumped_rod( bumps : number, len : number, diameter : number, 
+        height: number, scene : BABYLON.Scene) {
         const material = new BABYLON.StandardMaterial('Text', scene);
         material.backFaceCulling = false;
         material.specularColor = RU.color;
@@ -31,19 +32,19 @@ class RU {
         const pointsPerBump = 20;
         var path = [];
 
-        var xoff = 0;
-        var bl = len /bumps;
+        var xoff = -(len/2);
+        var bl = len /(bumps);
         var dx = bl / pointsPerBump;
         var angle = 0;
-        const da = 20;
+        const da = 10;
         var xstart = 0;
         for (var i = 0; i < bumps;i++) {
            //xoff = 0;
             //angle = 0;
-            while ((xoff-xstart)  < bl) {
+            while ((xoff-xstart)  < bl && (xoff < (len/2))) {
                 let x,y,z = 0
                 x = xoff;
-                y = Math.cos(UT.ToRad(angle))* 1;
+                y = Math.cos(UT.ToRad(angle))* height;
                 path.push(new BABYLON.Vector3(x, y, z))
                 xoff += dx;
                 angle += da;

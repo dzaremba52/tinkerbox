@@ -31,50 +31,36 @@ export class WorkspaceComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    //console.log('afterview init');
-    //let machineName = "tests/test-12-grade-str.json";
-    //let machineName = "tests/test-13-grade-cur.json";
-    //let machineName = "tests/test-13b-grade-cur.json";
-    //let machineName = "tests/test-14-grade-cur-str.json";
-    //let machineName = "tests/test-16-grade-multi.json";
-    //let machineName = "tests/test-15-grade-str-cur.json";
-    //let machineName = "tests/test-17-up-down.json";
-    //let machineName = "tests/test-18-turnout-4.json";
-    //let machineName = "layouts/thd_graded.json";
-    //let machineName = "rbs_tests/2-curve.json";
-    //let machineName = "rbs_tests/9-stairway.json";
-    //let machineName = "rbs_tests/10-bumps.json";
-    let machineName = "rbs_tests/11-gateswitch.json";
-    //let machineName = "metal/1-bent-rods.json";
-       //let machineName = "rbs_tests/8-str-spiral.json";
-    //let machineName = "rbs_tests/3-balls.json";  
-    //let machineName = "rbs_tests/7-spiral-rotate.json";  
-    // let machineName = "rbs_tests/5-anim-straights.json"; 
-     //let machineName = "rbs_tests/6-straight-outs.json";     
-     //let machineName = "layouts/toronto_hamilton_detroit.json";
+
+     let user : User = this.state.user;
+     console.log("workspace: "+user);
      this.users.getUser(this.state.userId).subscribe(
       x => { 
-        console.log('getUser',x);
+        console.log('workspace getUser',x);
         let user : User = User.fromObject(x);
-        if (user.machineToLoad != null) {
-          machineName  = user.machineToLoad.toString();
-        }
-        let sub = this.machines.downloadMachine(machineName).subscribe(
-          x => {
-            //console.log('next', x);
-            let machine = x['machine'];
-            this.engine.loadMachineFromJSON(machine);
-          },
-          e => console.log('error', e),
-          () => {
-            console.log('complete');
-          }
-        );
+        this.completeUserSettings(user);
+
       },
       e => console.log('error',e),
       () => console.log('complete')
     );
-
+  }
+  completeUserSettings(user : User) {
+    let machineName = "rbs_tests/11-gateswitch.json";
+    if (user.machineToLoad != null) {
+      machineName  = user.machineToLoad.toString();
+    }
+    let sub = this.machines.downloadMachine(machineName).subscribe(
+      x => {
+        //console.log('next', x);
+        let machine = x['machine'];
+        this.engine.loadMachineFromJSON(machine);
+      },
+      e => console.log('error', e),
+      () => {
+        console.log('complete');
+      }
+    );
   }
   @HostListener('drop', ['$event'])
   onDrop(event) {
@@ -90,14 +76,16 @@ export class WorkspaceComponent implements OnInit {
 
 
   /*
+  
     @HostListener('click', ['$event'])
     onClick(event) {
       console.log('clicked ', event.clientX, event.clientY);
-      let result = this.engine.scene.pick(event.clientX, event.clientY);
+      let result = this.engine.scene.pick(this.engine.scene.pointerX, this.engine.scene.pointerY);
+      //let result = this.engine.scene.pick(event.clientX, event.clientY);
       console.log('picked', result);
       if (result.hit) {
         console.log("Picked object",result.pickedMesh.id,"at distance",result.distance);
       }
    }
-   */
+*/   
 }

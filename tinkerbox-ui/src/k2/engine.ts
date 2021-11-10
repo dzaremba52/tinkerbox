@@ -128,13 +128,14 @@ class Engine {
 
     scene.onPointerDown = function (evt, pickResult) {
       console.log('down at', scene.pointerX, scene.pointerY, evt.clientX, evt.clientY);
-      //console.log('pickresult', pickResult);
-      let spick = scene.pick(evt.clientX, evt.clientY);
+      console.log('pickresult', pickResult);
+     // let spick = scene.pick(evt.clientX, evt.clientY);
+      let spick = scene.pick(scene.pointerX, scene.pointerY);
       console.log('scene pick', spick);
-      let ray = scene.createPickingRay(scene.pointerX, scene.pointerY, BABYLON.Matrix.Identity(), this.camera);
-      let hit = scene.pickWithRay(ray);
-      if (hit.pickedMesh) {
-        console.log('Hit', hit.pickedMesh);
+     // let ray = scene.createPickingRay(scene.pointerX, scene.pointerY, BABYLON.Matrix.Identity(), this.camera);
+      //let hit = scene.pickWithRay(ray);
+      if (spick.pickedMesh) {
+        console.log('Hit', spick.pickedMesh);
       }
     }
     return scene;

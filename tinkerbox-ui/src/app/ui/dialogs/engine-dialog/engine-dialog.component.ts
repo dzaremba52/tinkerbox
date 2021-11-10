@@ -17,6 +17,7 @@ export class EngineDialogComponent implements OnInit {
   ngOnInit() {
     this.connect.setEngineDialog(this);
     this.engine = RBSEngine.getInstance();
+
   }
   showDialog() {
     this.display = true;
