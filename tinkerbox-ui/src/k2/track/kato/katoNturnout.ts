@@ -3,7 +3,6 @@ import {Track} from '../track'
 import {Joint} from '../joint'
 import {UT} from '../../utils'
 import * as BABYLON from 'babylonjs';
-import { BaseSubMesh } from 'babylonjs';
 import { KU } from './katoutil';
 /**
  * Green River Software
