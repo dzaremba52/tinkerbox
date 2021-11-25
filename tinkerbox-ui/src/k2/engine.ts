@@ -187,7 +187,7 @@ class Engine {
     this.machine = new Machine(mname);
 
     if (parts != null) {
-      //console.log("num parts", parts.length);
+      console.log("num parts", parts.length);
       parts.forEach((p) => {
 
         if (!p.hasOwnProperty('REM')) {
@@ -196,7 +196,7 @@ class Engine {
             if (!part.name.includes(mname)) {
               part.name = mname + '.' + part.name
             }
-            //console.log(part.name)
+            console.log("loading "+part.name)
             this.machine.addPart(part);
           }
         }

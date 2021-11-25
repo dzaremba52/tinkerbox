@@ -1,6 +1,7 @@
 import {Part} from '../app/domain/Part'
 import * as BABYLON from 'babylonjs';
 import * as K2  from './'
+import { BabylonFileLoaderConfiguration } from 'babylonjs/Loading/Plugins/babylonFileLoader';
 
 class PartFactory {
 
@@ -75,7 +76,7 @@ class PartFactory {
     }
     static createPartFromObject(part : Object, scene  : BABYLON.Scene) : K2.Part {
         let k2part : K2.Part = null;
-        const position = part['position'];
+        const pos = part['position'];
         const euler = part['euler'];
         const color = part['color'];
         euler.x = this.convertToRadsIfNeeded(euler.x);
@@ -88,7 +89,8 @@ class PartFactory {
         const bendLens = part['bendLens'];
         const bendAngles = part['bendAngles'];
         //console.log("create part euler, position",euler, position);
-        console.log('part type',part['type'], part["'type'"]);
+        let position = new BABYLON.Vector3(pos.x, pos.y,pos.z);
+        console.log('part type',part['type'],position, typeof position);
         if (part['type'] == 'COLUMN') {
             k2part = new K2.Column(part['name'], bcolor, scene, part['dimension'][0]); 
         } else if (part['type'] == 'BEAM') {
@@ -108,7 +110,7 @@ class PartFactory {
             k2part = new K2.KatoNCurve(part['name'], part['dimension'][0], part['dimension'][1],scene);
         } else if (part['type'] == 'KATONTURNOUT') {
             k2part = new K2.KatoNTurnout(part['name'], part['dimension'][0], part['dimension'][1],scene);
-        } else if (part['type'] == '2BYX') {
+        } else if (part['type'] == 'TWO_BY_X') {
             k2part = new K2.TwoByX(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'QUARTERBYX') {
             k2part = new K2.QuarterByX(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
