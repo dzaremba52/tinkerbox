@@ -11,6 +11,7 @@ export * from './basic/numbercube';
 export * from './basic/CubeConnector6';
 export * from './basic/connect6';
 export * from './basic/line';
+export * from './basic/gridlines';
 export * from './utils';
 
 export * from './gap/beam';

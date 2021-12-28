@@ -1,0 +1,28 @@
+<div class="menubar">
+    <button mat-button [matMenuTriggerFor]="menu">
+        File</button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item>New Machine ...</button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item>Save (to cloud)</button>
+      <button mat-menu-item>Open (from cloud)</button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item>Export (to disk)</button>
+      <button mat-menu-item>Import (from disk)</button>     
+    </mat-menu>
+    <button mat-button [matMenuTriggerFor]="editMenu">Edit</button>
+    <mat-menu #editMenu="matMenu">
+        <button mat-menu-item>New Machine ...</button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item>Save (to cloud)</button>
+        <button mat-menu-item>Open (from cloud)</button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item>Export (to disk)</button>
+        <button mat-menu-item>Import (from disk)</button>     
+      </mat-menu>
+      <button mat-button [matMenuTriggerFor]="editMenu">View</button>
+      <button mat-button [matMenuTriggerFor]="editMenu">Manage</button>
+      <button mat-button [matMenuTriggerFor]="editMenu">Execute</button>
+      <button mat-button [matMenuTriggerFor]="editMenu">Options</button>
+</div>
+

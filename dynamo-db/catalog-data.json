@@ -189,7 +189,7 @@
 },
 { 
   "partId" : "601",
-  "name" : "24.8cm straight",
+  "name" : "24.8cm (9 3/4) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
   "description" : "24.8cm Kato straight",
@@ -198,7 +198,7 @@
 },
 { 
   "partId" : "602",
-  "name" : "18.6cm straight",
+  "name" : "18.6cm (7 5/16) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
   "description" : "18.6cm Kato straight",
@@ -206,24 +206,33 @@
   "smallImage" : "34byx.png"
 },{ 
   "partId" : "603",
-  "name" : "12.4cm  straight",
+  "name" : "12.4cm (4 7/8) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
   "description" : "12.4cm Kato straight",
   "dimension": [0.54, 2.4, 12.4],
   "smallImage" : "34byx.png"
 },{ 
-  "partId" : "604",
-  "name" : "6.4cm straight",
+  "partId" : "616",
+  "name" : "6.2cm (2 7/16) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
-  "description" : "6.4cm Kato straight",
-  "dimension": [0.54, 2.4, 6.4],
+  "description" : "6.2cm Kato straight",
+  "dimension": [0.54, 2.4, 6.2],
+  "smallImage" : "34byx.png"
+},
+{ 
+  "partId" : "604",
+  "name" : "2.9 cm (1 1/8) straight",
+  "group" : "KATO",
+  "type" : "KATONSTRAIGHT",
+  "description" : "2.9cm Kato straight",
+  "dimension": [0.54, 2.4, 2.9],
   "smallImage" : "34byx.png"
 },
 { 
   "partId" : "605",
-  "name" : "48.1 curve",
+  "name" : "48.1 (19) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
   "description" : "48.1 cm Kato curve",
@@ -231,8 +240,17 @@
   "smallImage" : "34byx.png"
 },
 { 
+  "partId" : "615",
+  "name" : "38.1 (15) curve",
+  "group" : "KATO",
+  "type" : "KATONCURVE",
+  "description" : "38.1 cm Kato curve",
+  "dimension": [38,1, 15, 0],
+  "smallImage" : "34byx.png"
+},
+{ 
   "partId" : "606",
-  "name" : "34.8cm curve",
+  "name" : "34.8cm (curve 13 3/4) ",
   "group" : "KATO",
   "type" : "KATONCURVE",
   "description" : "34.8cm Kato curve",
@@ -241,7 +259,7 @@
 },
 { 
   "partId" : "607",
-  "name" : "31.5 cm curve",
+  "name" : "31.5 cm (12 3/8) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
   "description" : "31.5 cm Kato curve",
@@ -250,7 +268,7 @@
 },
 { 
   "partId" : "608",
-  "name" : "28.2 cm curve",
+  "name" : "28.2 cm (11) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
   "description" : "31.5 cm Kato curve",
@@ -259,7 +277,7 @@
 },
 { 
   "partId" : "609",
-  "name" : "24.9 cm curve",
+  "name" : "24.9 cm (9 3/4) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
   "description" : "24.9 cm Kato curve",
@@ -268,7 +286,7 @@
 },
 { 
   "partId" : "610",
-  "name" : "21.6 cm curve",
+  "name" : "21.6 cm (8 1/2) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
   "description" : "21.6 cm Kato curve",
@@ -300,6 +318,15 @@
   "type" : "KATONTURNOUT",
   "description" : "Turnout",
   "dimension" : [4, 0, 0],
+"smallImage" : "turnout-4-right.png"
+}
+,{ 
+  "partId" : "617",
+  "name" : "GridLines",
+  "group" : "KATO",
+  "type" : "GRID_LINES",
+  "description" : "GridLines",
+  "dimension" : [10, 10, 1],
 "smallImage" : "turnout-4-right.png"
 }
 ,{ 

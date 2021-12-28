@@ -16,7 +16,7 @@ class TrackJoiner {
     }
 
     joinWith(j: TrackJoiner) {
-        console.log('Joining ', this.track.name, this.track.grade,'with', j.track.name, j.track.grade);
+        console.log('Joining ', this.track.name, this.index,this.track.grade,'with', j.track.name,j.index, j.track.grade);
         if (this.track.isTurnout && j.track.isStraight) {
             return this.joinTurnoutStraight(j)
         } else if (this.track.isTurnout && !j.track.isStraight) {
@@ -33,10 +33,12 @@ class TrackJoiner {
  
     }
     joinTurnoutCurve(j: TrackJoiner) {
+
+        if (this.index = 2) {
         // Compute rotation
         let rvec = this.track.mesh.rotation;
         let turnout = this.track as KatoNTurnout;
-        let ry =  turnout.degrees /.5;
+        let ry =  turnout.degrees /1;
         let mult = -1;
         let div = 1;
         if (turnout.isLeft) {
@@ -54,14 +56,28 @@ class TrackJoiner {
         thatJoint.mesh.computeWorldMatrix(true);
         console.log('thisCenter', thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
         console.log('thatCenter', thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld);
-        //j.track.mesh.position = new BABYLON.Vector3(x, vec.y, z);
+
         let c1 = thisJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
+        //j.track.mesh.position = new BABYLON.Vector3(x, vec.y, z);
+        
+
         let c2 = thatJoint.mesh.getBoundingInfo().boundingBox.centerWorld;
-        let dx = c1.x + mult*c2.x/div;
-        let dz = c1.z + mult*c2.z ;
+        let dx = c1.x - c2.x;
+        let dz = c1.z - c2.z ;
         j.track.mesh.position.x += dx;
         j.track.mesh.position.z += dz;
-        
+      
+        /*
+        let dx = c1.x  ;
+        let dz = c1.z  ;
+        mult = turnout.isLeft ? 1 : -1;
+      
+        //mult = mult*dmult;
+        j.track.mesh.position.x = dx + mult*(Math.sin(ry) * j.track.dimension[2]/2);
+        j.track.mesh.position.z = dz + mult*(Math.cos(ry) * j.track.dimension[2]/2);
+        j.track.mesh.position.y = this.track.mesh.position.y;
+        */
+    }
             //   // Compute position
             //   let joint = <Joint>this.track.joints[2];
             //   joint.mesh.computeWorldMatrix(true);
@@ -74,32 +90,107 @@ class TrackJoiner {
             //   j.track.mesh.position.y = this.track.mesh.position.y;
       
    }
-    joinTurnoutStraight(j: TrackJoiner) {
-        // Compute rotation
-        let rvec = this.track.mesh.rotation;
-        let turnout = this.track as KatoNTurnout;
-        let ry =  turnout.degrees /1;
-        if (turnout.isLeft) {
-            ry = 180 - ry;
-        }
-        ry = UT.ToRad(rvec.y+ry)
-        j.track.mesh.rotation = new BABYLON.Vector3(0, ry, rvec.z);
+   joinTurnoutStraight(j: TrackJoiner) {
+ 
+   // Compute rotation
+   let rvec = this.track.mesh.rotation;
+   let turnout = this.track as KatoNTurnout;
+   if (this.index == 2) {
+    let ry =  turnout.degrees /1;
+    if (turnout.isLeft) {
+        ry = 180 - ry;
+    }
+    
+    console.log("rotate ",ry,rvec.y)
+    ry = UT.ToRad(ry)+rvec.y
+    j.track.mesh.rotation = new BABYLON.Vector3(0, ry, rvec.z);
 
-        // Compute position
-        let joint = <Joint>this.track.joints[2];
-        joint.mesh.computeWorldMatrix(true);
-        let c1 = joint.mesh.getBoundingInfo().boundingBox.centerWorld;
-        let dx = c1.x  ;
-        let dz = c1.z  ;
-        let mult = turnout.isLeft ? 1 : -1;
-        j.track.mesh.position.x = dx + mult*(Math.sin(ry) * j.track.dimension[2]/2);
-        j.track.mesh.position.z = dz + mult*(Math.cos(ry) * j.track.dimension[2]/2);
-        j.track.mesh.position.y = this.track.mesh.position.y;
+   // Compute position
+   let joint = <Joint>this.track.joints[this.index];
+   joint.mesh.computeWorldMatrix(true);
+   let c1 = joint.mesh.getBoundingInfo().boundingBox.centerWorld;
+   let dx = c1.x  ;
+   let dz = c1.z  ;
+   let mult = turnout.isLeft ? 1 : -1;
+ 
+   //mult = mult*dmult;
+   j.track.mesh.position.x = dx + mult*(Math.sin(ry) * j.track.dimension[2]/2);
+   j.track.mesh.position.z = dz + mult*(Math.cos(ry) * j.track.dimension[2]/2);
+   j.track.mesh.position.y = this.track.mesh.position.y;
+
+ 
+   } else {
+
+   }
+
+
+
+
+}
+    joinTurnoutStraight1(j: TrackJoiner) {
+        // Compute rotation
+       // Compute rotation
+       let rvec = this.track.mesh.rotation;
+       let turnout = this.track as KatoNTurnout;
+       let ry =  turnout.degrees /1;
+       if (turnout.isLeft) {
+           ry = 180 - ry;
+       }
+       if (this.index !=2) {
+        ry = 0;
+        }
+       ry = UT.ToRad(rvec.y+ry)
+       j.track.mesh.rotation = new BABYLON.Vector3(0, ry, rvec.z);
+
+       // Compute position
+       let joint = <Joint>this.track.joints[this.index];
+       joint.mesh.computeWorldMatrix(true);
+       let c1 = joint.mesh.getBoundingInfo().boundingBox.centerWorld;
+       let dx = c1.x  ;
+       let dz = c1.z  ;
+       let mult = turnout.isLeft ? 1 : -1;
+       let dmult = this.index == 1 ? -1 : 1;
+       //mult = mult*dmult;
+       j.track.mesh.position.x = dx + mult*(Math.sin(ry) * j.track.dimension[2]/2);
+       j.track.mesh.position.z = dz + mult*(Math.cos(ry) * j.track.dimension[2]/2);
+       j.track.mesh.position.y = this.track.mesh.position.y;
 
      
  
     
    } 
+   joinTurnoutStraight2(j: TrackJoiner) {
+    // Compute rotation
+    let rvec = this.track.mesh.rotation;
+    let turnout = this.track as KatoNTurnout;
+    let ry =  turnout.degrees /1;
+    if (turnout.isLeft) {
+        ry = 180 - ry;
+    }
+    if (this.index !=2) {
+        ry = 0;
+    }
+    ry = UT.ToRad(rvec.y+ry)
+    j.track.mesh.rotation = new BABYLON.Vector3(0, ry, rvec.z);
+
+    // Compute position
+    let joint = <Joint>this.track.joints[this.index];
+    joint.mesh.computeWorldMatrix(true);
+    let c1 = joint.mesh.getBoundingInfo().boundingBox.centerWorld;
+
+    let dx = c1.x  ;
+    let dz = c1.z  ;
+    let mult = turnout.isLeft ? 1 : -1;
+    let dmult = this.index == 1 ? -1 : 1;
+    console.log("bounds "+c1.x,c1.y,c1.z,mult,dmult,ry)
+    j.track.mesh.position.x = dx + mult*(Math.sin(ry) * j.track.dimension[2]/2);
+    j.track.mesh.position.z = dz + (mult*(Math.cos(ry) * -dmult*j.track.dimension[2]/2));
+    j.track.mesh.position.y = this.track.mesh.position.y;
+
+ 
+
+
+} 
 
     joinStraights(j: TrackJoiner) {
         let mult = 1;

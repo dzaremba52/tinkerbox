@@ -1,0 +1,12 @@
+
+
+  .tb-toolbar {
+    background-color : rgb(235, 235, 225);
+    margin-left : 0px;
+    height: 30px;
+    z-index: 10;
+    border-style: none;
+  }
+  .tb-button {
+    margin: 5px 10px 5px 10px;
+  }

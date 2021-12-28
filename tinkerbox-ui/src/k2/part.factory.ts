@@ -15,6 +15,8 @@ class PartFactory {
             k2part = new K2.Beam(part.name, color, scene, part.dimension[0]);
         } else if (part.type == 'BASE') {
             k2part = new K2.Base(part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
+        } else if (part.type == 'GRID_LINES') {
+            k2part = new K2.GridLines(part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
         } else if (part.type == 'METAL_ROD') {
             k2part = new K2.MetalRod(part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'METAL_BENT_ROD') {
@@ -132,6 +134,8 @@ class PartFactory {
             k2part = new K2.Shaft(part['name'],part['dimension'][0], part['dimension'][1], scene);
         } else if (part['type'] == 'BALLBEARING') {
             k2part = new K2.Ballbearing(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
+        } else if (part['type'] == 'GRID_LINES') {
+            k2part = new K2.GridLines(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
         } else if (part['type'] == 'BASE') {
             k2part = new K2.Base(part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],scene);
         } else if (part['type'] == 'RBS_STRAIGHT') {
