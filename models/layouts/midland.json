@@ -1,13 +1,7 @@
 {"machineName":"midland","userId":"dzaremba",
     "parts":[
-        {"type":"BASE","name":"bb1","position":{"x":0,"y":-1,"z":0},"euler":{"x":0,"y":0,"z":0},
-        "rotation":null,"dimension":[91.44,213.36,1],"color":{"r":0.34,"g":0.54,"b":0.34}}
-        ,{"type":"BASE","name":"bb2","position":{"x":99.2,"y":-1,"z":68.5},"euler":{"x":0,"y":0,"z":0},
-            "rotation":null,"dimension":[106.68,76.2,1],"color":{"r":0.34,"g":0.54,"b":0.34}}
-        ,{"type":"GRID_LINES","name":"g","position":{"x":61,"y":1,"z":0},"euler":{"x":0,"y":0,"z":0},
-                "rotation":null,"dimension":[213.36,213.36,30.48],"color":{"r":0.34,"g":0.54,"b":0.34}}
-     
-        ,{"REM" : "outter right wall straight"}
+      
+        {"REM" : "outter right wall straight"}
         ,{"type":"KATONSTRAIGHT","name":"s1","position":{"x":30,"y":0,"z":104},
                 "euler":{"x":0,"y":90,"z":0},
                 "rotation":null,"dimension":[0.54,2,24.8]}

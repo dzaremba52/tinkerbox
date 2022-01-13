@@ -17,7 +17,7 @@ import {User} from 'src/app/domain/User';
   styleUrls: ['./ui-toolbar.component.css'],
   encapsulation: ViewEncapsulation.None
 })
-
+ 
 
 export class UiToolbarComponent implements OnInit {
  

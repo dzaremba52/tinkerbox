@@ -1,0 +1,89 @@
+import * as BABYLON from 'babylonjs';
+/**
+ * Green River Software
+ * don
+ * 1/9/20
+ */
+class Part {
+  name: string;
+  type: PartType;
+  mesh: BABYLON.Mesh;
+  position: BABYLON.Vector3;
+  color: BABYLON.Color3;
+  textureFile : string;
+  dimension : number[];
+  hasSegment : boolean = false;
+  children : Part[] = [];
+  constructor(n: string, t: PartType) {
+    this.name = n;
+    this.type = t;
+    this.dimension = [0,0,0,0,0,0];
+  }
+
+  onSelectStart() {
+   console.log(this.name, 'onSelectStart');
+  }
+  addChild(part : Part) {
+    this.children.push(part);
+  }
+  
+  onSelectEnd() {
+    console.log(this.name, 'onSelectEnd');
+  }
+
+  checkCollision(part) {
+    if (this.mesh.intersectsMesh(part.mesh, true, true)) {
+      console.log('intersects part ', part.name);
+    }
+  }
+  getSize() : number {
+    return this.dimension[0];
+  }
+
+  translate(v : BABYLON.Vector3) {
+    this.position = v;
+    this.mesh.position = v;
+  }
+
+}
+
+enum PartType {
+  UNKOWN,
+  CUBOID,
+  SPHERE,
+  ROD,
+  CONNECTOR,
+  BEAM,
+  BASE,
+  COLUMN,
+  METAL_ROD,
+  METAL_BENT_ROD,
+  METAL_ANGLE_IRON,
+  METAL_FLAT_IRON,
+
+  BUSHING,
+  GEAR_WITH_CRANK,
+  SPROCKET,
+  SHAFT,
+  BALLBEARING,
+  COPPER_PIPE,
+  BLACK_PIPE,
+  COPPER_TEE,
+  COPPER_ELBOW,
+  TWO_BY_X,
+  QUARTER_BY_X,
+  PLYWOOD,
+  KATONSTRAIGHT,
+  KATONCURVE,
+  KATONTURNOUT,
+  LINE,
+  JOINT,
+  RBS_STRAIGHT,
+  RBS_CURVE,
+  RBS_BALL,
+  RBS_LOOP,
+  RBS_SPIRAL,
+  RBS_BUMPS,
+  RBS_GATE_SWITCH
+}
+export {Part, PartType};

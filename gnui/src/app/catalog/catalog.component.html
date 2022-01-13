@@ -1,21 +1,29 @@
 
 <mat-form-field appearance="fill">
     <mat-label>Track Type</mat-label>
-    <select matNativeControl>
-      <optgroup label="N Scale">
-        <option value="KatoN">Kato Unitrack N</option>
+    <select matNativeControl [(value)]="selected" (change)="onChange($event)">
+      <optgroup label="RR Track">
+        <option value="KATO">Kato Unitrack N</option>
         <option value="Peco">Peco</option>
       </optgroup>
-      <optgroup label="HO Scale">
-        <option value="Atlas">Atlas</option>
-        <option value="Peco">Peco</option>
-        <option value="KetoHO">Keto Unitrack HO</option>
+      <optgroup label="Construct">
+        <option value="RBS">Rolling Ball Structure</option>
+        <option value="LUMBER">Lumber</option>
+        <option value="PIPE">Pipes</option>
+        <option value="METAL">Metal</option>
+        <option value="GEARS">Gears and such</option>
       </optgroup>
-      <optgroup label="O Scale">
-        <option value="Lionel">Lionel</option>
+      <optgroup label="Toys">
+        <option value="GAP">Girders & Columns</option>
         <option value="Peco">Peco</option>
       </optgroup>
 
     </select>
   </mat-form-field>
-<button class="closeButton"><</button>
+  <mat-action-list (change)="onSelectionChange($event)">
+    <mat-list-item *ngFor="let part of filtered">
+      <img matListAvatar src="/assets/{{part.smallImage}}" alt="..." (mousedown)="onClick(part.name)">
+      <h3 matLine> {{part.name}} </h3>
+    </mat-list-item>
+  </mat-action-list>
+<button class="closeButton"></button>

@@ -4,11 +4,12 @@
 </app-menubar>
 <app-toolbar>
 </app-toolbar>
-<mat-sidenav-container class="mainContainer">
+<mat-sidenav-container class="mainContainer" hasBackdrop="false">
 
-  <mat-sidenav opened mode="side" class="rightNav" position="end">
+  <mat-sidenav #sidenav mode="over" [(opened)]="opened" class="rightNav" position="end">
     <app-catalog></app-catalog>
     </mat-sidenav>
+  
   <mat-sidenav-content>
     <app-workspace></app-workspace>
   </mat-sidenav-content>

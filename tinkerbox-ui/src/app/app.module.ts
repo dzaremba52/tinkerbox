@@ -43,7 +43,6 @@ import { EngineDialogComponent } from './ui/dialogs/engine-dialog/engine-dialog.
     UiComponent,
     UiToolbarComponent,
     NewMachineComponent, 
-
     LeftNavComponent, SaveMachineComponent, LoadMachineComponent, ImportMachineComponent, EditMachineComponent, ObjectEditorComponent, ExportMachineComponent, CameraDialogComponent, EngineDialogComponent
   ],
   imports: [

@@ -1,0 +1,24 @@
+class Part {
+    name : string;
+    description : string;
+    partId : string;
+    group: string;
+    smallImage : string;  
+    type : string;
+    dimension : number[];
+    alt1 : number[];
+    alt2 : number[];
+    textureFile : string;
+    color : string;
+    position : number[] = [0,0,0];
+    rotation : number[] = [0,0,0];
+    constructor() {
+        
+    }
+};
+
+interface Catalog {
+    Items : [Part];
+}
+export {Part, Catalog}
+    
