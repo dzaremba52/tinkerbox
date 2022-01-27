@@ -1,0 +1,31 @@
+<h1 mat-dialog-title>{{data.name}}</h1>
+<div mat-dialog-content>
+<div>
+    <mat-checkbox *ngIf="!loadFile" [(ngModel)]="loadMachine"  >Load machine on startup    </mat-checkbox>
+</div>
+ 
+<mat-form-field *ngIf="loadMachine"  > 
+        <mat-label>Machine Name</mat-label>       
+        <input matInput type=text [(ngModel)]="machineName" placeholder="mach 2" > 
+</mat-form-field>
+ 
+<div>
+    <mat-checkbox *ngIf="!loadMachine" [(ngModel)]="loadFile"  >Load file on startup    </mat-checkbox>
+</div>
+ 
+<mat-form-field *ngIf="loadFile"  > 
+        <mat-label>File Name</mat-label>       
+        <input matInput type=text [(ngModel)]="fileName" placeholder="mach 2" > 
+</mat-form-field>
+ 
+ 
+   
+
+
+</div>
+
+<div mat-dialog-actions>
+ 
+  <button mat-button (click)="onClose()">Cancel</button>
+  <button mat-button (click)="onSave()">Save</button>
+</div>

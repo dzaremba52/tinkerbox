@@ -13,14 +13,24 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatInputModule} from '@angular/material/input';
 import {CatalogComponent} from "./catalog/catalog.component";
 import {MatListModule} from '@angular/material/list';
-
+import { ObjectEditorComponent } from './dialogs/object-editor/object-editor.component';
+import {MatDialogModule} from "@angular/material/dialog";
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { FormsModule } from '@angular/forms';
+import { NewMachineComponent } from './machine/new-machine/new-machine.component';
+import { LoadMachineComponent } from './machine/load-machine/load-machine.component';
+import { PreferencesComponent } from './user/preferences/preferences.component';
 @NgModule({
   declarations: [
     AppComponent,
     ToolbarComponent,
     MenubarComponent,
     WorkspaceComponent,
-    CatalogComponent
+    CatalogComponent,
+    ObjectEditorComponent,
+    NewMachineComponent,
+    LoadMachineComponent,
+    PreferencesComponent
   ],
   imports: [
     BrowserModule,
@@ -28,12 +38,16 @@ import {MatListModule} from '@angular/material/list';
     BrowserAnimationsModule,
     MatSidenavModule,
     MatMenuModule,
+    MatDialogModule,
     MatDividerModule,
     MatButtonModule,
     MatListModule,
+    MatCheckboxModule,
+    FormsModule,
     MatInputModule
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  entryComponents:[ObjectEditorComponent]
 })
 export class AppModule { }

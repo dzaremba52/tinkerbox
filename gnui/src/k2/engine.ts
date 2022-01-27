@@ -37,7 +37,8 @@ class Engine {
   k2camera : Camera;
   workPlane : WorkPlane;
   camera : BABYLON.Camera;
-
+  startX : number = 0;
+  startY : number = 0;
   public static getInstance(canvas): Engine {
     if (Engine.instance == null) {
       Engine.instance = new Engine(canvas);
@@ -57,7 +58,7 @@ class Engine {
    // const theCameraControl = new CameraControl(this, this.k2camera);
    // this.cameraControl = theCameraControl;
     this.workPlane = new WorkPlane(this, 10,1,this.scene);
-    this.createBasic(this.scene);
+   // this.createBasic(this.scene);
     // Make the gizmo manager to handle objects
     
     /*
@@ -99,7 +100,7 @@ class Engine {
     if (this.selected != null) {
       this.selected.onSelectEnd();
     }
-    this.planeRotation.attachedMesh = p.mesh;
+  //  this.planeRotation.attachedMesh = p.mesh;
     this.selected = p;
     p.onSelectStart();
 
@@ -120,23 +121,43 @@ class Engine {
 
           case BABYLON.PointerEventTypes.POINTERDOWN:
               console.log("POINTER DOWN "+scene.pointerX+","+scene.pointerY);
+              this.startX = scene.pointerX;
+              this.startY = scene.pointerY;
               //console.log(pointerInfo.pickInfo);
               if (pointerInfo.pickInfo.hit == true) {
                 let id = pointerInfo.pickInfo.pickedMesh.id;
-                console.log("picked id ="+id)                    
+                console.log("picked id ="+id)  
+                let part = this.machine.getPart(id);
+                if (part != null) {
+                  this.setSelected(part);
+                  console.log("found selected in machine")
+                } 
+                this.camera.detachControl() ;               
               }
-              let ray = scene.createPickingRay(scene.pointerX+187, scene.pointerY+40, BABYLON.Matrix.Identity(),this.camera ,true);
-              var hit = scene.pickWithRay(ray);
-              if (hit.hit) {
+              //let ray = scene.createPickingRay(scene.pointerX+187, scene.pointerY+40, BABYLON.Matrix.Identity(),this.camera ,true);
+              //var hit = scene.pickWithRay(ray);
+              //if (hit.hit) {
               //  console.log("hit "+hit.pickedMesh.id);
-              }
+             // }
               break;
           case BABYLON.PointerEventTypes.POINTERUP:
-              //console.log("POINTER UP");
+              console.log("POINTER UP");
+              this.selected = null;
+              this.camera.attachControl(true);
  
           break;
           case BABYLON.PointerEventTypes.POINTERMOVE:
             //console.log("POINTER MOVE");
+            if (this.selected != null) {
+              let div = 10;
+              let dx = (this.startX - this.scene.pointerX)/div;
+              let dy = -1*(this.startY - this.scene.pointerY)/div;
+              this.startX  = this.scene.pointerX;
+              this.startY = this.scene.pointerY;
+              let p = this.selected.mesh.position;
+              let v = new BABYLON.Vector3(p.x+dx,p.y,p.z+dy);
+              this.selected.setPosition(v);
+            }
           break;
           case BABYLON.PointerEventTypes.POINTERWHEEL:
 
@@ -161,7 +182,8 @@ class Engine {
 
   createCamera(scene: BABYLON.Scene) {
     var camera = new BABYLON.ArcRotateCamera("Camera", 0, 0, 10, new BABYLON.Vector3(0, 0, 0), scene);
-    camera.setPosition(new BABYLON.Vector3(20, 20, 40));
+    //camera.setPosition(new BABYLON.Vector3(20, 20, 40));
+    camera.setPosition(new BABYLON.Vector3(0, 100, 0));
     camera.attachControl(this.canvas, true);
 
     camera.upperBetaLimit = (Math.PI / 2) * 0.99;
@@ -246,9 +268,9 @@ class Engine {
   getScene() : BABYLON.Scene{
     return this.scene;
   }
-  newMachine() {
+  newMachine(name: string) {
     this.machine.dispose();
-    this.machine = new Machine('default');
+    this.machine = new Machine(name);
   }
 
   getMachineJSON(user: String, machineName: String): Object {
@@ -277,11 +299,11 @@ class Engine {
     let parts = data['parts'];
     let mname = data['machineName']
     let mtype = data['type']
-    this.machine.dispose();
+    //this.machine.dispose();
     this.machine = new Machine(mname);
 
     if (parts != null) {
-      //console.log("num parts", parts.length);
+      console.log("num parts", parts.length);
       parts.forEach((p) => {
 
         if (!p.hasOwnProperty('REM')) {
@@ -290,7 +312,7 @@ class Engine {
             if (!part.name.includes(mname)) {
               part.name = mname + '.' + part.name
             }
-            //console.log(part.name)
+            console.log(part.name)
             this.machine.addPart(part);
           }
         }

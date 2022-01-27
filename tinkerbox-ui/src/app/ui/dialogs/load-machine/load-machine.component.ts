@@ -19,8 +19,8 @@ export class LoadMachineComponent implements OnInit {
   addToCurrent : boolean   = false;
   ngOnInit() {
     this.connect.setLoadMachineDialog(this);
-  
-  }
+   
+  } 
   showDialog() {
      this.display = true;
          let sub = this.machine.getMachineNames().subscribe(

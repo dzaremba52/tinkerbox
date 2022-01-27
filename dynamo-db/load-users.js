@@ -25,7 +25,12 @@ function loadFromFile(filename) {
                 "name": user.name,
                 "email": user.email,
                 "created": date,
-                "roles" : user.roles
+                "roles" : user.roles,
+                "loadMachine" : user.loadMachine,
+                "machineName" : user.machineName,
+                "loadFile" : user.loadFile,
+                "fileName" : user.fileName
+            
     
             }
         };

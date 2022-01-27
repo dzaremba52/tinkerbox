@@ -3,12 +3,30 @@
     "userId" : "daz",
     "name" : "Don Zaremba",
     "email" : "dzaremba@gmail.com",
-    "roles" : "Player, Admin, Root"
+    "roles" : "Player, Admin, Root",
+    "loadMachine" : false,
+    "machineName" : null,
+    "loadFile" : false,
+    "fileName" : null
     },
     {
     "userId" : "kag",
     "name" : "Kathryn Garcia",
     "email" : "kagtimes3@yahoo.com",
-    "roles" : "Player, Admin"
-    }
+    "roles" : "Player, Admin",
+    "loadMachine" : false,
+    "machineName" : null,
+    "loadFile" : false,
+    "fileName" : null
+   },
+    {
+    "userId" : "joe",
+    "name" : "Joe Blow",
+    "email" : "jb@yahoo.com",
+    "roles" : "Player, Admin",
+    "loadMachine" : false,
+    "machineName" : null,
+    "loadFile" : false,
+    "fileName" : null
+   }
 ]

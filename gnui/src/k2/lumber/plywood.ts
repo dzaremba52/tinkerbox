@@ -10,6 +10,7 @@ class Plywood extends Part {
   constructor(n: string, w: number, h: number, d: number, scene: BABYLON.Scene) {
     super(n, PartType.PLYWOOD);
    // color.toArray
+   console.log("plywood",w,h,d);
     let color = BABYLON.Color3.FromHexString("#855E42");
      
     this.dimension[0] = w;

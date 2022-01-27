@@ -1,0 +1,9 @@
+.hidden-field {
+    display: block;
+    visibility: hidden;
+ 
+}
+.show-field {
+    display:block;
+    visibility:visible
+}

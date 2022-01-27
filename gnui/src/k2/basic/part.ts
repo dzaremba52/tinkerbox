@@ -9,6 +9,7 @@ class Part {
   type: PartType;
   mesh: BABYLON.Mesh;
   position: BABYLON.Vector3;
+  rotation: BABYLON.Vector3;
   color: BABYLON.Color3;
   textureFile : string;
   dimension : number[];
@@ -40,11 +41,18 @@ class Part {
     return this.dimension[0];
   }
 
-  translate(v : BABYLON.Vector3) {
+  
+  setPosition(v : BABYLON.Vector3) {
+    console.log("setPosition: ",v);
     this.position = v;
     this.mesh.position = v;
   }
 
+  setRotation(v : BABYLON.Vector3) {
+    console.log("setRotation: ",v);
+    this.rotation = v;
+    this.mesh.rotation = v;
+  }
 }
 
 enum PartType {

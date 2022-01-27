@@ -69,26 +69,30 @@ class PartFactory {
             k2part = new K2.RBSBall(part.name,part.dimension[0],part.textureFile, scene);
        }  
 
-        k2part.translate(new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]))
-        k2part.mesh.rotation = new BABYLON.Vector3(part.rotation[0],part.rotation[1],part.rotation[2]);
+        k2part.setPosition(new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]))
+        k2part.setRotation(new BABYLON.Vector3(part.rotation[0],part.rotation[1],part.rotation[2]));
        return k2part;
     }
     static createPartFromObject(part : Object, scene  : BABYLON.Scene) : K2.Part {
         let k2part : K2.Part = null;
-        const position = part['position'];
-        const euler = part['euler'];
+        const pos = part['position'];
+        console.log("pos:",pos);
+        const position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);
+        
+        const rot= part['rotation'];
+        const rotation = new BABYLON.Vector3(rot[0],rot[1],rot[2])
         const color = part['color'];
-        euler.x = this.convertToRadsIfNeeded(euler.x);
-        euler.y = this.convertToRadsIfNeeded(euler.y);
-        euler.z = this.convertToRadsIfNeeded(euler.z);
+       // euler.x = this.convertToRadsIfNeeded(euler.x);
+       // euler.y = this.convertToRadsIfNeeded(euler.y);
+       // euler.z = this.convertToRadsIfNeeded(euler.z);
         let bcolor = null;
         if (color != null) {
             bcolor = new BABYLON.Color3(color.r, color.g, color.b);
         }
         const bendLens = part['bendLens'];
         const bendAngles = part['bendAngles'];
-        //console.log("create part euler, position",euler, position);
-        console.log('part type',part['type'], part["'type'"]);
+        console.log("create part position", position);
+        console.log('part type',part['type']);
         if (part['type'] == 'COLUMN') {
             k2part = new K2.Column(part['name'], bcolor, scene, part['dimension'][0]); 
         } else if (part['type'] == 'BEAM') {
@@ -150,8 +154,9 @@ class PartFactory {
             console.log('textureFile',part['textureFile'])
             k2part = new K2.RBSBall(part['name'],part['dimension'][0],part['textureFile'], scene);
         } 
-        k2part.translate(position);
-        k2part.mesh.rotation = euler;
+        k2part.setPosition(position);
+        k2part.setRotation(rotation);
+        //k2part.mesh.rotation = euler;
         return k2part;
     }
 
@@ -163,10 +168,15 @@ class PartFactory {
         }
     }
     static getColorFromHex(hex : string) : BABYLON.Color3 {
-        let r = parseInt(hex.slice(1,3), 16) /255.0;
-        let g = parseInt(hex.slice(3,5), 16) /255.0;
-        let b = parseInt(hex.slice(5,7), 16) /255.0;
-        console.log(r,g,b);
+        let r = 0;
+        let g = 0;
+        let b = 0;
+        if (hex != null) {
+            r = parseInt(hex.slice(1,3), 16) /255.0;
+            g = parseInt(hex.slice(3,5), 16) /255.0;
+            b = parseInt(hex.slice(5,7), 16) /255.0;
+        }
+        //console.log(r,g,b);
         return new BABYLON.Color3(r,g,b);
     }
 }

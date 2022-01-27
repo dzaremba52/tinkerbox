@@ -2,10 +2,10 @@
     <button mat-button [matMenuTriggerFor]="menu">
         File</button>
     <mat-menu #menu="matMenu">
-      <button mat-menu-item>New Machine ...</button>
+      <button mat-menu-item (click)="newMachine()">New Machine ...</button>
       <mat-divider></mat-divider>
-      <button mat-menu-item>Save (to cloud)</button>
-      <button mat-menu-item>Open (from cloud)</button>
+      <button mat-menu-item (click)="saveMachine()">Save (to cloud)</button>
+      <button mat-menu-item (click)="loadMachine()">Open (from cloud)</button>
       <mat-divider></mat-divider>
       <button mat-menu-item>Export (to disk)</button>
       <button mat-menu-item>Import (from disk)</button>     
@@ -24,5 +24,15 @@
       <button mat-button [matMenuTriggerFor]="editMenu">Manage</button>
       <button mat-button [matMenuTriggerFor]="editMenu">Execute</button>
       <button mat-button [matMenuTriggerFor]="editMenu">Options</button>
+
+      <button mat-button [matMenuTriggerFor]="userMenu">User</button> 
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="doPreferences()">Preferences</button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item>Logout</button>
+        <button mat-menu-item>Switch Users</button>
+  
+      </mat-menu>
+     
 </div>
 

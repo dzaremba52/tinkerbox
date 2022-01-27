@@ -20,10 +20,10 @@
 
     </select>
   </mat-form-field>
-  <mat-action-list (change)="onSelectionChange($event)">
+  <mat-action-list >
     <mat-list-item *ngFor="let part of filtered">
-      <img matListAvatar src="/assets/{{part.smallImage}}" alt="..." (mousedown)="onClick(part.name)">
-      <h3 matLine> {{part.name}} </h3>
+      <img matListAvatar src="/assets/{{part.smallImage}}" alt="..." (mouseup)="openDialog(part)">
+      <h3 matLine (mouseup)="openDialog(part)"> {{part.name}} </h3>
     </mat-list-item>
   </mat-action-list>
 <button class="closeButton"></button>

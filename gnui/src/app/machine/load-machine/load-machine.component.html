@@ -1,0 +1,15 @@
+<h1 mat-dialog-title>New Machine</h1>
+<div mat-dialog-content>
+
+<mat-action-list >
+    <mat-list-item *ngFor="let machine of names">
+
+      <span matLine (mouseup)="setSelected(machine)"> {{machine.name}}  size: {{machine.count}} </span>
+    </mat-list-item>
+  </mat-action-list>
+<div mat-dialog-actions>
+
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-button (click)="loadMachine()">Load</button>
+</div>
+

@@ -1,21 +1,24 @@
 import { Component, OnInit } from '@angular/core';
-import { CatalogService } from '../services/catalog.service';
+import { CatalogService } from './catalog.service';
+import {ConnectorService} from '../connector.service';
 import {Catalog, Part} from '../domain/Part'
-
-
+import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
+import {ObjectEditorComponent} from '../dialogs/object-editor/object-editor.component'
 @Component({
   selector: 'app-catalog',
   templateUrl: './catalog.component.html',
   styleUrls: ['./catalog.component.css']
 })
 export class CatalogComponent implements OnInit {
-  selected = "Atlas"
-  parts : Part [] = [];
+  selected = "Pipes"
+  parts : Part [] =null;
   filtered : Part[] = [];
-  constructor(private catalog: CatalogService) { }
+  constructor(private connect: ConnectorService, private catalog: CatalogService, private dialog: MatDialog) { }
 
   ngOnInit(): void {
-    this.populateCatalog(); 
+    if (this.parts == null) { 
+      this.populateCatalog(); 
+    }
     this.updateFiltered();
   }
 
@@ -24,13 +27,22 @@ export class CatalogComponent implements OnInit {
     this.selected = (event.target as HTMLSelectElement).value;
     this.updateFiltered();
   }
-  onClick(event: Event) {
-    console.log(event);
+  openDialog(part: Part) {
+    console.log("open for ",part.name);
+    const dialogConfig = new MatDialogConfig();
+
+    dialogConfig.disableClose = true;
+    dialogConfig.autoFocus = true;
+    dialogConfig.data = part;
+
+    this.dialog.open(ObjectEditorComponent, dialogConfig);
  
   }
-  onSelectionChange(event: Event) {
-    console.log("selection: "+(event.target as HTMLSelectElement).value)
+  create(name) {
+    console.log("create",name);
+    this.connect.objectEditor.open();
   }
+
   updateFiltered() {
     console.log("UPDATE   filtered group is "+this.selected)
     this.filtered = [];
@@ -47,13 +59,13 @@ export class CatalogComponent implements OnInit {
        x => {
          //console.log('next',x);
          JSON.parse(x).Items.forEach(p => {
-           console.log('part:',p);
+           //console.log('part:',p);
             this.parts.push(p);
            });
        },
        e => console.log('error',e),
        () => {
-         console.log('complete');
+         //console.log('complete');
          this.parts.sort((leftside,rightside): number => {
             if(leftside.partId < rightside.partId) 
               return -1;
@@ -61,7 +73,8 @@ export class CatalogComponent implements OnInit {
               return 1;
          })
          //console.log('sorted:',this.parts);
-         //this.populateItems();
+         this.updateFiltered();
+         this.ngOnInit();
        }
      );
   }

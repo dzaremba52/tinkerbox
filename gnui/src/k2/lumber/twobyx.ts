@@ -11,7 +11,7 @@ class TwoByX extends Part {
     super(n, PartType.TWO_BY_X);
    // color.toArray
     let color = BABYLON.Color3.FromHexString("#855E42");
-     
+     console.log("TwoByX",w,h,l);
     this.dimension[0] = w;
     this.dimension[1] = h;
     this.dimension[2] = l;       

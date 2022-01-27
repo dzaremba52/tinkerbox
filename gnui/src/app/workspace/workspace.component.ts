@@ -1,7 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener} from '@angular/core';
 import * as K2 from '../../k2';
 import {CopperElbow} from '../../k2/pipes/copperelbow'
 import {Engine, FreeCamera, HemisphericLight, Mesh, Scene, Vector3} from 'babylonjs';
+import { ConnectorService } from '../connector.service';
+import {UiStateService} from '../ui-state.service';
+import {User} from '../domain/User'
+import {UserService} from '../user/user.service';
+import {MachineService} from '../machine/machine.service'
 
 @Component({
   selector: 'app-workspace',
@@ -14,15 +19,26 @@ export class WorkspaceComponent implements OnInit {
 
   k2engine: K2.Engine;
   k2scene;
-  constructor() { }
+  constructor(
+    private connector: ConnectorService,
+    private state : UiStateService, 
+    private users: UserService,
+    private machines: MachineService) {
+
+     }
 
   ngOnInit(): void {
     this.canvas = document.getElementById('theCanvas') as HTMLCanvasElement;
-    console.log("canvas = "+this.canvas);
+    this.canvas.addEventListener('mouseup', this.onDrop, false);
+
+
     this.k2engine = K2.Engine.getInstance(this.canvas);
 
+
     this.k2scene = this.k2engine.getScene();
-    let el:CopperElbow  = new CopperElbow("e1",5,1,this.k2engine.getScene());
+    this.connector.engine = this.k2engine;
+
+   // let el:CopperElbow  = new CopperElbow("e1",5,1,this.k2engine.getScene());
  
   }
 
@@ -45,4 +61,46 @@ export class WorkspaceComponent implements OnInit {
     Mesh.CreateGround('ground', 6, 6, 2, scene);
   }
 
+  @HostListener('mouseup', ['$event'])
+  onDrop(event) {
+    console.log('drop', event);
+    event.preventDefault();
+  }
+
+  create(event) {
+    console.log("create ",event)
+  }
+  ngAfterViewInit() {
+
+    let user : User = this.state.user;
+    console.log("workspace: "+user);
+    this.users.getUser(this.state.userId).subscribe(
+     x => { 
+       console.log('workspace getUser',x);
+       let user : User = User.fromObject(x);
+       this.state.user = user;
+       this.state.userId = user.userId;
+       this.completeUserSettings(user);
+
+     },
+     e => console.log('error',e),
+     () => console.log('complete')
+   );
+ }
+ completeUserSettings(user : User) {
+   if (user.loadMachine) {
+    let sub = this.machines.downloadMachine(user.machineName).subscribe(
+      x => {
+        //console.log('next', x);
+        let machine = x['machine'];
+        this.k2engine.loadMachineFromJSON(machine);
+      },
+      e => console.log('error', e),
+      () => {
+        console.log('complete');
+      }
+    );    
+   }
+
+ }
 }
