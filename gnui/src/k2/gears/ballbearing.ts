@@ -6,14 +6,14 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class Ballbearing extends Part {
-  constructor(n: string, r1: number, r2: number, w: number,  scene: BABYLON.Scene) {
-    super(n, PartType.BALLBEARING);
+  constructor(id: string, n: string, r1: number, r2: number, w: number,  scene: BABYLON.Scene) {
+    super(id,n, PartType.BALLBEARING);
     this.dimension[0] = r1;
     this.dimension[1] = r2;
     this.dimension[2] = w;
     let r3 = r1 - ((r1-r2)/3);
     let r4 = r1 - (2*(r1-r2)/3);
-console.log(r1,r2,r3,r4);
+//console.log(r1,r2,r3,r4);
     // Create the outer color and material
     let color = new BABYLON.Color3(0.75,0.75,0.75);
     this.color = color;
@@ -34,7 +34,7 @@ console.log(r1,r2,r3,r4);
 
 
      // Create the outer shape and base CSG
-     let base = BABYLON.MeshBuilder.CreateCylinder(n, { height: w, diameter: r1, tessellation: 48});
+     let base = BABYLON.MeshBuilder.CreateCylinder(id, { height: w, diameter: r1, tessellation: 48});
      let finalCSG = BABYLON.CSG.FromMesh(base);
  
      // Create the center hole shape

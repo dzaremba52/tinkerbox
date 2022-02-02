@@ -1,6 +1,6 @@
 [
     {
-        "partId" : "01",
+        "id" : "01",
         "name" : "Big Beam",
         "group" : "GAP",
         "type" : "BEAM",
@@ -9,7 +9,7 @@
   	"smallImage" : "beam-large.png"
     },
     { 
-        "partId" : "02",
+        "id" : "02",
         "name" : "Column",
         "group" : "GAP",
         "type": "COLUMN",
@@ -18,7 +18,7 @@
 	"smallImage" : "girder-small.png"
       },
       { 
-        "partId" : "03",
+        "id" : "03",
         "name" : "Small Column",
         "group" : "GAP",
         "type" : "COLUMN",
@@ -27,7 +27,7 @@
    	"smallImage" : "girder-small.png"
      },
      { 
-      "partId" : "04",
+      "id" : "04",
       "name" : "Big Column",
       "group" : "GAP",
       "type" : "COLUMN",
@@ -36,7 +36,7 @@
    "smallImage" : "girder-small.png"
    } ,     
    { 
-    "partId" : "05",
+    "id" : "05",
     "name" : "Beam",
     "group" : "GAP",
     "type" : "BEAM",
@@ -45,7 +45,7 @@
  "smallImage" : "beam-small.png"
  },
  { 
-  "partId" : "06",
+  "id" : "06",
   "name" : "Base",
   "group" : "GAP",
   "type" : "BASE",
@@ -54,7 +54,7 @@
 "smallImage" : "base-small.png"
 },
  { 
-  "partId" : "105",
+  "id" : "105",
   "name" : "Rod 1/16",
   "group" : "METAL",
   "type" : "METAL_ROD",
@@ -63,7 +63,7 @@
 "smallImage" : "rod-1-16.png"
 }
 , { 
-  "partId" : "106",
+  "id" : "106",
   "name" : "Rod 3/16",
   "group" : "METAL",
   "type" : "METAL_ROD",
@@ -72,7 +72,7 @@
 "smallImage" : "rod-3-16.png"
 }
 , { 
-  "partId" : "107",
+  "id" : "107",
   "name" : "Rod 1/8",
   "group" : "METAL",
   "type" : "METAL_ROD",
@@ -81,7 +81,7 @@
 "smallImage" : "rod-1-8.png"
 },
 { 
-  "partId" : "108",
+  "id" : "108",
   "name" : "Angle Iron 1/2 x 72",
   "group" : "METAL",
   "type" : "ANGLE_IRON",
@@ -90,7 +90,7 @@
   "smallImage" : "angle-iron-1-1-2.png"
 },
 { 
-  "partId" : "109",
+  "id" : "109",
   "name" : "Flat Iron",
   "group" : "METAL",
   "type" : "FLAT_IRON",
@@ -99,7 +99,7 @@
   "smallImage" : "flat-iron.png"
 },
 { 
-  "partId" : "201",
+  "id" : "201",
   "name" : "Black Pipe",
   "group" : "PIPE",
   "type" : "BLACK_PIPE",
@@ -108,7 +108,7 @@
 "smallImage" : "blackpipe-3-4.png"
 },
 { 
-  "partId" : "202",
+  "id" : "202",
   "name" : "Copper Pipe",
   "group" : "PIPE",
   "type" : "COPPER_PIPE",
@@ -117,7 +117,7 @@
 "smallImage" : "copperpipe-3-4.png"
 },
 { 
-  "partId" : "203",
+  "id" : "203",
   "name" : "Copper Elbow",
   "group" : "PIPE",
   "type" : "COPPER_ELBOW",
@@ -125,7 +125,7 @@
   "dimension" : [1, 0.75,0],
 "smallImage" : "copper-elbow.png"
 },{ 
-  "partId" : "204",
+  "id" : "204",
   "name" : "Copper T Joint",
   "group" : "PIPE",
   "type" : "COPPER_TEE",
@@ -134,7 +134,7 @@
 "smallImage" : "copper-tee.png"
 },
 { 
-  "partId" : "401",
+  "id" : "401",
   "name" : "Sprocket 1/2 40",
   "group" : "GEARS",
   "type" : "SPROCKET",
@@ -143,7 +143,7 @@
   "smallImage" : "sprocket.png"
 },
 { 
-  "partId" : "402",
+  "id" : "402",
   "name" : "Shaft 3/4 3",
   "group" : "GEARS",
   "type" : "SHAFT",
@@ -152,7 +152,7 @@
   "smallImage" : "shaft-3-4.png"
 },
 { 
-  "partId" : "403",
+  "id" : "403",
   "name" : "Ball Bearing",
   "group" : "GEARS",
   "type" : "BALLBEARING",
@@ -161,7 +161,7 @@
   "smallImage" : "ballb-2.png"
 },
 { 
-  "partId" : "501",
+  "id" : "501",
   "name" : "2 By X",
   "group" : "LUMBER",
   "type" : "2BYX",
@@ -170,7 +170,7 @@
   "smallImage" : "2byx.png"
 },
 { 
-  "partId" : "502",
+  "id" : "502",
   "name" : "Plywood",
   "group" : "LUMBER",
   "type" : "PLYWOOD",
@@ -179,7 +179,7 @@
   "smallImage" : "plywood.png"
 },
 { 
-  "partId" : "503",
+  "id" : "503",
   "name" : "3/4 By X",
   "group" : "LUMBER",
   "type" : "QUARTERBYX",
@@ -188,7 +188,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "601",
+  "id" : "601",
   "name" : "24.8cm (9 3/4) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
@@ -197,7 +197,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "602",
+  "id" : "602",
   "name" : "18.6cm (7 5/16) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
@@ -205,7 +205,7 @@
   "dimension": [0.54, 2.4, 18.6],
   "smallImage" : "34byx.png"
 },{ 
-  "partId" : "603",
+  "id" : "603",
   "name" : "12.4cm (4 7/8) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
@@ -213,7 +213,7 @@
   "dimension": [0.54, 2.4, 12.4],
   "smallImage" : "34byx.png"
 },{ 
-  "partId" : "616",
+  "id" : "616",
   "name" : "6.2cm (2 7/16) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
@@ -222,7 +222,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "604",
+  "id" : "604",
   "name" : "2.9 cm (1 1/8) straight",
   "group" : "KATO",
   "type" : "KATONSTRAIGHT",
@@ -231,7 +231,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "605",
+  "id" : "605",
   "name" : "48.1 (19) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
@@ -240,7 +240,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "615",
+  "id" : "615",
   "name" : "38.1 (15) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
@@ -249,7 +249,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "606",
+  "id" : "606",
   "name" : "34.8cm (curve 13 3/4) ",
   "group" : "KATO",
   "type" : "KATONCURVE",
@@ -258,7 +258,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "607",
+  "id" : "607",
   "name" : "31.5 cm (12 3/8) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
@@ -267,7 +267,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "608",
+  "id" : "608",
   "name" : "28.2 cm (11) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
@@ -276,7 +276,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "609",
+  "id" : "609",
   "name" : "24.9 cm (9 3/4) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
@@ -285,7 +285,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "610",
+  "id" : "610",
   "name" : "21.6 cm (8 1/2) curve",
   "group" : "KATO",
   "type" : "KATONCURVE",
@@ -294,7 +294,7 @@
   "smallImage" : "34byx.png"
 },
 { 
-  "partId" : "611",
+  "id" : "611",
   "name" : "Base 101 x 182 cm",
   "group" : "KATO",
   "type" : "BASE",
@@ -303,7 +303,7 @@
 "smallImage" : "base-small.png"
 }
 ,{ 
-  "partId" : "612",
+  "id" : "612",
   "name" : "Turnout #4 Left",
   "group" : "KATO",
   "type" : "KATONTURNOUT",
@@ -312,7 +312,7 @@
 "smallImage" : "turnout-4-left.png"
 }
 ,{ 
-  "partId" : "613",
+  "id" : "613",
   "name" : "Turnout #4 Right",
   "group" : "KATO",
   "type" : "KATONTURNOUT",
@@ -321,7 +321,7 @@
 "smallImage" : "turnout-4-right.png"
 }
 ,{ 
-  "partId" : "617",
+  "id" : "617",
   "name" : "GridLines",
   "group" : "KATO",
   "type" : "GRID_LINES",
@@ -330,7 +330,7 @@
 "smallImage" : "turnout-4-right.png"
 }
 ,{ 
-  "partId" : "701",
+  "id" : "701",
   "name" : "Straight 1/8",
   "group" : "RBS",
   "type" : "RBS_STRAIGHT",
@@ -339,7 +339,7 @@
 "smallImage" : "rbs_straight.png"
 }
 ,{ 
-  "partId" : "702",
+  "id" : "702",
   "name" : "Curve 1/8",
   "group" : "RBS",
   "type" : "RBS_CURVE",
@@ -348,7 +348,7 @@
 "smallImage" : "rbs_straight.png"
 }
 ,{ 
-  "partId" : "703",
+  "id" : "703",
   "name" : "Ball",
   "group" : "RBS",
   "type" : "RBS_BALL",

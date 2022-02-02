@@ -79,10 +79,13 @@ var updateUser = function(req,res) {
         Key:{
             "userId": user
         },
-        UpdateExpression: "set machineName = :mn; loadMachine = :lm",
+        UpdateExpression: "set machineName = :mn, loadMachine = :lm, fileName = :fn, loadFile=:lf",
         ExpressionAttributeValues:{
-            ":mn":req.body.machineToName,
-            ":lm":req.body.loadMachine
+            ":mn":req.body.machineName,
+            ":lm":req.body.loadMachine,
+            ":fn":req.body.fileName,
+            ":lf":req.body.loadFile
+
         },
         ReturnValues:"UPDATED_NEW"
     }; 

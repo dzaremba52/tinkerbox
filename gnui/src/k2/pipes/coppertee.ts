@@ -7,8 +7,8 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class CopperTee extends Part {
-  constructor(n: string, l: number, t: number, r: number,  scene: BABYLON.Scene) {
-    super(n, PartType.COPPER_TEE);
+  constructor(id: string, n: string, l: number, t: number, r: number,  scene: BABYLON.Scene) {
+    super(id, n, PartType.COPPER_TEE);
     
    this.dimension[0] = l;
    this.dimension[1] = t;
@@ -25,7 +25,7 @@ class CopperTee extends Part {
       new BABYLON.Vector3(l/2, 0, 0.0),
       new BABYLON.Vector3(-l/2, 0, 0.0)
     ];
-    var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: r/2, 
+    var tube = BABYLON.MeshBuilder.CreateTube(id, {path: path, radius: r/2, 
           sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: true}, scene);
     this.mesh = tube;
     this.mesh.material = material;

@@ -4,8 +4,8 @@ import {RBSPart} from './rbspart'
 import {Segment} from '../segments/segment'
 class RBSSwitch extends RBSPart {
 
-    constructor(n : string, t : PartType) {
-        super(n,t);
+    constructor(id: string, n : string, t : PartType) {
+        super(id, n,t);
     }
 }
 export {RBSSwitch}

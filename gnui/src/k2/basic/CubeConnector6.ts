@@ -6,8 +6,8 @@ import * as BABYLON from 'babylonjs';
  * 1/13/20
  */
 class CubeConnector6 extends Part {
-  constructor(n: string, s: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
-    super(n, PartType.CONNECTOR);
+  constructor(id: string, n: string, s: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
+    super(id, n, PartType.CONNECTOR);
 
 
     const box  = BABYLON.Mesh.CreateBox(this.name, s);
@@ -17,7 +17,7 @@ class CubeConnector6 extends Part {
     material.ambientColor = color;
     material.diffuseColor = color;
 
-    const c = BABYLON.Mesh.CreateCylinder('csg1', 32, s / 5, s / 5, 20, 10, scene);
+    const c = BABYLON.Mesh.CreateCylinder(id, 32, s / 5, s / 5, 20, 10, scene);
     let cCSG = BABYLON.CSG.FromMesh(c);
     const cuCSG = BABYLON.CSG.FromMesh(box);
     let subCSG = cuCSG.subtract(cCSG);

@@ -16,27 +16,28 @@ class KatoNTurnout extends Track{
   radius : number;
   degrees : number;
 
-  constructor(n: string,  l: number, left : number, scene: BABYLON.Scene) {
-    super(n, PartType.KATONTURNOUT);
+  constructor(id: string, n: string,  l: number, left : number, scene: BABYLON.Scene) {
+    super(id, n, PartType.KATONTURNOUT);
  
     this.isLeft = left == 1; 
-    this.type = l;
+    //this.type = l;
     this.radius = this.type == 4 ? 48.1 : 71.8;
     this.degrees = 20;
     this.dimension[0] = 0.54;
     this.dimension[1] = 2.0;
     this.dimension[2] = 18.6;      
   
-    this.mesh = this.createStraight(this.dimension[2], scene);
+    this.mesh = this.createStraight(id, this.dimension[2], scene);
     this.mesh.metadata = this;
     let turnout = this.createTurnout(scene);
     this.mesh.addChild(turnout);
     this.addJoints(scene);
+   
 
    }
-   createStraight(l : number, scene: BABYLON.Scene) : BABYLON.Mesh{
+   createStraight(id: string, l : number, scene: BABYLON.Scene) : BABYLON.Mesh{
  
-    let mesh = KU.staightBase(l, scene);
+    let mesh = KU.staightBase(id, l, scene);
 
     KU.straightRails(l, mesh,scene);
     KU.straightTies(l,  mesh,scene);
@@ -62,17 +63,17 @@ class KatoNTurnout extends Track{
     let color1 = BABYLON.Color3.FromHexString("#0000ff");
     let color2 = BABYLON.Color3.FromHexString("#00ff00");
 
-    let j = new Joint('0', this, color0, scene);
+    let j = new Joint('j0','0', this, color0, scene);
     j.mesh.position.z = -1*this.dimension[2]/2;
     this.joints.push(j);
     this.mesh.addChild(j.mesh);
 
-    j = new Joint('1', this, color1, scene);
+    j = new Joint('j1','1', this, color1, scene);
     j.mesh.position.z = 1*this.dimension[2]/2;
     this.joints.push(j);
     this.mesh.addChild(j.mesh);
 
-    j = new Joint('2', this, color2, scene);
+    j = new Joint('j2','2', this, color2, scene);
     let dz = -1*(this.dimension[2]/2)+1.2;
     let dx = -2.9;
     let dy = 0.27;

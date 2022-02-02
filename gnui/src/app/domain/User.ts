@@ -22,6 +22,8 @@ class User {
         user.created = data['created'];
         user.machineName = data['machineName'];
         user.fileName = data['fileName'];
+        user.loadMachine = data['loadMachine'];
+        user.loadFile = data['loadFile'];
         return user;
     }
 }

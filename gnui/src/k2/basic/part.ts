@@ -6,6 +6,7 @@ import * as BABYLON from 'babylonjs';
  */
 class Part {
   name: string;
+  id: string;
   type: PartType;
   mesh: BABYLON.Mesh;
   position: BABYLON.Vector3;
@@ -15,9 +16,10 @@ class Part {
   dimension : number[];
   hasSegment : boolean = false;
   children : Part[] = [];
-  constructor(n: string, t: PartType) {
+  constructor(id: string, n: string, t: PartType) {
     this.name = n;
     this.type = t;
+    this.id = id;
     this.dimension = [0,0,0,0,0,0];
   }
 

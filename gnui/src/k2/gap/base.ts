@@ -8,13 +8,13 @@ import {ColumnConnect} from './columnconnect';
  */ 
 class Base extends Part {
   points: ColumnConnect[] = [];
-  constructor(n: string, w: number, l: number, h: number, scene: BABYLON.Scene) {
-    super(n, PartType.BASE);
+  constructor(id: string, n: string, w: number, l: number, h: number, scene: BABYLON.Scene) {
+    super(id,n, PartType.BASE);
     this.dimension[0] = w;
     this.dimension[1] = l;
     this.dimension[2] = h;
     this.color = new BABYLON.Color3(0.34,0.54,0.34);
-    const box = BABYLON.MeshBuilder.CreateBox(n, {height: h, width: w, depth: l});
+    const box = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: l});
     const material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
     material.specularColor = this.color;

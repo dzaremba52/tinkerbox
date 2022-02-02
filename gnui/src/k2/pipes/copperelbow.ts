@@ -6,8 +6,8 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class CopperElbow extends Part {
-  constructor(n: string, l: number, r: number,  scene: BABYLON.Scene) {
-    super(n, PartType.COPPER_ELBOW);
+  constructor(id: string,n: string, l: number, r: number,  scene: BABYLON.Scene) {
+    super(id, n, PartType.COPPER_ELBOW);
     
    this.dimension[0] = l;
    this.dimension[1] = r;
@@ -27,7 +27,7 @@ class CopperElbow extends Part {
     //  new BABYLON.Vector3(l/8,l - (l/8), 0.0),
       new BABYLON.Vector3(0,l, 0.0)
     ];
-    var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: r/2, 
+    var tube = BABYLON.MeshBuilder.CreateTube(id, {path: path, radius: r/2, 
           sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: true}, scene);
     this.mesh = tube;
     this.mesh.material = material;

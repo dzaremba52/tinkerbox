@@ -4,8 +4,8 @@ import * as BABYLON from 'babylonjs';
 class Joint extends Part {
     parent : Part;
 
-    constructor(n : string, parent: Part, color : BABYLON.Color3 ,  scene: BABYLON.Scene) {
-        super(n, PartType.JOINT);
+    constructor(id: string, n : string, parent: Part, color : BABYLON.Color3 ,  scene: BABYLON.Scene) {
+        super(id,n, PartType.JOINT);
         this.parent = parent;
         let s = 0.5;
         if (color == null)

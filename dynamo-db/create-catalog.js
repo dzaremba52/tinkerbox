@@ -22,10 +22,10 @@ db.deleteTable(delparams, (err, data) => {
 let params = {
     TableName : "PartsCatalog",
     KeySchema : [
-        {AttributeName : "partId", KeyType : "HASH"}, // Partition Key
+        {AttributeName : "id", KeyType : "HASH"}, // Partition Key
     ],
         AttributeDefinitions : [
-            {AttributeName : "partId", AttributeType: "S"}
+            {AttributeName : "id", AttributeType: "S"}
     ],
     ProvisionedThroughput: {
         ReadCapacityUnits: 5,

@@ -6,8 +6,8 @@ class Track extends Part {
     isTurnout : boolean = false;
     joints = [];
     grade : number = 0;
-    constructor(n : string, t : PartType) {
-        super(n, t);
+    constructor(id: string, n : string, t : PartType) {
+        super(id, n, t);
         this.isStraight = (t == PartType.KATONSTRAIGHT || t == PartType.KATONTURNOUT);
         this.isTurnout = t == PartType.KATONTURNOUT
     }

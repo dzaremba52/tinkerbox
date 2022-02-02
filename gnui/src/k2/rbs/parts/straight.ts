@@ -11,13 +11,13 @@ class RBSStraight extends RBSPart {
 
     endPoints: BABYLON.Mesh [] = [];
 
-    constructor(n : string, len : number, diameter : number, width : number, scene : BABYLON.Scene) {
-        super(n, PartType.RBS_STRAIGHT);
+    constructor(id: string, n : string, len : number, diameter : number, width : number, scene : BABYLON.Scene) {
+        super(id, n, PartType.RBS_STRAIGHT);
         this.dimension[0] = len;
         this.dimension[1] = diameter;
         this.dimension[2] = width;
         let dw = (width/2)-(diameter/2)
-        this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: 0.2, width: len, depth: width},scene)
+        this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: 0.2, width: len, depth: width},scene)
         this.mesh.visibility = 0;
         this.mesh.rotation.x = UT.ToRad(180)
         let rod = RU.create_rod(len, diameter,  scene);

@@ -1,15 +1,19 @@
 <h1 mat-dialog-title>{{data.name}}</h1>
 <div mat-dialog-content>
-<mat-form-field>
-    
+<mat-form-field>   
         <mat-label>Position</mat-label>       
         <input matInput type=text [(ngModel)]="position" placeholder="Ex. -1.5,4.75,0" > 
-    </mat-form-field>
-    <mat-form-field>
+</mat-form-field>
+<mat-form-field>
         <mat-label>Rotation</mat-label>       
         <input matInput type=text [(ngModel)]="rotation" placeholder="Ex. 45,90,0" > 
 </mat-form-field>
-   
+<mat-form-field>
+  <mat-label>Dimension</mat-label>       
+  <input matInput type=text [(ngModel)]="dimension" placeholder="101,120,5" > 
+</mat-form-field>
+
+
 
 
   <div> 

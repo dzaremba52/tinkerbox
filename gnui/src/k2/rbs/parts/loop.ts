@@ -6,14 +6,14 @@ import {RBSPart} from './rbspart'
 
 class RBSLoop extends RBSPart {
 
-    constructor(n : string, radius: number, degrees: number, diameter : number, width : number, scene : BABYLON.Scene) {
-        super(n, PartType.RBS_LOOP);
+    constructor(id: string, n : string, radius: number, degrees: number, diameter : number, width : number, scene : BABYLON.Scene) {
+        super(id, n, PartType.RBS_LOOP);
         this.dimension[0] = degrees;
         this.dimension[1] = diameter;
         this.dimension[2] = width;
         this.dimension[3] = radius;
 
-        this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: 0.2, width: 10, depth: width},scene)
+        this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: 0.2, width: 10, depth: width},scene)
         this.mesh.visibility = 0;
         this.mesh.rotation.x = UT.ToRad(180)
    

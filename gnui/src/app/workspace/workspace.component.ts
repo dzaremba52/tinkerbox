@@ -88,8 +88,24 @@ export class WorkspaceComponent implements OnInit {
    );
  }
  completeUserSettings(user : User) {
-   if (user.loadMachine) {
-    let sub = this.machines.downloadMachine(user.machineName).subscribe(
+  if (user.loadMachine) {
+    this.machines.getMachine(user.machineName).subscribe(
+      x => { 
+        console.log('getMachine',x);
+ 
+          this.k2engine.newMachine(user.machineName,"1");
+        
+         this.k2engine.loadMachineFromJSON(x);   
+
+      
+      },
+      e => console.log('error',e),
+      () => console.log('complete')
+    );
+  }
+
+   if (user.loadFile) {
+    let sub = this.machines.downloadMachine(user.fileName).subscribe(
       x => {
         //console.log('next', x);
         let machine = x['machine'];

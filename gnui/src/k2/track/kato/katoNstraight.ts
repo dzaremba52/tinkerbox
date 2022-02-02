@@ -11,8 +11,8 @@ class KatoNStraight extends Track{
    
 
 
-  constructor(n: string,  l: number, scene: BABYLON.Scene) {
-    super(n, PartType.KATONSTRAIGHT);
+  constructor(id: string, n: string,  l: number, scene: BABYLON.Scene) {
+    super(id, n, PartType.KATONSTRAIGHT);
    // color.toArray
     let color = BABYLON.Color3.FromHexString("#d3d3d3");
      
@@ -39,7 +39,7 @@ class KatoNStraight extends Track{
       bpath.push(new BABYLON.Vector3(0,0,zpos))
       zpos += delta;
     }
-    this.mesh = BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
+    this.mesh = BABYLON.MeshBuilder.ExtrudeShape(id, {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
       path: bpath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
     this.mesh.position.y = -bh/2;
     this.color = color;
@@ -108,11 +108,11 @@ class KatoNStraight extends Track{
   addJoints(scene: BABYLON.Scene) {
     let color0 = BABYLON.Color3.FromHexString("#ff0000");
     let color1 = BABYLON.Color3.FromHexString("#0000ff");
-    let j = new Joint('0', this, color0, scene);
+    let j = new Joint('j0','0', this, color0, scene);
     j.mesh.position.z = -1*this.dimension[2]/2;
     this.joints.push(j);
     this.mesh.addChild(j.mesh)
-    j = new Joint('1', this, color1, scene);
+    j = new Joint('j1','1', this, color1, scene);
     j.mesh.position.z = 1*this.dimension[2]/2;
     this.joints.push(j);
     this.mesh.addChild(j.mesh)   

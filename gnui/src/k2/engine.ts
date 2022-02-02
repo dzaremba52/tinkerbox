@@ -31,6 +31,7 @@ class Engine {
   scene: BABYLON.Scene;
   cameraControl: CameraControl;
   selected: Part = null;
+  lastSelected : Part = null;
   planeRotation: BABYLON.PlaneRotationGizmo;
   static rbsEngine: RBSEngine = null;
   machine : Machine;
@@ -48,7 +49,7 @@ class Engine {
   }
   private constructor(canvas) {//: HTMLCanvasElement) {
     this.canvas = canvas;
-    this.machine = new Machine("default");
+    this.machine = new Machine("default","0");
     this.engine = new BABYLON.Engine(this.canvas, true);
 
     // tslint:disable-next-line:prefer-const
@@ -105,6 +106,12 @@ class Engine {
     p.onSelectStart();
 
   }
+
+  deleteSelected() {
+    if (this.lastSelected != null) {
+      this.machine.deletePart(this.lastSelected.name);
+    }
+  }
   createScene() {
     // tslint:disable-next-line:prefer-const
     let scene: BABYLON.Scene = new BABYLON.Scene(this.engine);
@@ -126,7 +133,7 @@ class Engine {
               //console.log(pointerInfo.pickInfo);
               if (pointerInfo.pickInfo.hit == true) {
                 let id = pointerInfo.pickInfo.pickedMesh.id;
-                console.log("picked id ="+id)  
+                console.log("picked id ="+id+" mesh="+pointerInfo.pickInfo.pickedMesh)  
                 let part = this.machine.getPart(id);
                 if (part != null) {
                   this.setSelected(part);
@@ -142,6 +149,7 @@ class Engine {
               break;
           case BABYLON.PointerEventTypes.POINTERUP:
               console.log("POINTER UP");
+              this.lastSelected = this.selected;
               this.selected = null;
               this.camera.attachControl(true);
  
@@ -268,9 +276,9 @@ class Engine {
   getScene() : BABYLON.Scene{
     return this.scene;
   }
-  newMachine(name: string) {
+  newMachine(name: string, uid: string) {
     this.machine.dispose();
-    this.machine = new Machine(name);
+    this.machine = new Machine(name, uid);
   }
 
   getMachineJSON(user: String, machineName: String): Object {
@@ -299,8 +307,9 @@ class Engine {
     let parts = data['parts'];
     let mname = data['machineName']
     let mtype = data['type']
+    let uid = data['uid']
     //this.machine.dispose();
-    this.machine = new Machine(mname);
+    this.machine = new Machine(mname, uid);
 
     if (parts != null) {
       console.log("num parts", parts.length);
@@ -394,9 +403,9 @@ class Engine {
 
   createBasic(scene) {
     // const cuboid = new Cuboid('c1', 4, new BABYLON.Color3(.5, 0.0, 0), scene);
-    const rod = new K2.Rod('r1', 9, 0.4, new BABYLON.Color3(.1, 0.9, 0), scene);
+    const rod = new K2.Rod("r1",'r1', 9, 0.4, new BABYLON.Color3(.1, 0.9, 0), scene);
     rod.mesh.position = new BABYLON.Vector3(0, 4, 0);
-    const ncube = new K2.NumberCube('n1', 5, scene);
+    const ncube = new K2.NumberCube("n",'n1', 5, scene);
     ncube.mesh.position.z = 10;
     rod.mesh.position.x = 10;
     // tslint:disable-next-line:only-arrow-functions

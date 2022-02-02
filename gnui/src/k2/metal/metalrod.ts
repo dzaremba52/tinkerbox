@@ -6,8 +6,8 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class MetalRod extends Part {
-  constructor(n: string, l: number, r: number,  scene: BABYLON.Scene) {
-    super(n, PartType.METAL_ROD);
+  constructor(id: string, n: string, l: number, r: number,  scene: BABYLON.Scene) {
+    super(id, n, PartType.METAL_ROD);
    // color.toArray
     let color = new BABYLON.Color3(0.75,0.75,0.75);
         // @ts-ignore
@@ -26,7 +26,7 @@ class MetalRod extends Part {
     const path = [];
     path.push(this.mesh.position);
     path.push(this.mesh.up);
-    const lmesh = BABYLON.Mesh.CreateLines('lines', path, scene, true);
+    const lmesh = BABYLON.Mesh.CreateLines(id, path, scene, true);
     lmesh.material = material;
   //  this.mesh.addChild(lmesh);
   }

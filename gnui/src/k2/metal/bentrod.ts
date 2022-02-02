@@ -8,8 +8,8 @@ import * as BABYLON from 'babylonjs';
 class MetalBentRod extends Part {
   bendLens : number[];
   bendAngles : number[];
-  constructor(n: string, l: number, r: number, bends: number, bendLens : number[], angles : number[], scene: BABYLON.Scene) {
-    super(n, PartType.METAL_BENT_ROD);
+  constructor(id: string, n: string, l: number, r: number, bends: number, bendLens : number[], angles : number[], scene: BABYLON.Scene) {
+    super(id, n, PartType.METAL_BENT_ROD);
    // color.toArray
     let color = new BABYLON.Color3(0.75,0.75,0.75);
     this.dimension[0] = l;
@@ -33,7 +33,7 @@ class MetalBentRod extends Part {
     path.push(new BABYLON.Vector3(this.bendLens[0], 
       Math.sin(this.bendAngles[1])*this.bendLens[1], 0.0));
   
-    var tube = BABYLON.MeshBuilder.CreateTube("tube", {path: path, radius: r/2, 
+    var tube = BABYLON.MeshBuilder.CreateTube(id, {path: path, radius: r/2, 
           sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: true}, scene);
     this.mesh = tube;
     this.mesh.material = material;

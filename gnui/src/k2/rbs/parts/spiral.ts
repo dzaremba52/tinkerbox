@@ -8,8 +8,8 @@ import {Segment} from '../segments/segment'
 
 class RBSSpiral extends RBSPart {
     endPoints: BABYLON.Mesh [] = [];
-    constructor(n : string, radius: number, degrees: number, diameter : number, width : number, dy: number, dr : number, scene : BABYLON.Scene) {
-        super(n, PartType.RBS_SPIRAL);
+    constructor(id: string, n : string, radius: number, degrees: number, diameter : number, width : number, dy: number, dr : number, scene : BABYLON.Scene) {
+        super(id,n, PartType.RBS_SPIRAL);
         this.dimension[0] = degrees;
         this.dimension[1] = diameter;
         this.dimension[2] = width;
@@ -17,7 +17,7 @@ class RBSSpiral extends RBSPart {
         this.dimension[4] = dy;
         this.dimension[5] = dr;   
         console.log('spiral dy',dy,"dr",dr,"radius",radius, "degrees", degrees)
-        this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: 0.2, width: 10, depth: width},scene)
+        this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: 0.2, width: 10, depth: width},scene)
         this.mesh.visibility = 0;
         this.mesh.rotation.x = UT.ToRad(180)
 

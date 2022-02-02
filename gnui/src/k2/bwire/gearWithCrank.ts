@@ -7,7 +7,7 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class GearWithCrank extends Part {
-    constructor(n: string,  color: BABYLON.Color3, scene: BABYLON.Scene) {
-        super(n, PartType.GEAR_WITH_CRANK);
+    constructor(id: string, n: string,  color: BABYLON.Color3, scene: BABYLON.Scene) {
+        super(id,n, PartType.GEAR_WITH_CRANK);
     }
 }

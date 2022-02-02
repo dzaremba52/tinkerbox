@@ -14,19 +14,29 @@ import {U} from '../../../utils'
 export class ObjectEditorComponent implements OnInit {
 
   another: boolean = false;
-  constructor(private connect : ConnectorService, public dialogRef: MatDialogRef<ObjectEditorComponent>, @Inject(MAT_DIALOG_DATA) public data: Part) { }
-  position: string = "1.0,2.35,-8.5";
+  constructor(private connect : ConnectorService, 
+    public dialogRef: MatDialogRef<ObjectEditorComponent>, 
+    @Inject(MAT_DIALOG_DATA) public data: Part) { }
+
+  position: string = "0,0,0";
   rotation: string = "0,0,0";
+  dimension: string = "0,0,0";
   ngOnInit(): void {
     this.connect.objectEditor = this;
+    this.dimension = U.convertNumArrayToString(this.data.dimension);
+
   }
   onClose() {
     this.dialogRef.close();
   }
   onCreate() {
-    console.log("create part:",this.data.name);
+
     this.data.position = U.convertToNumberArray(this.position);
     this.data.rotation = U.convertToNumberArray(this.rotation);
+    this.data.dimension = U.convertToNumberArray(this.dimension);
+    console.log("data.id",this.data.id);
+    this.data.id = this.connect.engine.machine.getNextUid(this.data.id);
+    console.log("uid = ",this.data.id);
     const k2part : K2.Part = PartFactory.createPart(this.data, this.connect.engine.scene);
     this.connect.engine.machine.addPart(k2part);
     if (!this.another) {

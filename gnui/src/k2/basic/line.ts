@@ -6,8 +6,8 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class Line extends Part {
-  constructor(n: string, from: BABYLON.Vector3, to: BABYLON.Vector3, color: BABYLON.Color3, scene: BABYLON.Scene) {
-    super(n, PartType.LINE);
+  constructor(id: string, n: string, from: BABYLON.Vector3, to: BABYLON.Vector3, color: BABYLON.Color3, scene: BABYLON.Scene) {
+    super(id, n, PartType.LINE);
     color.toArray
 
     const material = new BABYLON.StandardMaterial('Text', scene);
@@ -19,7 +19,7 @@ class Line extends Part {
     let path = [];
     path.push(from);
     path.push(to);
-    this.mesh = BABYLON.Mesh.CreateLines('lines', path, scene, true);
+    this.mesh = BABYLON.Mesh.CreateLines(id, path, scene, true);
     
     this.mesh.material = material;
 

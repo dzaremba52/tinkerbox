@@ -14,7 +14,7 @@ parts.forEach((part => {
     var params = {
         TableName: "PartsCatalog",
         Item: {
-            "partId": part.partId,
+            "id": part.id,
             "group": part.group,
             "name": part.name,
             "description": part.description,

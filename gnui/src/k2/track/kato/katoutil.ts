@@ -218,7 +218,7 @@ class KU {
         base.addChild(mesh2);     
     }
 
-    static staightBase(l : number, scene: BABYLON.Scene) :BABYLON.Mesh {
+    static staightBase(id: string, l : number, scene: BABYLON.Scene) :BABYLON.Mesh {
         let length = l;
         let bw = 1.2;  // base width
         let tw = 1.0;  // top width
@@ -238,7 +238,7 @@ class KU {
             bpath.push(new BABYLON.Vector3(0,0,zpos))
             zpos += delta;
           }
-          let mesh = BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
+          let mesh = BABYLON.MeshBuilder.ExtrudeShape(id, {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
             path: bpath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
           mesh.position.y = -bh/2;
           let material = new BABYLON.StandardMaterial('Text', scene);

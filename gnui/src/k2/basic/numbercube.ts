@@ -7,8 +7,8 @@ import {Part, PartType} from './part';
 import * as BABYLON from 'babylonjs';
 
 class NumberCube extends Part {
-  constructor(n: string, s: number, scene: BABYLON.Scene) {
-    super(n, PartType.CUBOID);
+  constructor(id: string, n: string, s: number, scene: BABYLON.Scene) {
+    super(id, n, PartType.CUBOID);
 
     const mat = new BABYLON.StandardMaterial('mat', scene);
     const texture = new BABYLON.Texture('https://i.imgur.com/lXehwjZ.jpg', scene);
@@ -32,7 +32,7 @@ class NumberCube extends Part {
       faceUV: faceUVa,
       wrap: true
     };
-    this.mesh = BABYLON.MeshBuilder.CreateBox(this.name, options, scene);
+    this.mesh = BABYLON.MeshBuilder.CreateBox(this.id, options, scene);
     this.mesh.material = mat;
     scene.addMesh(this.mesh);
   }

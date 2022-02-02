@@ -8,14 +8,14 @@ import {Segment} from '../segments/segment'
 
 class RBSGateSwitch extends RBSSwitch {
 
-    constructor(n : string, gates : number, diameter : number, width : number, scene : BABYLON.Scene) {
-        super(n,PartType.RBS_GATE_SWITCH);
+    constructor(id: string, n : string, gates : number, diameter : number, width : number, scene : BABYLON.Scene) {
+        super(id, n,PartType.RBS_GATE_SWITCH);
         this.dimension[0] = gates;
         this.dimension[1] = diameter;
         this.dimension[2] = width;
         let len = gates * 2;
         let dw = (width/2)-(diameter/2);
-        this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: 0.2, width: len, depth: width+diameter},scene)
+        this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: 0.2, width: len, depth: width+diameter},scene)
         this.mesh.visibility = 0;
  
         this.create_railing(scene);

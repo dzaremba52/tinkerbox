@@ -5,9 +5,9 @@ import {UT} from '../../utils'
 class RBSBall extends Part {
 
     default_image = "./assets/green.jpg"
-    constructor(n : string, radius: number, image_name : string, scene : BABYLON.Scene) {
-        super(n, PartType.RBS_BALL);
-        this.mesh = BABYLON.MeshBuilder.CreateSphere("sphere",{diameter : radius*2}, scene);
+    constructor(id: string, n : string, radius: number, image_name : string, scene : BABYLON.Scene) {
+        super(id,n, PartType.RBS_BALL);
+        this.mesh = BABYLON.MeshBuilder.CreateSphere(id,{diameter : radius*2}, scene);
         this.dimension[0] = radius;
 
         let path = this.default_image;

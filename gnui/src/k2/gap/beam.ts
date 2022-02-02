@@ -8,8 +8,8 @@ import {ColumnConnect} from './columnconnect';
  */
 class Beam extends Part {
   points: ColumnConnect[] = [];
-  constructor(n: string,  color: BABYLON.Color3, scene: BABYLON.Scene, width : number = 2.7) {
-    super(n, PartType.BEAM);
+  constructor(id: string, n: string,  color: BABYLON.Color3, scene: BABYLON.Scene, width : number = 2.7) {
+    super(id,n, PartType.BEAM);
     this.dimension[0] = width;
     this.color = color;
     const w = width;
@@ -26,7 +26,7 @@ class Beam extends Part {
     material.diffuseColor = color;
     box.material = material;
 
-    const rbox = BABYLON.MeshBuilder.CreateBox('r1', {height: rh, width: w + 0.2, depth: rd});
+    const rbox = BABYLON.MeshBuilder.CreateBox(id, {height: rh, width: w + 0.2, depth: rd});
     rbox.position = new BABYLON.Vector3(0, 0, -zdx);
     let subCSG =  BABYLON.CSG.FromMesh(rbox);
    // scene.addMesh(rbox);

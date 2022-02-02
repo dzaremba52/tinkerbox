@@ -8,8 +8,8 @@ import { ColumnConnect } from './columnconnect';
  */
 class Column extends Part {
   points: ColumnConnect[] = [];
-  constructor(n: string, color: BABYLON.Color3, scene: BABYLON.Scene, height: number = 2) {
-    super(n, PartType.COLUMN);
+  constructor(id: string, n: string, color: BABYLON.Color3, scene: BABYLON.Scene, height: number = 2) {
+    super(id,n, PartType.COLUMN);
     this.dimension[0] = height;
     this.color = color;
     const w = 0.26;
@@ -20,7 +20,7 @@ class Column extends Part {
     const rw = 0.2;
     const zdx = 0.1;
     console.log('height', h);
-    const box = BABYLON.MeshBuilder.CreateBox(n, { height: h, width: w, depth: d });
+    const box = BABYLON.MeshBuilder.CreateBox(id, { height: h, width: w, depth: d });
     const material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
     material.specularColor = color;

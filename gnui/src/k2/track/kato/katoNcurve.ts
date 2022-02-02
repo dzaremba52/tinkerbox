@@ -10,8 +10,8 @@ import {Joint} from '../joint'
  */
 class KatoNCurve extends Track {
   mesh2: BABYLON.Mesh;
-  constructor(n: string,  radius: number, degrees: number, scene: BABYLON.Scene) {
-    super(n, PartType.KATONCURVE);
+  constructor(id: string, n: string,  radius: number, degrees: number, scene: BABYLON.Scene) {
+    super(id, n, PartType.KATONCURVE);
    // color.toArray
     let color = BABYLON.Color3.FromHexString("#d3d3d3");
     this.dimension[0] = radius;
@@ -47,7 +47,7 @@ class KatoNCurve extends Track {
       apath.push(new BABYLON.Vector3( (radius*Math.cos(angle))-radius, 0,  radius*Math.sin(angle)))
     }
 
-    this.mesh = BABYLON.MeshBuilder.ExtrudeShape("base", {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
+    this.mesh = BABYLON.MeshBuilder.ExtrudeShape(id, {shape: baseShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
 
     this.color = color;
@@ -158,14 +158,14 @@ class KatoNCurve extends Track {
     let d2 = ((this.dimension[1]/2))*(Math.PI/180)
     let radius = this.dimension[0];
     
-    let j = new Joint('0', this, color0, scene);
+    let j = new Joint('j1','0', this, color0, scene);
     j.mesh.position.z = radius * Math.sin(d2)-0.0;
     j.mesh.position.x = ((radius) * Math.cos(d2))-(radius-0.0);
     j.mesh.rotation.y = -1*((this.dimension[1]/2))*(Math.PI/180);
     this.joints.push(j);
     this.mesh.addChild(j.mesh);
 
-    j = new Joint('1', this, color1, scene);
+    j = new Joint("j2",'1', this, color1, scene);
     j.mesh.position.z = -1* (radius * Math.sin(d2)-0.0);
     j.mesh.position.x = ((radius) * Math.cos(d2))-(radius-0.0);
     j.mesh.rotation.y = 1*(this.dimension[1]/2)*(Math.PI/180);

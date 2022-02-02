@@ -6,8 +6,8 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class Rod extends Part {
-  constructor(n: string, l: number, r: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
-    super(n, PartType.ROD);
+  constructor(id: string, n: string, l: number, r: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
+    super(id, n, PartType.ROD);
     color.toArray
     // @ts-ignore
     this.mesh = BABYLON.Mesh.CreateCylinder(n, l, r, r);
@@ -22,7 +22,7 @@ class Rod extends Part {
     const path = [];
     path.push(this.mesh.position);
     path.push(this.mesh.up);
-    const lmesh = BABYLON.Mesh.CreateLines('lines', path, scene, true);
+    const lmesh = BABYLON.Mesh.CreateLines(id, path, scene, true);
     lmesh.material = material;
     this.mesh.addChild(lmesh);
   }

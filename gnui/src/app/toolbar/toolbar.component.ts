@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-
+import {ConnectorService} from '../connector.service'
+import * as K2 from '../../k2';
 @Component({
   selector: 'app-toolbar',
   templateUrl: './toolbar.component.html',
@@ -7,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ToolbarComponent implements OnInit {
 
-  constructor() { }
+  constructor(private connect : ConnectorService) { }
 
   ngOnInit(): void {
   }
@@ -22,6 +23,13 @@ export class ToolbarComponent implements OnInit {
   }
   disconnectClick(): void {
     alert("Disconnect")
+  }
+  lockClick() : void {
+
+  }
+  deleteClick() : void {
+    console.log("deleteClick")
+    this.connect.engine.deleteSelected();
   }
 
 }

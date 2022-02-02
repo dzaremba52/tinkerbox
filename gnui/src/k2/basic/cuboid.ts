@@ -7,9 +7,9 @@ import {Part, PartType} from './part';
 import * as BABYLON from 'babylonjs';
 
 class Cuboid extends Part {
-  constructor(n: string, s: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
-    super(n, PartType.CUBOID);
-    this.mesh = BABYLON.Mesh.CreateBox(this.name, s);
+  constructor(id: string, n: string, s: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
+    super(id, n, PartType.CUBOID);
+    this.mesh = BABYLON.Mesh.CreateBox(this.id, s);
     const material = new BABYLON.StandardMaterial('TextPlaneMaterial', scene);
     material.backFaceCulling = false;
     material.specularColor = color;

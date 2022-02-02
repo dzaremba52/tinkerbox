@@ -39,6 +39,7 @@ export class MenubarComponent implements OnInit {
   }
 
   doPreferences() {
+    console.log(this.state.user);
     const dialogConfig = new MatDialogConfig();
     dialogConfig.disableClose = true;
     dialogConfig.autoFocus = true;

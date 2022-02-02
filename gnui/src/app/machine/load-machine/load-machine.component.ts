@@ -12,7 +12,9 @@ export class LoadMachineComponent implements OnInit {
 
   names: MachineName[];
   selected: MachineName;
-  constructor(private connect : ConnectorService, public dialogRef: MatDialogRef<LoadMachineComponent>, private machine: MachineService) { }
+  constructor(private connect : ConnectorService, 
+    public dialogRef: MatDialogRef<LoadMachineComponent>, 
+    private machine: MachineService) { }
 
   ngOnInit(): void {
     this.populateNames();
@@ -54,7 +56,7 @@ export class LoadMachineComponent implements OnInit {
       x => { 
         console.log('getMachine',x);
  
-          this.connect.engine.newMachine(this.selected.name);
+          this.connect.engine.newMachine(this.selected.name,"1");
         
          this.connect.engine.loadMachineFromJSON(x);   
 

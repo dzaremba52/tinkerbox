@@ -3,8 +3,9 @@
 <div>
     <mat-checkbox *ngIf="!loadFile" [(ngModel)]="loadMachine"  >Load machine on startup    </mat-checkbox>
 </div>
- 
+
 <mat-form-field *ngIf="loadMachine"  > 
+
         <mat-label>Machine Name</mat-label>       
         <input matInput type=text [(ngModel)]="machineName" placeholder="mach 2" > 
 </mat-form-field>

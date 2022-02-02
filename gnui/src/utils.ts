@@ -17,7 +17,23 @@ class U {
         let number : number[] = [x,y,z];
         return number;
     }
- 
+
+    static convertVectorToString(v: Vector3) : string {
+        return v[0].toString()+","+v[1].toString()+","+v[2].toString();
+    }
+
+    static convertNumArrayToString(n : number[]) : string {
+        var s:string = "";
+
+        for (var i: number = 0; i < n.length; i++) {
+            if (i > 0) {
+                s = s +",";
+            }
+            s = s + n[i].toString();
+
+        }
+        return s;
+    }
 
  
 }

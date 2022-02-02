@@ -1,7 +1,7 @@
 class Part {
     name : string;
     description : string;
-    partId : string;
+    id : string;
     group: string;
     smallImage : string;  
     type : string;

@@ -6,8 +6,8 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class BlackPipe extends Part {
-  constructor(n: string, l: number, r: number,  scene: BABYLON.Scene) {
-    super(n, PartType.BLACK_PIPE);
+  constructor(id: string, n: string, l: number, r: number,  scene: BABYLON.Scene) {
+    super(id, n, PartType.BLACK_PIPE);
    // color.toArray
     let color = new BABYLON.Color3(0.3,0.3,0.3);
         // @ts-ignore
@@ -26,7 +26,7 @@ class BlackPipe extends Part {
     const path = [];
     path.push(this.mesh.position);
     path.push(this.mesh.up);
-    const lmesh = BABYLON.Mesh.CreateLines('lines', path, scene, true);
+    const lmesh = BABYLON.Mesh.CreateLines(id, path, scene, true);
     lmesh.material = material;
     this.mesh.addChild(lmesh);
   }

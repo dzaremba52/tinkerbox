@@ -9,8 +9,8 @@ class Connect6 extends Part {
   connectors: BABYLON.Mesh[] = [];
   quaternion: BABYLON.Quaternion;
   position: BABYLON.Vector3;
-  constructor(n: string, size: number, radius: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
-    super(n, PartType.CONNECTOR);
+  constructor(id: string, n: string, size: number, radius: number, color: BABYLON.Color3, scene: BABYLON.Scene) {
+    super(id, n, PartType.CONNECTOR);
     const box  = BABYLON.Mesh.CreateBox(this.name, size);
     const material = new BABYLON.StandardMaterial('TextPlaneMaterial', scene);
     material.backFaceCulling = false;

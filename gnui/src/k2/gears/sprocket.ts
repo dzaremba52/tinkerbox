@@ -6,8 +6,8 @@ import * as BABYLON from 'babylonjs';
  * 1/9/20
  */
 class Sprocket extends Part {
-  constructor(n: string, c: number, r: number, w: number, scene: BABYLON.Scene) {
-    super(n, PartType.SPROCKET);
+  constructor(id: string, n: string, c: number, r: number, w: number, scene: BABYLON.Scene) {
+    super(id,n, PartType.SPROCKET);
 
     this.dimension[0] = c;
     this.dimension[1] = r;
@@ -22,7 +22,7 @@ class Sprocket extends Part {
     material.diffuseColor = color;
 
     // Create the base shape and base CSG
-    let base = BABYLON.MeshBuilder.CreateCylinder(n, { height: w, diameter: r, tessellation: 12});
+    let base = BABYLON.MeshBuilder.CreateCylinder(id, { height: w, diameter: r, tessellation: 12});
     let finalCSG = BABYLON.CSG.FromMesh(base);
 
     // Create the subtract shape

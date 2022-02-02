@@ -7,16 +7,16 @@ import * as BABYLON from 'babylonjs';
  */
 class Plywood extends Part {
   mesh2: BABYLON.Mesh;
-  constructor(n: string, w: number, h: number, d: number, scene: BABYLON.Scene) {
-    super(n, PartType.PLYWOOD);
+  constructor(id: string, n: string, w: number, h: number, d: number, scene: BABYLON.Scene) {
+    super(id, n, PartType.PLYWOOD);
    // color.toArray
-   console.log("plywood",w,h,d);
+    //console.log("plywood",w,h,d);
     let color = BABYLON.Color3.FromHexString("#855E42");
      
     this.dimension[0] = w;
     this.dimension[1] = h;
     this.dimension[2] = d;       
-    this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: h, width: w, depth: d});
+    this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: d});
   
     this.color = color;
     const material = new BABYLON.StandardMaterial('Text', scene);

@@ -6,8 +6,8 @@ class RBSPart extends Part {
 
     hasSegment = true;
 
-    constructor(n: string, t: PartType) {
-        super(n, t);
+    constructor(id: string, n: string, t: PartType) {
+        super(id, n, t);
     }
 
     getSegment() : Segment{

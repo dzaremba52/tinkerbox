@@ -28,7 +28,7 @@ export class CatalogComponent implements OnInit {
     this.updateFiltered();
   }
   openDialog(part: Part) {
-    console.log("open for ",part.name);
+    console.log("open for ",part.name, part.dimension);
     const dialogConfig = new MatDialogConfig();
 
     dialogConfig.disableClose = true;
@@ -59,7 +59,7 @@ export class CatalogComponent implements OnInit {
        x => {
          //console.log('next',x);
          JSON.parse(x).Items.forEach(p => {
-           //console.log('part:',p);
+           console.log('part:',p);
             this.parts.push(p);
            });
        },
@@ -67,7 +67,7 @@ export class CatalogComponent implements OnInit {
        () => {
          //console.log('complete');
          this.parts.sort((leftside,rightside): number => {
-            if(leftside.partId < rightside.partId) 
+            if(leftside.id < rightside.id) 
               return -1;
             else 
               return 1;

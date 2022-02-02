@@ -7,15 +7,15 @@ import * as BABYLON from 'babylonjs';
  */
 class QuarterByX extends Part {
   mesh2: BABYLON.Mesh;
-  constructor(n: string, w: number, h: number, l: number, scene: BABYLON.Scene) {
-    super(n, PartType.QUARTER_BY_X);
+  constructor(id: string, n: string, w: number, h: number, l: number, scene: BABYLON.Scene) {
+    super(id, n, PartType.QUARTER_BY_X);
    // color.toArray
     let color = BABYLON.Color3.FromHexString("#a68064");
      
     this.dimension[0] = w;
     this.dimension[1] = h;
     this.dimension[2] = l;       
-    this.mesh = BABYLON.MeshBuilder.CreateBox(n, {height: h, width: w, depth: l});
+    this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: l});
   
     this.color = color;
     const material = new BABYLON.StandardMaterial('Text', scene);
