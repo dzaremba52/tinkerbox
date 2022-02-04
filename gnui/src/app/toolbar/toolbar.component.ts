@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {ConnectorService} from '../connector.service'
 import * as K2 from '../../k2';
+
 @Component({
   selector: 'app-toolbar',
   templateUrl: './toolbar.component.html',
@@ -25,7 +26,8 @@ export class ToolbarComponent implements OnInit {
     alert("Disconnect")
   }
   lockClick() : void {
-
+    console.log("locked")
+    this.connect.engine.lockedSelected();
   }
   deleteClick() : void {
     console.log("deleteClick")

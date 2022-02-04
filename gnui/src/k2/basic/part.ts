@@ -16,6 +16,7 @@ class Part {
   dimension : number[];
   hasSegment : boolean = false;
   children : Part[] = [];
+  locked: boolean = false;
   constructor(id: string, n: string, t: PartType) {
     this.name = n;
     this.type = t;
@@ -43,9 +44,15 @@ class Part {
     return this.dimension[0];
   }
 
+  isLocked() : boolean {
+    return this.locked;
+  }
   
+  setLocked(v: boolean) {
+    this.locked = v;
+  }
   setPosition(v : BABYLON.Vector3) {
-    console.log("setPosition: ",v);
+    //console.log("setPosition: ",v);
     this.position = v;
     this.mesh.position = v;
   }

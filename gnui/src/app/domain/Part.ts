@@ -12,6 +12,7 @@ class Part {
     color : string = "010101";
     position : number[] = [0,0,0];
     rotation : number[] = [0,0,0];
+    locked: boolean = false;
     constructor() {
         
     }

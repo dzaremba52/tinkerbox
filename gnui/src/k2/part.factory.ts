@@ -68,7 +68,7 @@ class PartFactory {
         }   else if (part.type == 'RBS_BALL') {
             k2part = new K2.RBSBall(part.id,part.name,part.dimension[0],part.textureFile, scene);
        }  
-
+        k2part.setLocked(part.locked);
         k2part.setPosition(new BABYLON.Vector3(part.position[0],part.position[1],part.position[2]))
         k2part.setRotation(new BABYLON.Vector3(part.rotation[0],part.rotation[1],part.rotation[2]));
        return k2part;
@@ -82,6 +82,7 @@ class PartFactory {
         const rot= part['rotation'];
         const rotation = new BABYLON.Vector3(rot[0],rot[1],rot[2])
         const color = part['color'];
+        const locked : boolean = part['locked'];
        // euler.x = this.convertToRadsIfNeeded(euler.x);
        // euler.y = this.convertToRadsIfNeeded(euler.y);
        // euler.z = this.convertToRadsIfNeeded(euler.z);
@@ -156,6 +157,7 @@ class PartFactory {
         } 
         k2part.setPosition(position);
         k2part.setRotation(rotation);
+        k2part.setLocked(locked);
         //k2part.mesh.rotation = euler;
         return k2part;
     }

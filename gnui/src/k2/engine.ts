@@ -107,6 +107,11 @@ class Engine {
 
   }
 
+  lockedSelected() {
+    if (this.lastSelected != null) {
+      this.lastSelected.setLocked(true);
+    }
+  }
   deleteSelected() {
     if (this.lastSelected != null) {
       this.machine.deletePart(this.lastSelected.name);
@@ -135,7 +140,7 @@ class Engine {
                 let id = pointerInfo.pickInfo.pickedMesh.id;
                 console.log("picked id ="+id+" mesh="+pointerInfo.pickInfo.pickedMesh)  
                 let part = this.machine.getPart(id);
-                if (part != null) {
+                if (part != null && !part.isLocked()) {
                   this.setSelected(part);
                   console.log("found selected in machine")
                 } 
@@ -294,6 +299,7 @@ class Engine {
       jp['dimension'] = p.dimension;
       jp['color'] = p.color;
       jp['textureFile'] = p.textureFile;
+      jp['locked'] = p.locked;
       parts.push(jp);
       // parts.push({'type':PartType[p.type], "name":p.name})
     })

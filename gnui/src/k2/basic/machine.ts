@@ -98,6 +98,7 @@ class Machine {
           jp['dimension'] = p.dimension;
           jp['color'] = p.color;
           jp['textureFile'] = p.textureFile;
+          jp['locked'] = p.locked;
           parts.push(jp);
           // parts.push({'type':PartType[p.type], "name":p.name})
         })
