@@ -26,6 +26,7 @@ class Part {
 
   onSelectStart() {
    console.log(this.name, 'onSelectStart');
+   this.mesh.showBoundingBox = true;
   }
   addChild(part : Part) {
     this.children.push(part);
@@ -33,6 +34,7 @@ class Part {
   
   onSelectEnd() {
     console.log(this.name, 'onSelectEnd');
+    this.mesh.showBoundingBox = false;
   }
 
   checkCollision(part) {

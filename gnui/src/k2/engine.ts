@@ -40,6 +40,7 @@ class Engine {
   camera : BABYLON.Camera;
   startX : number = 0;
   startY : number = 0;
+  shiftKey: boolean = false;
   public static getInstance(canvas): Engine {
     if (Engine.instance == null) {
       Engine.instance = new Engine(canvas);
@@ -154,6 +155,9 @@ class Engine {
               break;
           case BABYLON.PointerEventTypes.POINTERUP:
               console.log("POINTER UP");
+              if (this.lastSelected != null) {
+                this.lastSelected.onSelectEnd();
+              }
               this.lastSelected = this.selected;
               this.selected = null;
               this.camera.attachControl(true);
@@ -161,16 +165,7 @@ class Engine {
           break;
           case BABYLON.PointerEventTypes.POINTERMOVE:
             //console.log("POINTER MOVE");
-            if (this.selected != null) {
-              let div = 10;
-              let dx = (this.startX - this.scene.pointerX)/div;
-              let dy = -1*(this.startY - this.scene.pointerY)/div;
-              this.startX  = this.scene.pointerX;
-              this.startY = this.scene.pointerY;
-              let p = this.selected.mesh.position;
-              let v = new BABYLON.Vector3(p.x+dx,p.y,p.z+dy);
-              this.selected.setPosition(v);
-            }
+            this.handlePointerMove();
           break;
           case BABYLON.PointerEventTypes.POINTERWHEEL:
 
@@ -190,9 +185,59 @@ class Engine {
           break;
       }
       });
+
+      scene.onKeyboardObservable.add((kbInfo) => {
+        switch (kbInfo.type) {
+          case BABYLON.KeyboardEventTypes.KEYDOWN:
+            console.log("KEY DOWN: ", kbInfo.event.key);
+            if ("Shift" == kbInfo.event.key) {
+              this.shiftKey = true;
+            }
+            break;
+          case BABYLON.KeyboardEventTypes.KEYUP:
+            console.log("KEY UP: ", kbInfo.event.code);
+            this.shiftKey = false;
+            break;
+        }
+      });
     return scene;
   }
 
+  handlePointerMove() {
+    if (this.selected != null) {
+      if (this.shiftKey) {
+        this.rotateOnMove();
+      } else {
+        this.translateOnMove();
+      }
+    }
+  }
+  translateOnMove() {
+    let div = 10;
+    let dx = (this.startX - this.scene.pointerX)/div;
+    let dy = -1*(this.startY - this.scene.pointerY)/div;
+    this.startX  = this.scene.pointerX;
+    this.startY = this.scene.pointerY;
+    let p = this.selected.mesh.position;
+    let v = new BABYLON.Vector3(p.x+dx,p.y,p.z+dy);
+    this.selected.setPosition(v);
+
+  }
+
+  rotateOnMove() {
+    let div = 10;
+    let dx = (this.startX - this.scene.pointerX)/div;
+    let dy = -1*(this.startY - this.scene.pointerY)/div;
+    let rot: BABYLON.Vector3 = this.selected.mesh.rotation;
+    console.log("mesh rotation: ",rot);
+    let ra = 0.05;
+    if (dx < 0) {
+      ra = ra * -1;
+    }
+    rot.y = rot.y+ra;
+    this.selected.mesh.rotation= rot;
+
+  }
   createCamera(scene: BABYLON.Scene) {
     var camera = new BABYLON.ArcRotateCamera("Camera", 0, 0, 10, new BABYLON.Vector3(0, 0, 0), scene);
     //camera.setPosition(new BABYLON.Vector3(20, 20, 40));
