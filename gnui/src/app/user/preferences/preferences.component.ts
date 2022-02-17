@@ -17,6 +17,7 @@ export class PreferencesComponent implements OnInit {
   loadMachine: boolean;
   loadFile: boolean;
   machines : MachineName [];
+  showGrid: boolean;
   constructor(private connect : ConnectorService, 
       public dialogRef: MatDialogRef<PreferencesComponent>,
       @Inject(MAT_DIALOG_DATA) public data: User,
@@ -30,6 +31,7 @@ export class PreferencesComponent implements OnInit {
     this.loadMachine = this.data.loadMachine;
     this.loadFile = this.data.loadFile;
     this.fileName = this.data.fileName;
+    this.showGrid = this.data.showGrid;
     //this.populateNames();
   }
 
@@ -41,6 +43,7 @@ export class PreferencesComponent implements OnInit {
     this.data.machineName = this.machineName;
     this.data.fileName = this.fileName;
     this.data.loadFile = this.loadFile;
+    this.data.showGrid = this.showGrid;
     this.users.updateUser(this.data);
     this.dialogRef.close();
   }

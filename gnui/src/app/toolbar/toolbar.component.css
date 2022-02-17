@@ -10,3 +10,9 @@
   .tb-button {
     margin: 5px 10px 5px 10px;
   }
+  .highlight {
+    background: grey;
+  }
+  .nohighlight {
+    background: rgb(235, 235, 225);
+}

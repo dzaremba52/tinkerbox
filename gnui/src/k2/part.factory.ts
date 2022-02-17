@@ -19,9 +19,9 @@ class PartFactory {
         } else if (part.type == 'METAL_BENT_ROD') {
             let rod : K2.MetalBentRod = (<any>part) as K2.MetalBentRod;
              k2part = new K2.MetalBentRod(part.id,rod.name,rod.dimension[0], rod.dimension[1],rod.dimension[2],rod.bendLens, rod.bendAngles,scene);
-       } else if (part.type == 'METAL_ANGLE_IRON') {
+       } else if (part.type == 'ANGLE_IRON') {
             k2part = new K2.AngleIron(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
-        } else if (part.type == 'METAL_FLAT_IRON') {
+        } else if (part.type == 'FLAT_IRON') {
             k2part = new K2.FlatIron(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'KATONSTRAIGHT') {
             k2part = new K2.KatoNStraight(part.id,part.name,part.dimension[2],scene);
@@ -79,7 +79,10 @@ class PartFactory {
         console.log("pos:",pos);
         const position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);
         
-        const rot= part['rotation'];
+        let rot= part['rotation'];
+        if (rot == null) {
+            rot = part['euler'];
+        }
         const rotation = new BABYLON.Vector3(rot[0],rot[1],rot[2])
         const color = part['color'];
         const locked : boolean = part['locked'];
@@ -103,9 +106,9 @@ class PartFactory {
         } else if (part['type'] == 'METAL_BENT_ROD') {
             k2part = new K2.MetalBentRod(part['id'],part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],
                         bendLens, bendAngles,scene);
-       } else if (part['type'] == 'METAL_ANGLE_IRON') {
+       } else if (part['type'] == 'ANGLE_IRON') {
             k2part = new K2.AngleIron(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
-        } else if (part['type'] == 'METAL_FLAT_IRON') {
+        } else if (part['type'] == 'FLAT_IRON') {
             k2part = new K2.FlatIron(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'KATONSTRAIGHT') {
             k2part = new K2.KatoNStraight(part['id'],part['name'], part['dimension'][2], scene);

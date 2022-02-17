@@ -20,6 +20,9 @@ import { FormsModule } from '@angular/forms';
 import { NewMachineComponent } from './machine/new-machine/new-machine.component';
 import { LoadMachineComponent } from './machine/load-machine/load-machine.component';
 import { PreferencesComponent } from './user/preferences/preferences.component';
+import { FileUploadComponent } from './menubar/file-upload/file-upload.component';
+import { FileSaveComponent } from './menubar/file-save/file-save.component';
+import { LoadersComponent } from './machine/loaders/loaders.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -30,7 +33,10 @@ import { PreferencesComponent } from './user/preferences/preferences.component';
     ObjectEditorComponent,
     NewMachineComponent,
     LoadMachineComponent,
-    PreferencesComponent
+    PreferencesComponent,
+    FileUploadComponent,
+    FileSaveComponent,
+    LoadersComponent
   ],
   imports: [
     BrowserModule,

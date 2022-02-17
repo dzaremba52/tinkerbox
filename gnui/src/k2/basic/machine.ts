@@ -39,9 +39,10 @@ class Machine {
         }
     }
     updateUids(part: Part) {
-        let index = part.id.indexOf(".");
-        let major = part.id.substring(0,index);
-        let minor = part.id.substring(index+1);
+
+        let index = part.id != null ? part.id.indexOf(".") : 0;
+        let major = part.id != null ? part.id.substring(0,index) : "1" ;
+        let minor = part.id != null ? part.id.substring(index+1) : "1";
         console.log("updateUids",part.id, major,minor);
 
         let n = this.uids.get(major);

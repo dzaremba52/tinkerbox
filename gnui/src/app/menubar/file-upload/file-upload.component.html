@@ -1,0 +1,12 @@
+<div class="form-group">
+  
+    <input type="file"
+           id="file"
+           (change)="handleFileInput($event.target.files)">
+</div>
+
+<div mat-dialog-actions>
+ 
+    <button mat-button (click)="onClose()">Cancel</button>
+    <button mat-button (click)="onImport()">Import</button>
+  </div>

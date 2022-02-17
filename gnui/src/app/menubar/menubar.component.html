@@ -7,8 +7,10 @@
       <button mat-menu-item (click)="saveMachine()">Save (to cloud)</button>
       <button mat-menu-item (click)="loadMachine()">Open (from cloud)</button>
       <mat-divider></mat-divider>
-      <button mat-menu-item>Export (to disk)</button>
-      <button mat-menu-item>Import (from disk)</button>     
+      <button mat-menu-item (click)="saveFile()">Download</button>
+      <button mat-menu-item (click)="openFile()">Import</button>     
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="openLoaders()">Loaders</button>
     </mat-menu>
     <button mat-button [matMenuTriggerFor]="editMenu">Edit</button>
     <mat-menu #editMenu="matMenu">
@@ -17,11 +19,50 @@
         <button mat-menu-item>Save (to cloud)</button>
         <button mat-menu-item>Open (from cloud)</button>
         <mat-divider></mat-divider>
-        <button mat-menu-item>Export (to disk)</button>
-        <button mat-menu-item>Import (from disk)</button>     
+        <button mat-menu-item>Download</button>
+        <button mat-menu-item>Import</button>     
       </mat-menu>
-      <button mat-button [matMenuTriggerFor]="editMenu">View</button>
-      <button mat-button [matMenuTriggerFor]="editMenu">Manage</button>
+      <button mat-button [matMenuTriggerFor]="viewMenu">View</button>
+      <mat-menu #viewMenu="matMenu">
+        <button mat-menu-item (click)="showGrid()">Show Grid</button>
+        <button mat-menu-item (click)="hideGrid()">Hide Grid</button>
+ 
+      </mat-menu>
+      <!--
+      <button mat-button [matMenuTriggerFor]="loadersMenu">Loaders</button>
+
+      
+        <mat-menu #loadersMenu="matMenu">
+          <ng-container *ngFor="let mainItem of menuItems">
+            <button mat-menu-item [matMenuTriggerFor]="sub_menu">{{ mainItem}}</button>
+            <mat-menu #sub_menu="matMenu">
+               <button *ngFor="let subItem of my_menu[mainItem]" mat-menu-item>{{ subItem }}</button>
+            </mat-menu>
+          </ng-container>
+        </mat-menu>
+      
+       
+        <mat-menu #loadersMenu="matMenu">
+      <mat-action-list >
+        <mat-list-item *ngFor="let dir of directories">
+          <h3 matLine (mouseup)="openDialog(part)"> {{dir}} </h3>
+        </mat-list-item>
+      </mat-action-list>
+      </mat-menu>
+    
+      <mat-menu #loadersMenu="matMenu">
+        <ng-container *ngFor="let node of directories; let i = index">
+          <button  [matMenuTriggerFor]="childItem"> {{node}}
+ 
+          </button>
+          <ng-template #childItem>
+            <ng-container *ngFor="let child of getChildren(node)">
+            <button mat-menu-item>{{child}}</button>
+            </ng-container>
+          </ng-template>
+        </ng-container>
+      </mat-menu>
+    -->
       <button mat-button [matMenuTriggerFor]="editMenu">Execute</button>
       <button mat-button [matMenuTriggerFor]="editMenu">Options</button>
 

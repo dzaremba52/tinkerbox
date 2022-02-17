@@ -9,11 +9,12 @@
  import {Side} from "./side" 
  import {UT} from '../utils'
 import { zip } from 'rxjs';
+import { ShowOnDirtyErrorStateMatcher } from '@angular/material/core';
  
  class WorkPlane  {
      scene : BABYLON.Scene;
      engine : Engine;
-
+     mesh: BABYLON.LinesMesh;
 
      constructor( engine: Engine, dim: number, size: number, scene: BABYLON.Scene) {
         this.engine = engine;
@@ -36,8 +37,13 @@ import { zip } from 'rxjs';
             x+=size;
           
         }
-        const lineSystem = BABYLON.MeshBuilder.CreateLineSystem("linesystem", {lines: mylines},scene)
+        this.mesh = BABYLON.MeshBuilder.CreateLineSystem("linesystem", {lines: mylines},scene)
      }
+
+     show(v: boolean) {
+         this.mesh.isVisible = v;
+     }
+
     }
 
 export {WorkPlane};

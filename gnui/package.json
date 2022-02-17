@@ -23,6 +23,7 @@
     "@angular/router": "~11.0.5",
     "babylonjs": "^4.2.0",
     "babylonjs-gui": "^4.2.0",
+    "file-saver": "^2.0.5",
     "rxjs": "~6.6.0",
     "tslib": "^2.0.0",
     "zone.js": "~0.10.2"

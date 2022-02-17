@@ -224,6 +224,9 @@ class Engine {
 
   }
 
+  showGrid(v : boolean) {
+    this.workPlane.show(v);
+  }
   rotateOnMove() {
     let div = 10;
     let dx = (this.startX - this.scene.pointerX)/div;

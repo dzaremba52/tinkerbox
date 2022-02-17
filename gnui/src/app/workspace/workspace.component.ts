@@ -88,6 +88,7 @@ export class WorkspaceComponent implements OnInit {
    );
  }
  completeUserSettings(user : User) {
+  this.k2engine.showGrid(user.showGrid) ;
   if (user.loadMachine) {
     this.machines.getMachine(user.machineName).subscribe(
       x => { 

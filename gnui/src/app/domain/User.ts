@@ -8,6 +8,7 @@ class User {
     loadFile : boolean;
     machineName: string;
     fileName: string;
+    showGrid: boolean;
     constructor() {
 
     }
@@ -24,6 +25,7 @@ class User {
         user.fileName = data['fileName'];
         user.loadMachine = data['loadMachine'];
         user.loadFile = data['loadFile'];
+        user.showGrid = data['showGrid'];
         return user;
     }
 }

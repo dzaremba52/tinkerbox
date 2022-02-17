@@ -19,15 +19,29 @@
     src="/assets/broken-link.png"
     />
    
-    <img  class="tb-button" (click)="deleteClick()"
+    <img  class="tb-button" (click)="deleteClick()" title="Delete object"
     width="16"
     alt="Angular Logo"
     src="/assets/delete.png"
     />
-    <img  class="tb-button" (click)="lockClick()"
+    <img  class="tb-button" (click)="lockClick()" title="Lock object in place"
     width="16"
     alt="Angular Logo"
     src="/assets/lock.png"
     />
-    
+    <img  id="xaxis" class="tb-button highlight" (click)="xaxis()" title="x axis"
+    width="16"
+    alt="Angular Logo"
+    src="/assets/x-cube.png"
+    />
+    <img  id="yaxis" class="tb-button nohighlight" (click)="yaxis()" title="y axis"
+    width="16"
+    alt="Angular Logo"
+    src="/assets/y-cube.png"
+    />
+    <img  id="zaxis" class="tb-button" (click)="zaxis()" title="z axis"
+    width="16"
+    alt="Angular Logo"
+    src="/assets/z-cube.png"
+    />
     </div>

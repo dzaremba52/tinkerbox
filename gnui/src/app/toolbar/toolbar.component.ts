@@ -7,6 +7,9 @@ import * as K2 from '../../k2';
   templateUrl: './toolbar.component.html',
   styleUrls: ['./toolbar.component.css']
 })
+/**
+ * Icons come from https://www.flaticon.com/
+ */
 export class ToolbarComponent implements OnInit {
 
   constructor(private connect : ConnectorService) { }
@@ -32,6 +35,16 @@ export class ToolbarComponent implements OnInit {
   deleteClick() : void {
     console.log("deleteClick")
     this.connect.engine.deleteSelected();
+  }
+
+  xaxis() {
+
+  }
+  yaxis() {
+
+  }
+  zaxis() {
+    
   }
 
 }

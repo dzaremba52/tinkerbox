@@ -19,7 +19,7 @@ export class LoadMachineComponent implements OnInit {
   ngOnInit(): void {
     this.populateNames();
   }
-  load() {
+  load() { 
     //this.connect.engine.newMachine(this.name);
 
   }

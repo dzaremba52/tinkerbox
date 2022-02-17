@@ -1,0 +1,13 @@
+<div>
+<mat-label>File Name</mat-label>       
+<input matInput type=text [(ngModel)]="fileName" placeholder="mach 2" > 
+</div>
+<div>
+  <mat-checkbox   [(ngModel)]="stl"  >Stl Format    </mat-checkbox>
+</div>
+
+<div mat-dialog-actions>
+ 
+    <button mat-button (click)="onClose()">Cancel</button>
+    <button mat-button (click)="onSave()">Save</button>
+  </div>

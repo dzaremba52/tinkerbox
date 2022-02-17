@@ -6,6 +6,7 @@
         "parts" : [
             {
                 "type":"METAL_BENT_ROD",
+                "id": "r.1",
                 "name":"left",
                 "position":{"x":0,"y":0,"z":0},
                 "euler":{"x":0,"y":0,"z":0},
@@ -15,6 +16,7 @@
             }
             ,{
                 "type":"METAL_BENT_ROD",
+                "id": "r.2",
                 "name":"left",
                 "position":{"x":0,"y":0,"z":10},
                 "euler":{"x":0,"y":0,"z":-1.57},

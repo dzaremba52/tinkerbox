@@ -1,7 +1,8 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import {ConnectorService} from '../../services/connector.service';
-import {Catalog, Part} from '../../domain/Part'
 import {LoaderName} from '../../domain/LoaderName'
+import {Catalog, Part} from '../../domain/Part'
+
 import { MenuItem } from 'primeng/api';
 import {PartCatalogService} from '../../services/part-catalog.service'
 import {LoaderService} from '../../services/loader.service'
@@ -10,7 +11,7 @@ import { MachineService } from 'src/app/services/machine.service';
 import { UserService } from 'src/app/services/user.service';
 import { UiStateService } from 'src/app/services/ui-state.service';
 import {User} from 'src/app/domain/User';
-
+    
 @Component({
   selector: 'app-ui-toolbar',
   templateUrl: './ui-toolbar.component.html',
