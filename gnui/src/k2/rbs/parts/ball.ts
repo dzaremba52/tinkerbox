@@ -1,7 +1,7 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../../basic/part';
-import {RU, Axis} from '../rbsutils'
-import {UT} from '../../utils'
+
+ 
 class RBSBall extends Part {
 
     default_image = "./assets/green.jpg"

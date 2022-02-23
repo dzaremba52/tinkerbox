@@ -13,11 +13,12 @@ import {MachineName} from '../../domain/MachineName'
 })
 export class PreferencesComponent implements OnInit {
   machineName: string;
-  fileName: string;
+  modelName: string;
   loadMachine: boolean;
-  loadFile: boolean;
+  loadModel: boolean;
   machines : MachineName [];
   showGrid: boolean;
+  showAxis: boolean;
   constructor(private connect : ConnectorService, 
       public dialogRef: MatDialogRef<PreferencesComponent>,
       @Inject(MAT_DIALOG_DATA) public data: User,
@@ -29,9 +30,10 @@ export class PreferencesComponent implements OnInit {
   ngOnInit(): void {
     this.machineName = this.data.machineName;
     this.loadMachine = this.data.loadMachine;
-    this.loadFile = this.data.loadFile;
-    this.fileName = this.data.fileName;
+    this.loadModel = this.data.loadModel;
+    this.modelName = this.data.modelName;
     this.showGrid = this.data.showGrid;
+    this.showAxis = this.data.showAxis;
     //this.populateNames();
   }
 
@@ -41,9 +43,10 @@ export class PreferencesComponent implements OnInit {
   onSave() {
     this.data.loadMachine = this.loadMachine;
     this.data.machineName = this.machineName;
-    this.data.fileName = this.fileName;
-    this.data.loadFile = this.loadFile;
+    this.data.modelName = this.modelName;
+    this.data.loadModel = this.loadModel;
     this.data.showGrid = this.showGrid;
+    this.data.showAxis = this.showAxis;
     this.users.updateUser(this.data);
     this.dialogRef.close();
   }

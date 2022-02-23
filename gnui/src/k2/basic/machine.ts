@@ -10,12 +10,14 @@ class Machine {
     parts: Map<string, Part> = new Map<string, Part>();
     graph: Graph = null;
     uids : Map<string, string> = new Map<string, string>();
-    uid: string;
-    constructor(name: string, uid: string) {
+    id: string;
+    type: string;
+    constructor(name: string, id: string, type: string) {
         console.log("new machine",name)
         this.name = name;
         this.graph = new Graph();
-        this.uid = uid;
+        this.id = id;
+        this.type = type;
     }
 
  
@@ -61,6 +63,7 @@ class Machine {
         }
     }
     getPart(id: string): Part {
+        console.log("getPart",id)
         let p = this.parts.get(id);
         return p;
     }
@@ -103,7 +106,7 @@ class Machine {
           parts.push(jp);
           // parts.push({'type':PartType[p.type], "name":p.name})
         })
-        let machine = { machineName: machineName, userId: user, uid: this.uid,parts: parts };
+        let machine = { machineName: machineName, userId: user, id: this.id, type: this.type, parts: parts };
         console.log(JSON.stringify(machine));
         //return JSON.stringify(machine);
         return machine;

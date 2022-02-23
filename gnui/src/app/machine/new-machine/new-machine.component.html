@@ -1,17 +1,20 @@
 <h1 mat-dialog-title>New Machine</h1>
 <div mat-dialog-content>
-<mat-form-field>
+ 
     
-        <mat-label>Name</mat-label>       
-        <input matInput type=text [(ngModel)]="name" placeholder="MyMachine" > 
-    </mat-form-field>
+  <mat-form-field>   
+    <mat-label>Name</mat-label>       
+    <input matInput type=text [(ngModel)]="name" placeholder="MyMach" > 
+</mat-form-field>
+<mat-form-field>
+    <mat-label>ID</mat-label>       
+    <input matInput type=text [(ngModel)]="id" > 
+</mat-form-field>
+<mat-form-field>
+<mat-label>Type</mat-label>       
+<input matInput type=text [(ngModel)]="type" placeholder="RBS" > 
+</mat-form-field>
 
-   
-
-
-  <div> 
-
-  </div>
 </div>
 
 <div mat-dialog-actions>

@@ -1,13 +1,12 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../../basic/part';
-import {RU, Axis} from '../rbsutils'
-import {UT} from '../../utils'
-import {RBSPart} from './rbspart'
-import {Segment} from '../segments/segment'
+import {RU} from '../rbsutils'
+import {UT, Axis} from '../../utils'
+import {Segment} from '../../animation/segment'
 import {BumpsSegment} from '../segments/bumpssegment'
  
 
-class RBSBumps extends RBSPart { 
+class RBSBumps extends Part { 
 
   endPoints: BABYLON.Mesh [] = [];
   /**

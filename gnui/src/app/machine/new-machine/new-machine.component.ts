@@ -11,6 +11,8 @@ import {MachineName} from '../../domain/MachineName'
 export class NewMachineComponent implements OnInit {
   name: string;
   names: MachineName[];
+  type: string = "RBS";
+  id: string;
   constructor(private connect : ConnectorService, 
     public dialogRef: MatDialogRef<NewMachineComponent>,
     private machine: MachineService) { 
@@ -20,10 +22,11 @@ export class NewMachineComponent implements OnInit {
   ngOnInit(): void {
     this.connect.newMachine = this;
     this.populateNames();
+    //this.uid = this.getNextUID();
   }
 
   create() {
-    this.connect.engine.newMachine(this.name, this.getNextUID());
+    this.connect.engine.newMachine(this.name, this.id, this.type);
     this.dialogRef.close();
   }
 
@@ -48,7 +51,7 @@ export class NewMachineComponent implements OnInit {
      });
    },
    e => console.log('error',e),
-   () => console.log('complete')
+   () => this.id=this.getNextUID()
  );
  }
 }

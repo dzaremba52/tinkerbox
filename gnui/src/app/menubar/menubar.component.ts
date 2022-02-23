@@ -64,6 +64,12 @@ export class MenubarComponent implements OnInit {
   hideGrid() {
     this.connect.engine.showGrid(false);
   }
+  showAxis() {
+    this.connect.engine.showAxis(25)
+  }
+  hideAxis() {
+    this.connect.engine.showAxis(0);
+  }
 
   openFile() {
     const dialogConfig = new MatDialogConfig();

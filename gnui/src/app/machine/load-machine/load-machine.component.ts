@@ -56,7 +56,7 @@ export class LoadMachineComponent implements OnInit {
       x => { 
         console.log('getMachine',x);
  
-          this.connect.engine.newMachine(this.selected.name,"1");
+          this.connect.engine.newMachine(this.selected.name,"1","RBS");
         
          this.connect.engine.loadMachineFromJSON(x);   
 

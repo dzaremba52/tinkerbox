@@ -1,13 +1,11 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../../basic/part';
-import {RU, Axis} from '../rbsutils'
-import {UT} from '../../utils'
-import {RBSPart} from './rbspart'
+import {RU} from '../rbsutils'
+import {UT, Axis} from '../../utils'
 import {StraightSegment} from '../segments/straightsegment'
-import {Segment} from '../segments/segment'
+import {Segment} from '../../animation/segment'
 
-
-class RBSStraight extends RBSPart {
+class RBSStraight extends Part {
 
     endPoints: BABYLON.Mesh [] = [];
 
@@ -33,7 +31,7 @@ class RBSStraight extends RBSPart {
         let x = -len/2+0.2;
         let xdelta = 1.9;
         while (x <= (len/2)) {
-            let spacer = RU.create_curved_rod(Axis.XY, 1.25/2, diameter, 180, scene)
+            let spacer = RU.create_curved_rod(Axis.X, 1.25/2, diameter, 180, scene)
             spacer.rotation.y = UT.ToRad(90)
             spacer.rotation.z = UT.ToRad(90)     
             spacer.position.x = x;  

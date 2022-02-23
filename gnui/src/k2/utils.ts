@@ -1,4 +1,7 @@
 import {Vector3} from 'babylonjs';
+enum Axis {
+    X, Y, Z
+}
 class UT {
 
     static PI180 = Math.PI/180;
@@ -35,4 +38,4 @@ class UT {
         return {'name' : name, 'index' : index};
     }
 }
-export {UT}
+export {UT, Axis}

@@ -1,4 +1,4 @@
-import {Segment} from './segment'
+import {Segment} from '../../animation/segment'
 import {UT} from '../../utils'
 import {Vector3} from 'babylonjs';
 

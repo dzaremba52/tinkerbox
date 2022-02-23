@@ -1,12 +1,11 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../../basic/part';
-import {RU, Axis} from '../rbsutils'
-import {UT} from '../../utils'
-import {RBSPart} from './rbspart'
+import {RU} from '../rbsutils'
+import {UT, Axis} from '../../utils'
 import {SpiralSegment} from '../segments/spiralsegment'
-import {Segment} from '../segments/segment'
+import {Segment} from '../../animation/segment'
 
-class RBSSpiral extends RBSPart {
+class RBSSpiral extends Part {
     endPoints: BABYLON.Mesh [] = [];
     constructor(id: string, n : string, radius: number, degrees: number, diameter : number, width : number, dy: number, dr : number, scene : BABYLON.Scene) {
         super(id,n, PartType.RBS_SPIRAL);
@@ -23,12 +22,12 @@ class RBSSpiral extends RBSPart {
 
         let w2 = width/2;
         let endPoint = new BABYLON.Vector3;
-        let rod = RU.create_spiral_rod(Axis.XZ, radius+w2, diameter, degrees,  dy, dr, scene, endPoint);
+        let rod = RU.create_spiral_rod(Axis.X, radius+w2, diameter, degrees,  dy, dr, scene, endPoint);
         //rod.rotation = new BABYLON.Vector3(1.5707,0,0);
         //rod.position.z = width/2;
         this.mesh.addChild(rod)
 
-        rod = RU.create_spiral_rod(Axis.XZ, radius-w2, diameter, degrees,dy, dr ,  scene, endPoint);
+        rod = RU.create_spiral_rod(Axis.X, radius-w2, diameter, degrees,dy, dr ,  scene, endPoint);
         //rod.rotation = new BABYLON.Vector3(1.5707,0,0);
         //rod.position.z = -width/2;
         this.mesh.addChild(rod);

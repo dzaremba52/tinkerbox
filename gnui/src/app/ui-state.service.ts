@@ -8,6 +8,7 @@ export class UiStateService {
   userId: string;
   machineName : string;
   user: User;
+  axis : string = "Y";
   constructor( private users : UserService, ) { 
     this.userId = 'daz';
     this.machineName = 'default';

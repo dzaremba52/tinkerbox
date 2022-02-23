@@ -5,10 +5,11 @@ class User {
     roles: string;
     created : string;
     loadMachine : boolean;
-    loadFile : boolean;
+    loadModel : boolean;
     machineName: string;
-    fileName: string;
+    modelName: string;
     showGrid: boolean;
+    showAxis: boolean;
     constructor() {
 
     }
@@ -22,10 +23,11 @@ class User {
         user.userId = data['userId'];
         user.created = data['created'];
         user.machineName = data['machineName'];
-        user.fileName = data['fileName'];
+        user.modelName = data['modelName'];
         user.loadMachine = data['loadMachine'];
-        user.loadFile = data['loadFile'];
+        user.loadModel = data['loadModel'];
         user.showGrid = data['showGrid'];
+        user.showAxis = data['showAxis'];
         return user;
     }
 }

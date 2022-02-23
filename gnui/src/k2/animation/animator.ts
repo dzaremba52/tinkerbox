@@ -2,12 +2,12 @@
 import { Actor } from './actor'
 import * as BABYLON from 'babylonjs';
 import { Path } from './path'
-import { Node } from '../../datastruct/node';
-import { Segment } from '../segments/segment';
-import { Machine } from '../../basic/machine';
+import { Node } from '../datastruct/node';
+import { Segment } from './segment';
+import { Machine } from '../basic/machine';
 import { Graph } from 'src/k2/datastruct/graph';
-import { RBSPart } from '../parts/rbspart'
 import { Part } from 'src/k2/basic/part';
+
 enum AnimationState {
     STARTING,
     RUNNING,
@@ -20,11 +20,11 @@ class Animator {
     state: AnimationState;
     segment: Segment = null;
     machine: Machine;
-    startAt: RBSPart;
+    startAt: Part;
     speed: number;
     atEnd: boolean = false;
-    part : RBSPart;
-    constructor(name: string, machine: Machine, model: Actor, startAt: RBSPart) {
+    part : Part;
+    constructor(name: string, machine: Machine, model: Actor, startAt: Part) {
         this.name = name;
         this.machine = machine;
         this.model = model;
@@ -55,7 +55,8 @@ class Animator {
         this.part = this.startAt;
         this.segment = this.startAt.getSegment()
         let pos = this.segment.getStartPosition();
-        this.model.moveTo(pos);
+        console.log("start",this.model, this.model.part)
+        this.model.part.setPosition(pos);
         console.log("..... speed :",this.speed)
     }
     step() {
@@ -63,14 +64,14 @@ class Animator {
             if (!this.segment.atEnd()) {
                 //console.log('Animator ',this.name,"step",this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed))
                 this.speed = this.segment.computeSpeed(this.speed);
-                this.model.moveTo(this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed));
+                this.model.part.setPosition(this.segment.getNextPosition(this.model.part.getPosition(), this.speed));
                 let r = this.segment.amtToRotate(this.speed);
-                this.model.rotate(r)
+                this.model.part.rotate(r)
             } else {
-                console.log('atEnd',this.model.position)
+                //console.log('atEnd',this.model.position)
                 if (this.part.children.length > 0) {
                     console.log('hasNext');
-                    this.part = this.part.children[0] as RBSPart;
+                    this.part = this.part.children[0] as Part;
                     this.segment = this.part.getSegment();
                     this.segment.reset();
                     console.log("..... speed :",this.speed)

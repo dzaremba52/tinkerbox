@@ -1,4 +1,5 @@
 import * as BABYLON from 'babylonjs';
+import {Segment} from '../animation/segment'
 /**
  * Green River Software
  * don
@@ -23,7 +24,9 @@ class Part {
     this.id = id;
     this.dimension = [0,0,0,0,0,0];
   }
-
+  getSegment() : Segment{
+    return null;
+  }
   onSelectStart() {
    console.log(this.name, 'onSelectStart');
    this.mesh.showBoundingBox = true;
@@ -63,6 +66,14 @@ class Part {
     console.log("setRotation: ",v);
     this.rotation = v;
     this.mesh.rotation = v;
+  }
+
+  rotate(r: Number) {
+
+  }
+
+  getPosition() : BABYLON.Vector3 {
+    return this.rotation;
   }
 }
 

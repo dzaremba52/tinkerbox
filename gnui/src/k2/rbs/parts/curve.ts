@@ -1,12 +1,11 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../../basic/part';
-import {RU, Axis} from '../rbsutils'
-import {UT} from '../../utils'
-import {RBSPart} from './rbspart'
+import {RU} from '../rbsutils'
+import {UT, Axis} from '../../utils'
 import {CurveSegment} from '../segments/curvesegment'
-import {Segment} from '../segments/segment'
+import {Segment} from '../../animation/segment'
 
-class RBSCurve extends RBSPart {
+class RBSCurve extends Part {
     endPoints: BABYLON.Mesh [] = [];
     constructor(id: string, n : string, radius: number, degrees: number, diameter : number, width : number, scene : BABYLON.Scene) {
         super(id,n, PartType.RBS_CURVE);
@@ -20,12 +19,12 @@ class RBSCurve extends RBSPart {
         this.mesh.rotation.x = UT.ToRad(180)
 
         let w2 = width/2;
-        let rod = RU.create_curved_rod(Axis.XZ, radius+w2, diameter, degrees,   scene);
+        let rod = RU.create_curved_rod(Axis.X, radius+w2, diameter, degrees,   scene);
         //rod.rotation = new BABYLON.Vector3(0,0,1.5707);
         //rod.position.z = width/2;
         this.mesh.addChild(rod)
 
-        rod = RU.create_curved_rod(Axis.XZ, radius-w2, diameter, degrees,   scene);
+        rod = RU.create_curved_rod(Axis.X, radius-w2, diameter, degrees,   scene);
         //rod.rotation = new BABYLON.Vector3(0,0,1.5707);
         //rod.position.z = -width/2;
         this.mesh.addChild(rod)

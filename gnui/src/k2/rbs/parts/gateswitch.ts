@@ -1,10 +1,9 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../../basic/part';
-import {RU, Axis} from '../rbsutils'
+import {RU} from '../rbsutils'
 import {UT} from '../../utils'
-import {RBSPart} from './rbspart'
 import {RBSSwitch} from './switch'
-import {Segment} from '../segments/segment'
+import {Segment} from '../../animation/segment'
 
 class RBSGateSwitch extends RBSSwitch {
 

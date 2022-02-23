@@ -9,15 +9,19 @@ import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
 import { PartFactory } from './part.factory';
 import { CreateSTL } from './STLExport';
 import { Track } from './track/track';
-import { RBSEngine } from './rbs/engine/engine'
-import { Actor } from './rbs/engine/actor'
-import { Animator } from './rbs/engine/animator'
-import { RBSPart } from './rbs/parts/rbspart'
+import {Actor} from './animation/actor';
+import { Animator } from './animation/animator';
+import { AnimationEngine } from './animation/engine';
 import {Machine} from './basic/machine';
 import {UT} from './utils'
 
 
-
+enum EngineState {
+  STARTING,
+  IDLE,
+  RUNNING,
+  STOPPED
+}
 /**
  * Green River Software
  * don
@@ -33,30 +37,37 @@ class Engine {
   selected: Part = null;
   lastSelected : Part = null;
   planeRotation: BABYLON.PlaneRotationGizmo;
-  static rbsEngine: RBSEngine = null;
+  animationEngine: AnimationEngine;
   machine : Machine;
   k2camera : Camera;
   workPlane : WorkPlane;
   camera : BABYLON.Camera;
   startX : number = 0;
   startY : number = 0;
+  startZ : number = 0;
   shiftKey: boolean = false;
+  axis : string = "Y";
+  state : EngineState = EngineState.IDLE;
   public static getInstance(canvas): Engine {
     if (Engine.instance == null) {
       Engine.instance = new Engine(canvas);
-      this.rbsEngine = RBSEngine.getInstance();
     }
     return Engine.instance;
   }
   private constructor(canvas) {//: HTMLCanvasElement) {
-    this.canvas = canvas;
-    this.machine = new Machine("default","0");
+    this.canvas = canvas
+    this.machine = new Machine("default","0","ANY");
     this.engine = new BABYLON.Engine(this.canvas, true);
-
+    
     // tslint:disable-next-line:prefer-const
     const theScene = this.createScene();
     this.scene = theScene;
  
+    this.scene.registerBeforeRender(function () {
+      AnimationEngine.getInstance().tick();
+       
+    });
+  
    // const theCameraControl = new CameraControl(this, this.k2camera);
    // this.cameraControl = theCameraControl;
     this.workPlane = new WorkPlane(this, 10,1,this.scene);
@@ -86,17 +97,14 @@ class Engine {
     */
     // tslint:disable-next-line:only-arrow-functions
     this.engine.runRenderLoop(function () {
-      // this.animate();
+      //this.animate();
       theScene.render();
+     // this.animate();
    //   theCameraControl.getScene().render();
     });
   }
 
-  animate() {
-    if (Engine.rbsEngine != null) {
-      Engine.rbsEngine.step(false);
-    }
-  }
+ 
 
   setSelected(p: Part) {
     if (this.selected != null) {
@@ -134,9 +142,24 @@ class Engine {
 
           case BABYLON.PointerEventTypes.POINTERDOWN:
               console.log("POINTER DOWN "+scene.pointerX+","+scene.pointerY);
-              this.startX = scene.pointerX;
-              this.startY = scene.pointerY;
-              //console.log(pointerInfo.pickInfo);
+              switch (this.axis) {
+                  case ("X") :
+                    this.startY = scene.pointerX;
+                    this.startZ = scene.pointerY;
+                    this.startX = 0;
+                    break;
+                  case ("Y") :
+                    this.startX = scene.pointerX;
+                    this.startZ = scene.pointerY;
+                    this.startY = 0;
+                    break;
+                  case ("Z") :
+                    this.startX = scene.pointerX;
+                    this.startY = scene.pointerY;
+                    this.startZ = 0;
+                    break;
+                }
+               //console.log(pointerInfo.pickInfo);
               if (pointerInfo.pickInfo.hit == true) {
                 let id = pointerInfo.pickInfo.pickedMesh.id;
                 console.log("picked id ="+id+" mesh="+pointerInfo.pickInfo.pickedMesh)  
@@ -213,17 +236,40 @@ class Engine {
     }
   }
   translateOnMove() {
+    let dx = 0;
+    let dy = 0;
+    let dz = 0;
     let div = 10;
-    let dx = (this.startX - this.scene.pointerX)/div;
-    let dy = -1*(this.startY - this.scene.pointerY)/div;
-    this.startX  = this.scene.pointerX;
-    this.startY = this.scene.pointerY;
+    console.log(this.scene.pointerX, this.scene.pointerY)
+    switch (this.axis) {
+      case "X" :
+        dy = (this.startY - this.scene.pointerX)/div;
+        dz = -1*(this.startZ - this.scene.pointerY)/div; 
+        this.startY  = this.scene.pointerX;
+        this.startZ = this.scene.pointerY;
+       break;
+      case "Y" :
+        dx = (this.startX - this.scene.pointerX)/div;
+        dz = -1*(this.startZ - this.scene.pointerY)/div; 
+        this.startX  = this.scene.pointerX;
+        this.startZ = this.scene.pointerY;
+        break;
+      case "Z" :
+        dx = (this.startX - this.scene.pointerX)/div;
+        dy = -1*(this.startY - this.scene.pointerY)/div; 
+        this.startX  = this.scene.pointerX;
+        this.startY = this.scene.pointerY;
+        break;
+    }
+console.log(dx,dy,dz);
     let p = this.selected.mesh.position;
-    let v = new BABYLON.Vector3(p.x+dx,p.y,p.z+dy);
+    let v = new BABYLON.Vector3(p.x+dx,p.y+dy,p.z+dz);
     this.selected.setPosition(v);
 
   }
-
+  showDefaultAxis() {
+    this.showAxis(25);
+  }
   showGrid(v : boolean) {
     this.workPlane.show(v);
   }
@@ -329,9 +375,9 @@ class Engine {
   getScene() : BABYLON.Scene{
     return this.scene;
   }
-  newMachine(name: string, uid: string) {
+  newMachine(name: string, uid: string, type: string) {
     this.machine.dispose();
-    this.machine = new Machine(name, uid);
+    this.machine = new Machine(name, uid, type);
   }
 
   getMachineJSON(user: String, machineName: String): Object {
@@ -363,7 +409,8 @@ class Engine {
     let mtype = data['type']
     let uid = data['uid']
     //this.machine.dispose();
-    this.machine = new Machine(mname, uid);
+    console.log(mname,mtype,uid)
+    this.machine = new Machine(mname, uid, mtype);
 
     if (parts != null) {
       console.log("num parts", parts.length);
@@ -441,12 +488,18 @@ class Engine {
       console.log('animators', animators.length);
       animators.forEach((a) => {
         if (!a.hasOwnProperty("REM")) {
-          console.log(a, a['model']);
-          let p = this.machine.getPart(mname + "." + a['model']);
+          console.log("Animator",a, a['model'], a['startAt']);
+          //let p = this.machine.getPart(mname + "." + a['model']);
+          let p = this.machine.getPart(a['model']);
           let movable = new Actor(p);
-          let startAt = this.machine.getPart(mname+"."+a['startAt']) as RBSPart;
+          console.log("creating actor")
+          console.log(movable)
+          console.log(movable.part)
+          //let startAt = this.machine.getPart(mname+"."+a['startAt']) as Part;
+          let startAt = this.machine.getPart(a['startAt']) as   Part;
+          console.log(startAt)
           let animator = new Animator(a["name"], this.machine, movable, startAt);
-          Engine.rbsEngine.addAnimator(animator);
+          AnimationEngine.getInstance().addAnimator(animator);
           console.log(p)
         }
       })
@@ -529,4 +582,4 @@ class Engine {
 
 }
 
-export { Engine };
+export { Engine, EngineState };

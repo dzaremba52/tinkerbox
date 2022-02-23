@@ -89,12 +89,15 @@ export class WorkspaceComponent implements OnInit {
  }
  completeUserSettings(user : User) {
   this.k2engine.showGrid(user.showGrid) ;
+  if (user.showAxis) {
+    this.k2engine.showDefaultAxis();
+  }
   if (user.loadMachine) {
     this.machines.getMachine(user.machineName).subscribe(
       x => { 
         console.log('getMachine',x);
  
-          this.k2engine.newMachine(user.machineName,"1");
+          this.k2engine.newMachine(user.machineName,"1","RBS");
         
          this.k2engine.loadMachineFromJSON(x);   
 

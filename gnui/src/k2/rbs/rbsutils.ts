@@ -1,5 +1,6 @@
 import * as BABYLON from 'babylonjs';
-import {UT} from '../utils'
+import {UT,Axis} from '../utils'
+
 /**
  * Green River Software
  * don
@@ -78,15 +79,15 @@ class RU {
             x = 0;
             y = 0;
             z = 0;
-            if (axis == Axis.XY) {
+            if (axis == Axis.X) {
                 x = Math.sin(UT.ToRad(angle)) * radius;
                 y = Math.cos(UT.ToRad(angle)) * radius;
-            } else if (axis == Axis.XZ) {
+            } else if (axis == Axis.Y) {
                 x = Math.sin(UT.ToRad(angle)) * (radius-rin);
                 z = Math.cos(UT.ToRad(angle)) * (radius-rin);
                 y = 1 * down;
                 //console.log('x',x,'y',y,'z',z, "rin",rin,"down",down)
-            } else if (axis == Axis.YZ) {
+            } else if (axis == Axis.Z) {
                 y = Math.sin(UT.ToRad(angle)) * radius;
                 z = Math.cos(UT.ToRad(angle)) * radius;
             }
@@ -117,13 +118,13 @@ class RU {
         var path = [];
         while (angle < degrees) {
             let x,y,z = 0
-            if (axis == Axis.XY) {
+            if (axis == Axis.X) {
                 x = Math.sin(UT.ToRad(angle)) * radius;
                 y = Math.cos(UT.ToRad(angle)) * radius;
-            } else if (axis == Axis.XZ) {
+            } else if (axis == Axis.Y) {
                 x = Math.sin(UT.ToRad(angle)) * radius;
                 z = Math.cos(UT.ToRad(angle)) * radius;
-            } else if (axis == Axis.YZ) {
+            } else if (axis == Axis.Z) {
                 y = Math.sin(UT.ToRad(angle)) * radius;
                 z = Math.cos(UT.ToRad(angle)) * radius;
 
@@ -181,7 +182,5 @@ class RU {
     
     }
 }
-enum Axis {
-    XY, XZ, YZ
-}
-export {RU, Axis}
+
+export {RU}
