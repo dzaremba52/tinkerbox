@@ -79,12 +79,12 @@ var updateUser = function(req,res) {
         Key:{
             "userId": user
         },
-        UpdateExpression: "set machineName = :mn, loadMachine = :lm, modelName = :fn, loadModel=:lf, showAxis=:sa, showGrid = :sg",
+        UpdateExpression: "set machineName = :mn, loadMachine = :lm, modelName = :mon, loadModel=:lmo, showAxis=:sa, showGrid = :sg",
         ExpressionAttributeValues:{
             ":mn":req.body.machineName,
             ":lm":req.body.loadMachine,
-            ":fn":req.body.modelName,
-            ":lf":req.body.loadModel,
+            ":mon":req.body.modelName,
+            ":lmo":req.body.loadModel,
             ":sg":req.body.showGrid,
             ":sa":req.body.showAxis
         },
