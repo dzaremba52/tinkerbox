@@ -19,12 +19,28 @@
 <div>
     <mat-checkbox *ngIf="!loadMachine" [(ngModel)]="loadModel"  >Load model on startup    </mat-checkbox>
 </div>
- 
+<mat-form-field *ngIf="loadModel" appearance="fill">
+  <mat-label>Directories</mat-label>
+  <select matNativeControl [(value)]="selected" (change)="onChange($event)">
+      <option *ngFor="let item of directories"  >
+          {{ item}}
+       </option>
+      </select>
+  </mat-form-field>
+<div mat-dialog-actions>
+  <mat-action-list >
+      <mat-list-item *ngFor="let name of filtered">
+
+        <h3 matLine (mouseup)="selectedMachine(name)"> {{name}} </h3>
+      </mat-list-item>
+    </mat-action-list>
+</div>
+<!--
 <mat-form-field *ngIf="loadModel"  > 
         <mat-label>Model Name</mat-label>       
         <input matInput type=text [(ngModel)]="modelName" placeholder="mach 2" > 
 </mat-form-field>
- 
+-->
  
    
 

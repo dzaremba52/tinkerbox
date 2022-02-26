@@ -5,18 +5,17 @@ import {Joint} from './joint';
 import {KatoNTurnout} from './kato/katoNturnout';
 import { KU } from './kato/katoutil';
 import { UT} from '../utils';
+import {Joiner} from '../connect/joiner'
 
-class TrackJoiner {  
-    id : string;
+class TrackJoiner extends Joiner{  
     track : Track;
-    index : number;
     constructor(track : Track, index : number) {
+        super(track, index);
         this.track = track;
-        this.index = index;
     }
 
     joinWith(j: TrackJoiner) {
-        console.log('Joining ', this.track.name, this.track.grade,'with', j.track.name, j.track.grade);
+        console.log('Joining ', this.track.id, this.track.grade,'with', j.track.id, j.track.grade);
         if (this.track.isTurnout && j.track.isStraight) {
             return this.joinTurnoutStraight(j)
         } else if (this.track.isTurnout && !j.track.isStraight) {

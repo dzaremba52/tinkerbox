@@ -380,6 +380,13 @@ console.log(dx,dy,dz);
     this.machine = new Machine(name, uid, type);
   }
 
+  removeMachine() {
+    //this.machine.dispose();
+    for (let i = 0; i < this.scene.meshes.length; i++) {
+      this.scene.meshes[i].dispose();
+    }
+  }
+
   getMachineJSON(user: String, machineName: String): Object {
     let parts = [];
     this.machine.getParts().forEach((p) => {
@@ -387,6 +394,7 @@ console.log(dx,dy,dz);
       let jp = {};
       jp['type'] = PartType[p.type];
       jp['name'] = p.name;
+      jp['id'] = p.id;
       jp['position'] = p.mesh.position;
       jp['euler'] = p.mesh.rotation;
       jp['rotation'] = p.mesh.rotationQuaternion;
@@ -419,10 +427,6 @@ console.log(dx,dy,dz);
         if (!p.hasOwnProperty('REM')) {
           let part = PartFactory.createPartFromObject(p, this.scene);
           if (part != null) {
-            if (!part.name.includes(mname)) {
-              part.name = mname + '.' + part.name
-            }
-            console.log(part.name)
             this.machine.addPart(part);
           }
         }

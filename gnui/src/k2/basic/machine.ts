@@ -8,8 +8,8 @@ class Machine {
 
     name: string;
     parts: Map<string, Part> = new Map<string, Part>();
-    graph: Graph = null;
     uids : Map<string, string> = new Map<string, string>();
+    graph: Graph = null;
     id: string;
     type: string;
     constructor(name: string, id: string, type: string) {
@@ -22,38 +22,13 @@ class Machine {
 
  
     addPart(part: Part) {
-        console.log("addPart",part.id, part.name);
+        //console.log("addPart",part.id, part.name);
         this.parts.set(part.id, part);
         this.updateUids(part);
         this.graph.appendNode(new Node(part), 0);
     }
 
-    getNextUid(id: string) : string {
- 
-        let index = id.indexOf(".");
-        let major = index > 0 ? id.substring(0,index): id;
-        let n = this.uids.get(major);
-        console.log("getNextUid id:"+id+" n:"+n);
-        if (n == null) {; 
-            return major+".1";
-        } else {
-            return major+"."+((Number.parseInt(n)+1).toString());         
-        }
-    }
-    updateUids(part: Part) {
 
-        let index = part.id != null ? part.id.indexOf(".") : 0;
-        let major = part.id != null ? part.id.substring(0,index) : "1" ;
-        let minor = part.id != null ? part.id.substring(index+1) : "1";
-        console.log("updateUids",part.id, major,minor);
-
-        let n = this.uids.get(major);
-        if (n == null) {
-            this.uids.set(major, "1");
-        } else {
-            this.uids.set(major, minor);
-        }
-    }
     deletePart(id : string) {
         let p : Part = this.getPart(id);
         if (p != null) {
@@ -63,7 +38,7 @@ class Machine {
         }
     }
     getPart(id: string): Part {
-        console.log("getPart",id)
+        //console.log("getPart",id)
         let p = this.parts.get(id);
         return p;
     }
@@ -91,7 +66,7 @@ class Machine {
     getMachineJSON(user: String, machineName: String): Object {
         let parts = [];
         this.getParts().forEach((p) => {
-         console.log("part ", p);
+         //console.log("part ", p);
           let jp = {};
           jp['type'] = PartType[p.type];
           jp['name'] = p.name;
@@ -111,6 +86,38 @@ class Machine {
         //return JSON.stringify(machine);
         return machine;
       }
+
+      getNextId() : string {
+          let i : number = this.parts.size;
+          return (i+1).toString();
+
+      }
+      getNextUid(id: string) : string {
+ 
+        let index = id.indexOf(".");
+        let major = index > 0 ? id.substring(0,index): id;
+        let n = this.uids.get(major);
+        console.log("getNextUid id:"+id+" n:"+n);
+        if (n == null) {; 
+            return major+".1";
+        } else {
+            return major+"."+((Number.parseInt(n)+1).toString());         
+        }
+    }
+    updateUids(part: Part) {
+
+        let index = part.id != null ? part.id.indexOf(".") : 0;
+        let major = part.id != null ? part.id.substring(0,index) : "1" ;
+        let minor = part.id != null ? part.id.substring(index+1) : "1";
+        console.log("updateUids",part.id, major,minor);
+
+        let n = this.uids.get(major);
+        if (n == null) {
+            this.uids.set(major, "1");
+        } else {
+            this.uids.set(major, minor);
+        }
+    }
 }
 
 export { Machine };

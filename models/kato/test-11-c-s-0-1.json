@@ -1,0 +1,21 @@
+{"machineName":"c-s-0-1","userId":"dzaremba",
+    "parts":[
+        {"type":"KATONCURVE","name":"c1","position":{"x":0,"y":0,"z":0},
+            "euler":{"x":0,"y":0.0,"z":0},"rotation":null,"dimension":[24.8,30,0],
+            "color":{"r":0.8274509803921568,"g":0.8274509803921568,"b":0.8274509803921568}},
+        {"type":"KATONSTRAIGHT","name":"s1","position":{"x":0,"y":0,"z":0},"euler":{"x":0,"y":0.0,"z":0},
+            "rotation":null,"dimension":[0.54,2,24.8],
+            "color":{"r":0.8274509803921568,"g":0.8274509803921568,"b":0.8274509803921568}},
+        {"type":"KATONCURVE","name":"c2","position":{"x":-10,"y":0,"z":-10},
+            "euler":{"x":0,"y":0.0,"z":0},"rotation":null,"dimension":[24.8,40,0],
+            "color":{"r":0.8274509803921568,"g":0.8274509803921568,"b":0.8274509803921568}},
+        {"type":"KATONSTRAIGHT","name":"s2","position":{"x":0,"y":0,"z":0},"euler":{"x":0,"y":0.0,"z":0},
+            "rotation":null,"dimension":[0.54,2,24.8],
+            "color":{"r":0.8274509803921568,"g":0.8274509803921568,"b":0.8274509803921568}}
+
+    ],
+     "connections" : [ 
+         {"connect": ["c1.0","s1.1","c2.0","s2.1" ]}
+
+       ]
+}

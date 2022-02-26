@@ -31,9 +31,9 @@ class UT {
     static getNameAndIndex(machineName : string, token : string) {
         let s = token.split('.');
         let name = s[0];
-        if (!name.includes(machineName)) {
-            name = machineName + '.' + name;
-        }
+        //if (!name.includes(machineName)) {
+         //   name = machineName + '.' + name;
+        //}
         let index = parseInt(s[1]);
         return {'name' : name, 'index' : index};
     }

@@ -108,8 +108,8 @@ export class WorkspaceComponent implements OnInit {
     );
   }
 
-   if (user.loadFile) {
-    let sub = this.machines.downloadMachine(user.fileName).subscribe(
+   if (user.loadModel) {
+    let sub = this.machines.downloadMachine(user.modelName).subscribe(
       x => {
         //console.log('next', x);
         let machine = x['machine'];

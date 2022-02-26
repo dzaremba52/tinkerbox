@@ -10,7 +10,7 @@ import {LoaderName} from '../../domain/LoaderName'
   selector: 'app-loaders',
   templateUrl: './loaders.component.html',
   styleUrls: ['./loaders.component.css']
-})
+})  
 export class LoadersComponent implements OnInit {
   directories: string [] = [];
   children: string[][] = [];
