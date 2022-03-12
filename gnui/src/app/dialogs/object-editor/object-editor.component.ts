@@ -34,9 +34,9 @@ export class ObjectEditorComponent implements OnInit {
     this.data.position = U.convertToNumberArray(this.position);
     this.data.rotation = U.convertToNumberArray(this.rotation);
     this.data.dimension = U.convertToNumberArray(this.dimension);
-    console.log("data.id",this.data.id);
+    /*console.log("data.id",this.data.id); */
     this.data.id = this.connect.engine.machine.getNextId();
-    console.log("uid = ",this.data.id);
+    // console.log("uid = ",this.data.id);
     const k2part : K2.Part = PartFactory.createPart(this.data, this.connect.engine.scene);
     this.connect.engine.machine.addPart(k2part);
     if (!this.another) {

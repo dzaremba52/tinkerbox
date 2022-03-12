@@ -1,6 +1,7 @@
 import {Part, PartType} from '../basic/part';
 import * as BABYLON from 'babylonjs';
 import {ColumnConnect} from './columnconnect';
+import {UT} from '../utils'
 /**
  * Green River Software
  * don
@@ -8,10 +9,15 @@ import {ColumnConnect} from './columnconnect';
  */
 class Beam extends Part {
   points: ColumnConnect[] = [];
-  constructor(id: string, n: string,  color: BABYLON.Color3, scene: BABYLON.Scene, width : number = 2.7) {
+  constructor(id: string, n: string,  color: string,  scene: BABYLON.Scene, width : number = 2.7) {
     super(id,n, PartType.BEAM);
     this.dimension[0] = width;
-    this.color = color;
+
+    var scolor = color;
+    if (scolor == null) {
+      scolor = 'ff0000'
+    }
+    this.color = UT.getColorFromHex(scolor)
     const w = width;
     const d = 0.24;
     const h = 0.25;
@@ -21,9 +27,9 @@ class Beam extends Part {
     const box = BABYLON.MeshBuilder.CreateBox(n, {height: h, width: w, depth: d});
     const material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
-    material.specularColor = color;
-    material.ambientColor = color;
-    material.diffuseColor = color;
+    material.specularColor = this.color;
+    material.ambientColor = this.color;
+    material.diffuseColor = this.color;
     box.material = material;
 
     const rbox = BABYLON.MeshBuilder.CreateBox(id, {height: rh, width: w + 0.2, depth: rd});
@@ -39,7 +45,7 @@ class Beam extends Part {
 
     scene.removeMesh(rbox);
     scene.removeMesh(box);
-    this.mesh = finalCSG.toMesh('cc', material, scene, true);
+    this.mesh = finalCSG.toMesh(id, material, scene, true);
     this.mesh.metadata = this;
 
    // this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3((w / 2) + 0.1 , (h / 2) - 0.12, 0)));

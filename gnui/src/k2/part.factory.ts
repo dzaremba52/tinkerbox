@@ -6,12 +6,12 @@ class PartFactory {
 
     static createPart(part : Part, scene : BABYLON.Scene) : K2.Part {
         let k2part : K2.Part = null;
-        const color = this.getColorFromHex(part.color);
-        console.log('partType ',part.type,part.id);
+        //const color = this.getColorFromHex(part.color);
+        //console.log('partType ',part.type,part.id, part.color);
         if (part.type == 'COLUMN') {
-            k2part = new K2.Column(part.id,part.name, color, scene, part.dimension[0]);
+            k2part = new K2.Column(part.id,part.name, part.color, scene, part.dimension[0]);
         } else if (part.type == 'BEAM') {
-            k2part = new K2.Beam(part.id,part.name, color, scene, part.dimension[0]);
+            k2part = new K2.Beam(part.id,part.name,part.color, scene, part.dimension[0]);
         } else if (part.type == 'BASE') {
             k2part = new K2.Base(part.id,part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
         } else if (part.type == 'METAL_ROD') {
@@ -172,18 +172,7 @@ class PartFactory {
             return v * (Math.PI/180)
         }
     }
-    static getColorFromHex(hex : string) : BABYLON.Color3 {
-        let r = 0;
-        let g = 0;
-        let b = 0;
-        if (hex != null) {
-            r = parseInt(hex.slice(1,3), 16) /255.0;
-            g = parseInt(hex.slice(3,5), 16) /255.0;
-            b = parseInt(hex.slice(5,7), 16) /255.0;
-        }
-        //console.log(r,g,b);
-        return new BABYLON.Color3(r,g,b);
-    }
+
 }
 
 export {PartFactory}

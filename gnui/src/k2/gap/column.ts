@@ -1,6 +1,7 @@
 import { Part, PartType } from '../basic/part';
 import * as BABYLON from 'babylonjs';
 import { ColumnConnect } from './columnconnect';
+import {UT} from '../utils'
 /**
  * Green River Software
  * don
@@ -8,10 +9,17 @@ import { ColumnConnect } from './columnconnect';
  */
 class Column extends Part {
   points: ColumnConnect[] = [];
-  constructor(id: string, n: string, color: BABYLON.Color3, scene: BABYLON.Scene, height: number = 2) {
+  constructor(id: string, n: string, color: string, scene: BABYLON.Scene, height: number = 2) {
     super(id,n, PartType.COLUMN);
     this.dimension[0] = height;
-    this.color = color;
+
+
+    var scolor = color;
+    if (scolor == null) {
+      scolor = '00ffff'
+    }
+    this.color = UT.getColorFromHex(scolor)
+ 
     const w = 0.26;
     const d = 0.26;
     const h = height;
@@ -23,13 +31,13 @@ class Column extends Part {
     const box = BABYLON.MeshBuilder.CreateBox(id, { height: h, width: w, depth: d });
     const material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
-    material.specularColor = color;
-    material.ambientColor = color;
-    material.diffuseColor = color;
+    material.specularColor = this.color;
+    material.ambientColor = this.color;
+    material.diffuseColor = this.color;
     box.material = material;
     box.metadata = this;
 
-    const rbox = BABYLON.MeshBuilder.CreateBox('r1', { height: rh, width: rw, depth: rd });
+    const rbox = BABYLON.MeshBuilder.CreateBox(id, { height: rh, width: rw, depth: rd });
     rbox.position = new BABYLON.Vector3(0, 0, -zdx);
     let subCSG = BABYLON.CSG.FromMesh(rbox);
     // scene.addMesh(rbox);
@@ -42,7 +50,7 @@ class Column extends Part {
 
     scene.removeMesh(rbox);
     scene.removeMesh(box);
-    this.mesh = finalCSG.toMesh('cc', material, scene, true);
+    this.mesh = finalCSG.toMesh(id, material, scene, true);
     this.mesh.metadata = this;
 
     //  this.points.push(new ColumnConnect(this, scene, 0.2, 0, new BABYLON.Vector3(0, (h / 2) + 0.12, 0)));

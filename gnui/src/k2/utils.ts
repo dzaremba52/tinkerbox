@@ -37,5 +37,17 @@ class UT {
         let index = parseInt(s[1]);
         return {'name' : name, 'index' : index};
     }
+    static getColorFromHex(hex : string) : BABYLON.Color3 {
+        let r = 0;
+        let g = 0;
+        let b = 0;
+        if (hex != null) {
+            r = parseInt(hex.slice(1,3), 16) /255.0;
+            g = parseInt(hex.slice(3,5), 16) /255.0;
+            b = parseInt(hex.slice(5,7), 16) /255.0;
+        }
+        //console.log(r,g,b);
+        return new BABYLON.Color3(r,g,b);
+    }
 }
 export {UT, Axis}

@@ -129,7 +129,7 @@ class Engine {
   createScene() {
     // tslint:disable-next-line:prefer-const
     let scene: BABYLON.Scene = new BABYLON.Scene(this.engine);
-
+    scene.clearColor = new BABYLON.Color4(1, 1, 1);
     //this.k2camera = new Camera(this, this.scene);
     this.camera = this.createCamera(scene);
     // Add lights to the scene
