@@ -23,6 +23,7 @@ import { PreferencesComponent } from './user/preferences/preferences.component';
 import { FileUploadComponent } from './menubar/file-upload/file-upload.component';
 import { FileSaveComponent } from './menubar/file-save/file-save.component';
 import { LoadersComponent } from './machine/loaders/loaders.component';
+import { SaveMachineComponent } from './machine/save-machine/save-machine.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -36,7 +37,8 @@ import { LoadersComponent } from './machine/loaders/loaders.component';
     PreferencesComponent,
     FileUploadComponent,
     FileSaveComponent,
-    LoadersComponent
+    LoadersComponent,
+    SaveMachineComponent
   ],
   imports: [
     BrowserModule,

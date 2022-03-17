@@ -11,6 +11,7 @@ import {FileSaveComponent} from './file-save/file-save.component'
 import {LoadersComponent} from '../machine/loaders/loaders.component'
 import {LoaderName} from '../domain/LoaderName'
 import {LoaderService} from '../services/loader.service'
+import {SaveMachineComponent} from "../machine/save-machine/save-machine.component"
 @Component({
   selector: 'app-menubar',
   templateUrl: './menubar.component.html',
@@ -46,7 +47,11 @@ export class MenubarComponent implements OnInit {
     this.dialog.open(LoadMachineComponent, dialogConfig)
   }
   saveMachine() {
-    this.connect.engine.machine.save(this.machine);
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.disableClose = true;
+    dialogConfig.autoFocus = true;
+    this.dialog.open(SaveMachineComponent, dialogConfig)
+
   }
 
   doPreferences() {

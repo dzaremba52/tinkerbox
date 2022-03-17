@@ -1,0 +1,48 @@
+
+    {
+        "userId" : "dzaremba",
+        "machineName" : "SteamPunk #2",
+        "description" : "Steam Punk RBS Machine #1",
+        "parts" : [
+            {
+                "type":"ANGLE_IRON",
+                "name":"left",
+                "position":{"x":-1.5,"y":0,"z":0},
+                "euler":{"x":-1.5708,"y":0,"z":0},
+                "dimension":[1.5,0.125,48]
+            },
+            {
+                "type":"ANGLE_IRON",
+                "name":"right",
+                "position":{"x":1.5,"y":0,"z": -0.75},
+                "euler":{"x":-1.5708,"y":1.5708,"z":0},
+                "dimension":[1.5,0.125,48]
+            },
+            {
+                "type":"FLAT_IRON",
+                "name":"bottom-front",
+                "position":{"x":0,"y":-24,"z": -0.75},
+                "euler":{"x":0,"y":1.5708,"z":0},
+                "dimension":[2,0.125,16]
+            },
+            {
+                "type":"SPROCKET",
+                "name":"sp1",
+                "position":{"x":0.0,"y":25,"z":1},
+                "euler":{"x":-1.5708,"y":0,"z":0},
+                "dimension":[45,7.45,0.05] 
+            } ,
+            {
+                "type":"SPROCKET",
+                "name":"sp2",
+                "position":{"x":-0.25,"y":-17.5,"z":1},
+                "euler":{"x":-1.5708,"y":0,"z":0},
+                "dimension":[45,7.45,0.05] 
+            }  
+       
+         
+           ]
+   
+    }
+   
+

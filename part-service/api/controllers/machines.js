@@ -12,7 +12,7 @@ AWS.config.update({
 
 let docClient = new AWS.DynamoDB.DocumentClient();
 
-const loaderRoot = '/var/lib/models/'
+const loaderRoot = './models'
 
 var getAll = function (req, res) {
     let group = "";
