@@ -13,8 +13,8 @@ import {Actor} from './animation/actor';
 import { Animator } from './animation/animator';
 import { AnimationEngine } from './animation/engine';
 import {Machine} from './basic/machine';
-import {UT} from './utils'
-
+import {UT, Axis} from './utils'
+ 
 
 enum EngineState {
   STARTING,
@@ -70,7 +70,7 @@ class Engine {
   
    // const theCameraControl = new CameraControl(this, this.k2camera);
    // this.cameraControl = theCameraControl;
-    this.workPlane = new WorkPlane(this, 10,1,this.scene);
+    this.workPlane = new WorkPlane(this, 60,5,Axis.Y,this.scene);
    // this.createBasic(this.scene);
     // Make the gizmo manager to handle objects
     
@@ -131,7 +131,7 @@ class Engine {
     let scene: BABYLON.Scene = new BABYLON.Scene(this.engine);
     scene.clearColor = new BABYLON.Color4(1, 1, 1);
     //this.k2camera = new Camera(this, this.scene);
-    this.camera = this.createCamera(scene);
+    this.k2camera = this.createCamera(scene);
     // Add lights to the scene
     const light1 = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(1, 1, 0), scene);
     const light2 = new BABYLON.PointLight('light2', new BABYLON.Vector3(0, 1, -1), scene);
@@ -168,7 +168,7 @@ class Engine {
                   this.setSelected(part);
                   console.log("found selected in machine")
                 } 
-                this.camera.detachControl() ;               
+                this.k2camera.camera.detachControl() ;               
               }
               //let ray = scene.createPickingRay(scene.pointerX+187, scene.pointerY+40, BABYLON.Matrix.Identity(),this.camera ,true);
               //var hit = scene.pickWithRay(ray);
@@ -183,7 +183,7 @@ class Engine {
               }
               this.lastSelected = this.selected;
               this.selected = null;
-              this.camera.attachControl(true);
+              this.k2camera.camera.attachControl(true);
  
           break;
           case BABYLON.PointerEventTypes.POINTERMOVE:
@@ -288,13 +288,17 @@ console.log(dx,dy,dz);
 
   }
   createCamera(scene: BABYLON.Scene) {
+
+    var camera = new K2.Camera(this, scene, this.canvas);
+    /*
     var camera = new BABYLON.ArcRotateCamera("Camera", 0, 0, 10, new BABYLON.Vector3(0, 0, 0), scene);
     //camera.setPosition(new BABYLON.Vector3(20, 20, 40));
     camera.setPosition(new BABYLON.Vector3(0, 100, 0));
+  
     camera.attachControl(this.canvas, true);
 
     camera.upperBetaLimit = (Math.PI / 2) * 0.99;
-
+    */
     return camera;
  
   }

@@ -3,6 +3,7 @@ import {ConnectorService} from '../connector.service'
 import * as K2 from '../../k2';
 import { UiStateService } from '../ui-state.service';
 import {AnimationEngine} from '../../k2/animation/engine'
+import {Axis} from "../../k2/utils"
 @Component({
   selector: 'app-toolbar',
   templateUrl: './toolbar.component.html',
@@ -41,14 +42,17 @@ export class ToolbarComponent implements OnInit {
   xaxis() {
     this.state.axis = "X";
     this.connect.engine.axis = "X";
+    this.connect.engine.getCamera().setAxis(Axis.X)
   }
   yaxis() {
     this.state.axis = "Y";
     this.connect.engine.axis = "Y";
+    this.connect.engine.getCamera().setAxis(Axis.Y)
   }
   zaxis() {
     this.state.axis = "Z";  
     this.connect.engine.axis = "Z";
+    this.connect.engine.getCamera().setAxis(Axis.Z)
   }
   start() {
     let engine   = AnimationEngine.getInstance();

@@ -76,26 +76,30 @@ class PartFactory {
     static createPartFromObject(part : Object, scene  : BABYLON.Scene) : K2.Part {
         let k2part : K2.Part = null;
         const pos = part['position'];
-        console.log("pos:",pos);
-        const position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);
-        
+
+        //const position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);
+        const position = new BABYLON.Vector3(pos.x,pos.y,pos.z);   
         let rot= part['rotation'];
+        console.log("pos:",pos, "rot:", rot);
         if (rot == null) {
-            rot = part['euler'];
+           // rot = part['euler'];
         }
-        const rotation = new BABYLON.Vector3(rot[0],rot[1],rot[2])
+        rot.x = this.convertToRadsIfNeeded(rot.x);
+        rot.y = this.convertToRadsIfNeeded(rot.y);
+        rot.z = this.convertToRadsIfNeeded(rot.z);
+
+        const rotation = new BABYLON.Vector3(rot.x,rot.y,rot.z)
         const color = part['color'];
-        const locked : boolean = part['locked'];
-       // euler.x = this.convertToRadsIfNeeded(euler.x);
-       // euler.y = this.convertToRadsIfNeeded(euler.y);
-       // euler.z = this.convertToRadsIfNeeded(euler.z);
+        let locked : boolean = part['locked'] != null ? part['locked'] : false;
+ 
+        console.log("locked:"+locked);
         let bcolor = null;
         if (color != null) {
             bcolor = new BABYLON.Color3(color.r, color.g, color.b);
         }
         const bendLens = part['bendLens'];
         const bendAngles = part['bendAngles'];
-        console.log("create part position", position);
+        console.log("create part position", position, "rotation ", rotation);
         console.log('part type',part['type']);
         if (part['type'] == 'COLUMN') {
             k2part = new K2.Column(part['id'],part['name'], bcolor, scene, part['dimension'][0]); 

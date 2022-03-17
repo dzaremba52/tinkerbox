@@ -12,7 +12,7 @@ export * from './basic/CubeConnector6';
 export * from './basic/connect6';
 export * from './basic/line';
 export * from './utils';
-
+export * from './camera';
 export * from './gap/beam';
 export * from './gap/column';
 export * from './gap/base';

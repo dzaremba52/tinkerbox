@@ -22,7 +22,7 @@ class Machine {
 
  
     addPart(part: Part) {
-        //console.log("addPart",part.id, part.name);
+        console.log("addPart",part.id, part.name);
         this.parts.set(part.id, part);
         this.updateUids(part);
         this.graph.appendNode(new Node(part), 0);

@@ -1,0 +1,78 @@
+{"machineName":"lay2","userId":"dzaremba",
+    "parts":[
+
+        {"type":"BASE","name":"big","position":{"x":0,"y":-1,"z":0},"euler":null, "locked":false,
+        "rotation":{"x":0,"y":0,"z":0},"dimension":[213.36,91.44,1],"color":{"r":0.34,"g":0.54,"b":0.34}}
+
+
+        ,{"type":"BASE","name":"small","position":{"x":91.44,"y":-1,"z":91.44},"euler":null,"locked":false,
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[91.44,30.48,1],"color":{"r":0,"g":0.54,"b":0.34}}
+ 
+        ,{"REM" : "Left Big curve"}
+        ,{"type":"KATONCURVE","id": "c1","name":"lb-1","position":{"x":80,"y":0,"z":38},
+                       "rotation":{"x":0,"y":-66.6,"z":0},"dimension":[38.1,45,0]}
+        , {"type":"KATONCURVE","id": "c2","name":"lb-2","position":{"x":0,"y":0,"z":0},
+                       "rotation":{"x":0,"y":0,"z":0},"dimension":[38.1,45,0]}
+        ,{"type":"KATONSTRAIGHT","id":"s1","name":"s5","position":{"x":0,"y":0,"z":0},
+                       "rotation":{"x":0,"y":0,"z":0},"dimension":[0.54,2,6.4]}   
+        , {"type":"KATONCURVE","id": "c3","name":"lb-3","position":{"x":0,"y":0,"z":0},
+                       "rotation":{"x":0,"y":0,"z":0},"dimension":[38.1,45,0]}
+        , {"type":"KATONCURVE","id": "c4","name":"lb-4","position":{"x":0,"y":0,"z":0},
+                       "rotation":{"x":0,"y":0,"z":0},"dimension":[38.1,45,0]}
+
+
+        ,{"REM" : "Right Big curve"}
+        ,{"type":"KATONCURVE","id": "c5","name":"lb-1","position":{"x":-80,"y":0,"z":38},
+                        "rotation":{"x":0,"y":248.6,"z":0},"dimension":[38.1,45,0]}
+        , {"type":"KATONCURVE","id": "c6","name":"lb-2","position":{"x":0,"y":0,"z":0},
+                        "rotation":{"x":0,"y":0,"z":0},"dimension":[38.1,45,0]}
+        ,{"type":"KATONSTRAIGHT","id":"s2","name":"s5","position":{"x":0,"y":0,"z":0},
+                        "rotation":{"x":0,"y":0,"z":0},"dimension":[0.54,2,6.4]}   
+        , {"type":"KATONCURVE","id": "c7","name":"lb-3","position":{"x":0,"y":0,"z":0},
+                        "rotation":{"x":0,"y":0,"z":0},"dimension":[38.1,45,0]}
+        , {"type":"KATONCURVE","id": "c8","name":"lb-4","position":{"x":0,"y":0,"z":0},
+                        "rotation":{"x":0,"y":0,"z":0},"dimension":[38.1,45,0]}
+
+        ,{"REM" : "Back Big Straight"}
+        ,{"type":"KATONSTRAIGHT","id":"s3","name":"s5","position":{"x":0,"y":0,"z":-42},
+                        "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s4","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s5","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s6","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,4.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s7","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s8","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s9","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,4.8]}   
+
+        ,{"REM" : "Front Big Straight"}
+        ,{"type":"KATONSTRAIGHT","id":"s10","name":"s5","position":{"x":0,"y":0,"z":42},
+                        "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s11","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s12","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s13","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,4.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s14","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s15","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+        ,{"type":"KATONSTRAIGHT","id":"s16","name":"s5","position":{"x":0,"y":0,"z":-42},
+            "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,4.8]}   
+    
+        
+
+    ],
+     "connections" : [ 
+        {"connect": ["c1.1","c2.0","c2.1","s1.1","s1.0","c3.0","c3.1","c4.0" ]}      
+        ,{"connect": ["c5.0","c6.1","c6.0","s2.1","s2.0","c7.1","c7.0","c8.1"  ]}  
+        ,{"connect": ["s3.0","s4.1","s4.0","s5.1" ,"s5.0","s6.1" ,"s3.1","s7.0","s7.1","s8.0","s8.1","s9.0" ]} 
+        ,{"connect": ["s10.0","s11.1","s11.0","s12.1" ,"s12.0","s13.1" ,"s10.1","s14.0","s14.1","s15.0","s15.1","s16.0" ]} 
+ 
+    ]
+}

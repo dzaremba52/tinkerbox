@@ -111,7 +111,7 @@ export class WorkspaceComponent implements OnInit {
    if (user.loadModel) {
     let sub = this.machines.downloadMachine(user.modelName).subscribe(
       x => {
-        //console.log('next', x);
+        console.log('next', x);
         let machine = x['machine'];
         this.k2engine.loadMachineFromJSON(machine);
       },

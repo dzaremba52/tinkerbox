@@ -1,11 +1,11 @@
 import * as BABYLON from 'babylonjs';
 import * as K2 from './'
-
+import {Axis} from './utils'
 class Camera {
     engine : K2.Engine;
     scene : BABYLON.Scene;
     camera: BABYLON.Camera;
-    distance: number = 20;
+    distance: number = 200;
     position: BABYLON.Vector3 = new BABYLON.Vector3(0,0,0);
  
     constructor(engine : K2.Engine, scene : BABYLON.Scene, canvas) {
@@ -34,6 +34,23 @@ class Camera {
     setDirection(p: BABYLON.Vector3) {
         let targetCamera = <BABYLON.TargetCamera>this.camera;
         targetCamera.cameraDirection = p;
+    }
+
+    setAxis(axis : Axis) {
+        var vector: BABYLON.Vector3;
+        switch (axis) {
+            case Axis.Y:
+                vector = new BABYLON.Vector3(0,this.distance, 0);
+                break;
+            case Axis.X:
+                vector = new BABYLON.Vector3(this.distance,0,0);    
+                break;
+            case Axis.Z:
+                vector = new BABYLON.Vector3(0,0,this.distance);  
+                break;  
+            }
+        this.setPosition(vector);
+
     }
 }
 
