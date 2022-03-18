@@ -76,13 +76,13 @@ export class MenubarComponent implements OnInit {
     this.connect.engine.showAxis(0);
   }
 
-  openFile() {
+  importFile() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.disableClose = true;
     dialogConfig.autoFocus = true;
     this.dialog.open(FileUploadComponent, dialogConfig)
   }
-  saveFile() {
+  exportFile() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.disableClose = true;
     dialogConfig.autoFocus = true;

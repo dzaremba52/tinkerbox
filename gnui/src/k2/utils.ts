@@ -7,10 +7,15 @@ class UT {
     static PI180 = Math.PI/180;
     static PI = Math.PI;
     static PI2 = Math.PI/2;
+    static C180P = 180/Math.PI;
+
     static ToRad(d : number) : number {
         return d * this.PI180;
     }
 
+    static FromRad(r  : number) : number {
+        return r * this.C180P;
+    }
     /**
      * compute a point on the line from p1 to p2
      * this is d distance from p1

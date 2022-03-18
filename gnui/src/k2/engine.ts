@@ -394,14 +394,16 @@ console.log(dx,dy,dz);
   getMachineJSON(user: String, machineName: String): Object {
     let parts = [];
     this.machine.getParts().forEach((p) => {
+      //console.log("rotation",p.mesh.rotation,"quaternion",p.mesh.rotationQuaternion)
     //  console.log("part ", p);
       let jp = {};
       jp['type'] = PartType[p.type];
       jp['name'] = p.name;
       jp['id'] = p.id;
       jp['position'] = p.mesh.position;
-      jp['euler'] = p.mesh.rotation;
-      jp['rotation'] = p.mesh.rotationQuaternion;
+      let rot = p.mesh.rotation;
+      let rotation = new BABYLON.Vector3(UT.FromRad(rot.x),UT.FromRad(rot.y),UT.FromRad(rot.z))
+      jp['rotation'] = rotation;
       jp['dimension'] = p.dimension;
       jp['color'] = p.color;
       jp['textureFile'] = p.textureFile;
@@ -419,7 +421,7 @@ console.log(dx,dy,dz);
     let parts = data['parts'];
     let mname = data['machineName']
     let mtype = data['type']
-    let uid = data['uid']
+    let uid = data['id']
     //this.machine.dispose();
     console.log(mname,mtype,uid)
     this.machine = new Machine(mname, uid, mtype);
@@ -429,6 +431,7 @@ console.log(dx,dy,dz);
       parts.forEach((p) => {
 
         if (!p.hasOwnProperty('REM')) {
+          console.log("Load:",p)
           let part = PartFactory.createPartFromObject(p, this.scene);
           if (part != null) {
             this.machine.addPart(part);

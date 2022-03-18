@@ -7,8 +7,8 @@
       <button mat-menu-item (click)="saveMachine()">Save (to cloud)</button>
       <button mat-menu-item (click)="loadMachine()">Open (from cloud)</button>
       <mat-divider></mat-divider>
-      <button mat-menu-item (click)="saveFile()">Download</button>
-      <button mat-menu-item (click)="openFile()">Import</button>     
+      <button mat-menu-item (click)="exportFile()">Export</button>
+      <button mat-menu-item (click)="importFile()">Import</button>     
       <mat-divider></mat-divider>
       <button mat-menu-item (click)="openLoaders()">Loaders</button>
     </mat-menu>
@@ -19,7 +19,7 @@
         <button mat-menu-item>Save (to cloud)</button>
         <button mat-menu-item>Open (from cloud)</button>
         <mat-divider></mat-divider>
-        <button mat-menu-item>Download</button>
+        <button mat-menu-item>Export</button>
         <button mat-menu-item>Import</button>     
       </mat-menu>
       <button mat-button [matMenuTriggerFor]="viewMenu">View</button>

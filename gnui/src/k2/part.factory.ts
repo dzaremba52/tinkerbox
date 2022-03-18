@@ -80,7 +80,7 @@ class PartFactory {
         //const position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);
         const position = new BABYLON.Vector3(pos.x,pos.y,pos.z);   
         let rot= part['rotation'];
-        console.log("pos:",pos, "rot:", rot);
+        console.log("part:",part['type'],"pos:",pos, "rot:", rot);
         if (rot == null) {
            // rot = part['euler'];
         }
@@ -92,7 +92,7 @@ class PartFactory {
         const color = part['color'];
         let locked : boolean = part['locked'] != null ? part['locked'] : false;
  
-        console.log("locked:"+locked);
+        //console.log("locked:"+locked);
         let bcolor = null;
         if (color != null) {
             bcolor = new BABYLON.Color3(color.r, color.g, color.b);
@@ -100,7 +100,7 @@ class PartFactory {
         const bendLens = part['bendLens'];
         const bendAngles = part['bendAngles'];
         console.log("create part position", position, "rotation ", rotation);
-        console.log('part type',part['type']);
+        //console.log('part type',part['type']);
         if (part['type'] == 'COLUMN') {
             k2part = new K2.Column(part['id'],part['name'], bcolor, scene, part['dimension'][0]); 
         } else if (part['type'] == 'BEAM') {
@@ -163,7 +163,7 @@ class PartFactory {
             k2part = new K2.RBSBall(part['id'],part['name'],part['dimension'][0],part['textureFile'], scene);
         } 
         k2part.setPosition(position);
-        k2part.setRotation(rotation);
+        //k2part.setRotation(rotation);
         k2part.setLocked(locked);
         //k2part.mesh.rotation = euler;
         return k2part;

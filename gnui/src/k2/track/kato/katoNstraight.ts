@@ -13,6 +13,8 @@ class KatoNStraight extends Track{
 
   constructor(id: string, n: string,  l: number, scene: BABYLON.Scene) {
     super(id, n, PartType.KATONSTRAIGHT);
+
+    console.log("kato stright ",id,l,n)
    // color.toArray
     let color = BABYLON.Color3.FromHexString("#d3d3d3");
      

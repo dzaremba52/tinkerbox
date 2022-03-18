@@ -1,11 +1,11 @@
 {"machineName":"lay2","userId":"dzaremba",
     "parts":[
 
-        {"type":"BASE","name":"big","position":{"x":0,"y":-1,"z":0},"euler":null, "locked":false,
+        {"type":"BASE","id":"b1","name":"big","position":{"x":0,"y":-1,"z":0},"euler":null, "locked":false,
         "rotation":{"x":0,"y":0,"z":0},"dimension":[213.36,91.44,1],"color":{"r":0.34,"g":0.54,"b":0.34}}
 
 
-        ,{"type":"BASE","name":"small","position":{"x":91.44,"y":-1,"z":91.44},"euler":null,"locked":false,
+        ,{"type":"BASE","id":"b2","name":"small","position":{"x":91.44,"y":-1,"z":91.44},"euler":null,"locked":false,
             "rotation":{"x":0,"y":90,"z":0},"dimension":[91.44,30.48,1],"color":{"r":0,"g":0.54,"b":0.34}}
  
         ,{"REM" : "Left Big curve"}
