@@ -2,33 +2,33 @@
     "parts":[
  
         {"type":"RBS_BALL","id":"b1","position":{"x":4,"y":0,"z":0},
-            "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"red.jpg"}  
+            "rotation":{"x":0,"y":0,"z":0},"dimension":[0.5],"textureFile":"red.jpg"}  
         ,{"type":"RBS_BALL","id":"b2","position":{"x":4,"y":0,"z":0},
-                "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"green.jpg"}  
+                "rotation":{"x":0,"y":0,"z":0},"dimension":[0.5],"textureFile":"green.jpg"}  
         ,{"type":"RBS_BALL","id":"b3","position":{"x":4,"y":0,"z":0},
-                    "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"orange.jpg"}  
+                    "rotation":{"x":0,"y":0,"z":0},"dimension":[0.5],"textureFile":"orange.jpg"}  
         ,{"type":"RBS_BALL","id":"b4","position":{"x":4,"y":0,"z":0},
-                        "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"orange.jpg"}  
+                        "rotation":{"x":0,"y":0,"z":0},"dimension":[0.5],"textureFile":"orange.jpg"}  
            ,{"type":"RBS_STRAIGHT","id":"s1","position":{"x":0,"y":0,"z":0},
-                "euler":{"x":0,"y":0,"z":0.3},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "rotation":{"x":0,"y":0,"z":0.3},"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","id":"s2","position":{"x":-23.6,"y":-3.5,"z":0},
-                "euler":{"x":0,"y":0,"z":0.0},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "rotation":{"x":0,"y":0,"z":0.0},"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","id":"s3","position":{"x":0,"y":0,"z":-4},
-                "euler":{"x":0,"y":0,"z":0.5},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "rotation":{"x":0,"y":0,"z":0.5},"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","id":"s4","position":{"x":-23.6,"y":-3.5,"z":-4},
-                "euler":{"x":0,"y":0,"z":0.0},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "rotation":{"x":0,"y":0,"z":0.0},"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","id":"s5","position":{"x":0,"y":0,"z":-8},
-                "euler":{"x":0,"y":0,"z":0.7},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "rotation":{"x":0,"y":0,"z":0.7},"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","id":"s6","position":{"x":-23.6,"y":-3.5,"z":-8},
-                "euler":{"x":0,"y":0,"z":0.0},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "rotation":{"x":0,"y":0,"z":0.0},"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","id":"s7","position":{"x":0,"y":0,"z":-12},
-                "euler":{"x":0,"y":0,"z":1.2},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "rotation":{"x":0,"y":0,"z":1.2},"dimension":[24,0.125,1.25]}  
         ,{"type":"RBS_STRAIGHT","id":"s8","position":{"x":-23.6,"y":-3.5,"z":-12},
-                "euler":{"x":0,"y":0,"z":0.0},"rotation":null,"dimension":[24,0.125,1.25]}  
+                "rotation":{"x":0,"y":0,"z":0.0},"dimension":[24,0.125,1.25]}  
     
    ],
    "connections" : [ 
-    {"connect": ["s1.1","s2.1","s3.0","s4.1","s5.0","s6.1","s7.0","s8.1"]}
+    {"connect": ["s1.1","s2.1","s3.1","s4.1","s5.1","s6.1","s7.1","s8.1"]}
 
 
   ],

@@ -401,9 +401,9 @@ console.log(dx,dy,dz);
       jp['name'] = p.name;
       jp['id'] = p.id;
       jp['position'] = p.mesh.position;
-      let rot = p.mesh.rotation;
-      let rotation = new BABYLON.Vector3(UT.FromRad(rot.x),UT.FromRad(rot.y),UT.FromRad(rot.z))
-      jp['rotation'] = rotation;
+      //let rot = p.mesh.rotation;
+      //let rotation = new BABYLON.Vector3(UT.FromRad(rot.x),UT.FromRad(rot.y),UT.FromRad(rot.z))
+      jp['rotation'] = p.mesh.rotation;
       jp['dimension'] = p.dimension;
       jp['color'] = p.color;
       jp['textureFile'] = p.textureFile;

@@ -1,4 +1,4 @@
-{"machineName":"lay2","userId":"dzaremba",
+{"machineName":"pass","userId":"dzaremba",
     "parts":[
 
         {"type":"BASE","id":"b1","name":"big","position":{"x":0,"y":-1,"z":0},"euler":null, "locked":false,
@@ -6,11 +6,11 @@
 
 
         ,{"type":"BASE","id":"b2","name":"small","position":{"x":91.44,"y":-1,"z":91.44},"euler":null,"locked":false,
-            "rotation":{"x":0,"y":90,"z":0},"dimension":[91.44,30.48,1],"color":{"r":0,"g":0.54,"b":0.34}}
+            "rotation":{"x":0,"y":1.5708,"z":0},"dimension":[91.44,30.48,1],"color":{"r":0,"g":0.54,"b":0.34}}
  
         ,{"REM" : "Left Big curve"}
         ,{"type":"KATONCURVE","id": "c1","name":"lb-1","position":{"x":80,"y":0,"z":38},
-                       "rotation":{"x":0,"y":-66.6,"z":0},"dimension":[38.1,45,0]}
+                       "rotation":{"x":0,"y":-1.1624,"z":0},"dimension":[38.1,45,0]}
         , {"type":"KATONCURVE","id": "c2","name":"lb-2","position":{"x":0,"y":0,"z":0},
                        "rotation":{"x":0,"y":0,"z":0},"dimension":[38.1,45,0]}
         ,{"type":"KATONSTRAIGHT","id":"s1","name":"s5","position":{"x":0,"y":0,"z":0},
@@ -23,7 +23,7 @@
 
         ,{"REM" : "Right Big curve"}
         ,{"type":"KATONCURVE","id": "c5","name":"lb-1","position":{"x":-80,"y":0,"z":38},
-                        "rotation":{"x":0,"y":248.6,"z":0},"dimension":[38.1,45,0]}
+                        "rotation":{"x":0,"y":4.3388,"z":0},"dimension":[38.1,45,0]}
         , {"type":"KATONCURVE","id": "c6","name":"lb-2","position":{"x":0,"y":0,"z":0},
                         "rotation":{"x":0,"y":0,"z":0},"dimension":[38.1,45,0]}
         ,{"type":"KATONSTRAIGHT","id":"s2","name":"s5","position":{"x":0,"y":0,"z":0},
@@ -35,7 +35,7 @@
 
         ,{"REM" : "Back Big Straight"}
         ,{"type":"KATONSTRAIGHT","id":"s3","name":"s5","position":{"x":0,"y":0,"z":-42},
-                        "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+                        "rotation":{"x":0,"y":1.5708,"z":0},"dimension":[0.54,240.8,24.8]}   
         ,{"type":"KATONSTRAIGHT","id":"s4","name":"s5","position":{"x":0,"y":0,"z":-42},
             "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
         ,{"type":"KATONSTRAIGHT","id":"s5","name":"s5","position":{"x":0,"y":0,"z":-42},
@@ -51,7 +51,7 @@
 
         ,{"REM" : "Front Big Straight"}
         ,{"type":"KATONSTRAIGHT","id":"s10","name":"s5","position":{"x":0,"y":0,"z":42},
-                        "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
+                        "rotation":{"x":0,"y":1.5708,"z":0},"dimension":[0.54,240.8,24.8]}   
         ,{"type":"KATONSTRAIGHT","id":"s11","name":"s5","position":{"x":0,"y":0,"z":-42},
             "rotation":{"x":0,"y":90,"z":0},"dimension":[0.54,240.8,24.8]}   
         ,{"type":"KATONSTRAIGHT","id":"s12","name":"s5","position":{"x":0,"y":0,"z":-42},
@@ -67,7 +67,7 @@
     
         ,{"REM" : "Left Outer curve"}
         ,{"type":"KATONCURVE","id": "c10","name":"lb-1","position":{"x":75,"y":0,"z":38},
-                        "rotation":{"x":0,"y":-66.6,"z":0},"dimension":[34.8,45,0]}
+                        "rotation":{"x":0,"y":-1.1624,"z":0},"dimension":[34.8,45,0]}
         , {"type":"KATONCURVE","id": "c11","name":"lb-2","position":{"x":0,"y":0,"z":0},
                         "rotation":{"x":0,"y":0,"z":0},"dimension":[34.8,45,0]}
         ,{"type":"KATONSTRAIGHT","id":"s17","name":"s5","position":{"x":0,"y":0,"z":0},

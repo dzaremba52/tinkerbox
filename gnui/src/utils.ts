@@ -8,13 +8,34 @@ class U {
         return new Vector3(x,y,z);
     }
  
-    static convertToNumberArray(s : string) : number[]{
+    static convertToNumberArrayo(s : string) : number[]{
  
         var numbs = s.split(",");
         let x = parseFloat(numbs[0]);
         let y = parseFloat(numbs[1]);
         let z = parseFloat(numbs[2]);
         let number : number[] = [x,y,z];
+        return number;
+    }
+
+    static convertToNumberArray(s : string) : number[]{
+ 
+        var numbs = s.split(",");
+        let nums = [];
+        for (var n of numbs) {
+            nums.push(parseFloat(n))
+        }
+        return nums;
+    }
+
+    static convertToNumberArray4(s : string) : number[]{
+ 
+        var numbs = s.split(",");
+        let x = parseFloat(numbs[0]);
+        let y = parseFloat(numbs[1]);
+        let z = parseFloat(numbs[2]);
+        let a = parseFloat(numbs[3]);
+        let number : number[] = [x,y,z,a];
         return number;
     }
 

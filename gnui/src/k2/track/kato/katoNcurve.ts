@@ -13,6 +13,7 @@ class KatoNCurve extends Track {
   constructor(id: string, n: string,  radius: number, degrees: number, scene: BABYLON.Scene) {
     super(id, n, PartType.KATONCURVE);
    // color.toArray
+ 
     let color = BABYLON.Color3.FromHexString("#d3d3d3");
     this.dimension[0] = radius;
     this.dimension[1] = degrees;
@@ -101,12 +102,12 @@ class KatoNCurve extends Track {
       apath.push(new BABYLON.Vector3( (radius+0.5)*Math.cos(angle)-radius, 0,  (radius+0.5)*Math.sin(angle)))
     }
 
-    let mesh2= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
+    let mesh2= BABYLON.MeshBuilder.ExtrudeShape("r1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
     mesh2.position = new BABYLON.Vector3(0,topRail,0);
     mesh2.material = material;
     this.mesh.addChild(mesh2);
-    let mesh3= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
+    let mesh3= BABYLON.MeshBuilder.ExtrudeShape("r2", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
     mesh3.position = new BABYLON.Vector3(0,bottomRail,0);
     mesh3.material = material;
@@ -119,12 +120,12 @@ class KatoNCurve extends Track {
       angle += delta;
       apath.push(new BABYLON.Vector3( (radius-0.5)*Math.cos(angle)-radius, 0,  (radius-0.5)*Math.sin(angle)))
     }
-    mesh2 = BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
+    mesh2 = BABYLON.MeshBuilder.ExtrudeShape("r3", {shape: railShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
     mesh2.position = new BABYLON.Vector3(0,topRail,0);
     mesh2.material = material;
     this.mesh.addChild(mesh2);
-    mesh3= BABYLON.MeshBuilder.ExtrudeShape("rail1", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
+    mesh3= BABYLON.MeshBuilder.ExtrudeShape("r4", {shape: railBottomShape, cap: BABYLON.Mesh.CAP_ALL,
       path: apath, sideOrientation: BABYLON.Mesh.DOUBLESIDE}, scene);
     mesh3.position = new BABYLON.Vector3(0,bottomRail,0);
     mesh3.material = material;
