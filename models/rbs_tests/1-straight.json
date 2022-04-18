@@ -4,13 +4,12 @@
         "rotation":{"x":0,"y":0,"z":0},"dimension":[0.5],"textureFile":"red.jpg"}  
 
         ,{"type":"RBS_STRAIGHT","id":"s1","position":{"x":0,"y":0,"z":0},
-            "rotation":{"x":0,"y":0,"z":0.2}, "dimension":[120,0.125,1.25]}  
-        ,{"type":"RBS_STRAIGHT","id":"s2","position":{"x":0,"y":0,"z":10},
-            "rotation":{"x":0,"y":0,"z":0}, "dimension":[120,0.125,1.25]}  
+            "rotation":{"x":0,"y":0,"z":0.0}, "dimension":[120,0.125,1.25]}  
+
 
     ],
     "connections" : [ 
-        {"connect": ["s1.1","s2.1"]}
+
 
 
       ],

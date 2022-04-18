@@ -45,7 +45,7 @@ class AnimationEngine {
     }
 
     step(forced: boolean) {
-        console.log("step")
+        //console.log("step")
         if (forced || (this.state == AnimationState.RUNNING )) {
             this.count = 0;
             this.animations.forEach((anim) => {    

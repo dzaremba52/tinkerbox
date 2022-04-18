@@ -68,8 +68,11 @@ class Part {
     this.mesh.rotation = v;
   }
 
-  rotate(r: Number) {
-
+  rotate(r: BABYLON.Vector3) {
+    let v = this.rotation.add(r);
+    this.rotation = v;
+    this.mesh.rotation = v;
+   // console.log('rotate',v)
   }
 
   getPosition() : BABYLON.Vector3 {

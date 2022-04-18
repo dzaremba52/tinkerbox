@@ -30,7 +30,8 @@ class StraightSegment extends Segment {
         return newSpeed;
     }
     amtToRotate(speed : number) : number {
-        let a = this.amtToTravel(speed)/.01
+        let a = this.amtToTravel(speed) * 30;
+        console.log("amtToRotate",a)
         return UT.ToRad(a);
     }
     getNextPosition(current : Vector3, speed : number) : Vector3 {

@@ -34,8 +34,6 @@ class RBSCurve extends Part {
         while (angle <= (degrees)) {
             let spacer = RU.create_curved_rod(Axis.Z, 1.25/2, diameter, 180, scene)
             let ry = angle <= 90 ? angle  : -1*(90 - angle);
-            console.log("angle ",angle,"ry",ry)
-           // ry = 90 
             spacer.rotation.y = UT.ToRad(ry)        
             spacer.position.x = Math.sin(UT.ToRad(angle))*radius;  
             spacer.position.z= Math.cos(UT.ToRad(angle))*radius; 

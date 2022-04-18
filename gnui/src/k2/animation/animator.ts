@@ -66,7 +66,9 @@ class Animator {
                 this.speed = this.segment.computeSpeed(this.speed);
                 this.model.part.setPosition(this.segment.getNextPosition(this.model.part.getPosition(), this.speed));
                 let r = this.segment.amtToRotate(this.speed);
-                this.model.part.rotate(r)
+                //console.log("amount to rotate",r)
+                let rot = new BABYLON.Vector3(0,0,r)
+                this.model.part.rotate(rot)
             } else {
                 //console.log('atEnd',this.model.position)
                 if (this.part.children.length > 0) {
