@@ -1,3 +1,5 @@
+import { from } from 'rxjs';
+
 /**
  * Green River Software
  * don
@@ -20,7 +22,9 @@ export * from './gap/base';
 export * from './metal/metalrod';
 export * from './metal/angleiron';
 export * from './metal/flatiron';
+export * from './metal/flatironcut';
 export * from './metal/bentrod';
+export * from './metal/channeliron';
 
 
 export * from './gears/sprocket';
@@ -32,6 +36,7 @@ export * from './pipes/blackpipe';
 export * from './pipes/copperpipe';
 export * from './pipes/copperelbow';
 export * from './pipes/coppertee';
+export * from './pipes/copperfloorflange'
 
 export * from './lumber/twobyx';
 export * from './lumber/plywood';
@@ -52,3 +57,6 @@ export * from './rbs/parts/ball'
 export * from './rbs/parts/spiral'
 export * from './rbs/parts/bumps'
 export * from './rbs/parts/gateswitch'
+
+export * from './floorplan/floor'
+export * from './floorplan/wall'

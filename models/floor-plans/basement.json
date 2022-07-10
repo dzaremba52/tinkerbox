@@ -1,0 +1,10 @@
+{"machineName":"basement","userId":"dzaremba",
+    "parts":[
+
+        {"type":"BASE","id":"b1","position":{"x":0,"y":-1,"z":0},"rotation":{"x":0,"y":0,"z":0},
+        "dimension":[101,182,1],"color":{"r":0.34,"g":0.54,"b":0.34}}
+
+
+    ]
+      
+}

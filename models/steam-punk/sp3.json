@@ -1,0 +1,40 @@
+
+    {
+        "userId" : "dzaremba",
+        "machineName" : "SteamPunk #3",
+        "description" : "Steam Punk RBS Machine #3",
+        "parts" : [
+            {
+                "type":"BASE",
+                "name":"base",
+                "position":{"x":0,"y":0,"z":0},
+                "rotation":{"x":0,"y":0,"z":0},
+                "dimension":[24,36,0.125]
+            },
+            {
+                "type":"COPPER_PIPE",
+                "name":"up-1",
+                "position":{"x":0,"y":18,"z":0},
+                "rotation":{"x":0,"y":0,"z":1.5707},
+                "dimension":[36,0.75,0]
+            } , 
+            {
+                "type":"COPPER_TEE",
+                "name":"up-1",
+                "position":{"x":0,"y":18,"z":0},
+                "rotation":{"x":0,"y":0,"z":1.5707},
+                "dimension":[2.45,0.75,0.95]
+            } , 
+            {
+                "type":"COPPER_PIPE",
+                "name":"up-1",
+                "position":{"x":-6,"y":18,"z":0},
+                "rotation":{"x":0,"y":0,"z":0},
+                "dimension":[14,0.75,0]
+            } 
+         
+           ]
+   
+    }
+   
+

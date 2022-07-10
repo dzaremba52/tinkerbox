@@ -345,7 +345,7 @@
   "type" : "RBS_CURVE",
   "description" : "Curve",
   "dimension" : [12, 360,0.125,1.25],
-"smallImage" : "rbs_straight.png"
+"smallImage" : "rbs_curve.png"
 }
 ,{ 
   "id" : "703",
@@ -354,6 +354,47 @@
   "type" : "RBS_BALL",
   "description" : "Ball",
   "dimension" : [1],
-"smallImage" : "rbs_straight.png"
+"smallImage" : "rbs_ball.png"
+}
+,{
+  "id" : "704",
+  "name" : "Bumps",
+  "group" : "RBS",
+  "type" : "RBS_BUMPS",
+  "description" : "Bumps",
+  "dimension" : [4, 12, 0.125,1,1.25],
+"smallImage" : "rbs_bumps.png"
+
+}
+,{
+  "id" : "705",
+  "name" : "Spiral",
+  "group" : "RBS",
+  "type" : "RBS_SPIRAL",
+  "description" : "Spiral",
+  "dimension" : [12, 360,0.125,1.25],
+"smallImage" : "rbs_spiral.png"
+
+}
+
+,{
+  "id" : "801",
+  "name" : "Floor",
+  "group" : "FloorPlan",
+  "type" : "FLOOR",
+  "description" : "A floor",
+  "dimension" : [24,0.125,56],
+"smallImage" : "floor.png"
+
+}
+,{
+  "id" : "802",
+  "name" : "Wall",
+  "group" : "FloorPlan",
+  "type" : "WALL",
+  "description" : "A Wall",
+  "dimension" : [10,7,0,125],
+"smallImage" : "wall.png"
+
 }
 ]

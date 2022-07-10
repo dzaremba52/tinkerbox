@@ -39,6 +39,17 @@ class RBSBumps extends Part {
        rod.position.z = -width/2;
         this.mesh.addChild(rod)
 
+        let x = -length/2+0.2;
+        let xdelta = 1.9;
+        while (x <= (length/2)) {
+            let spacer = RU.create_curved_rod(Axis.X, 1.25/2, diameter, 180, scene)
+            spacer.rotation.y = UT.ToRad(90)
+            spacer.rotation.z = UT.ToRad(90)     
+            spacer.position.x = x;  
+            this.mesh.addChild(spacer);    
+            x += xdelta;
+        }
+
 
         // Create two segment end points
         let mesh = BABYLON.Mesh.CreateBox(this.name, width/2);

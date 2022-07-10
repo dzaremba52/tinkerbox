@@ -1,0 +1,23 @@
+{
+    "userId" : "dzaremba",
+    "machineName" : "ChannelIron",
+    "description" : "Steam Punk RBS Machine #1",
+    "parts" : [
+        {
+            "type":"METAL_CHANNEL_IRON",
+            "id":"left",
+            "position":{"x":0,"y":0,"z":0},
+            "rotation":{"x":0,"y":0,"z":0},
+            "dimension":[1.5,0.125,48,0.5]
+        },
+        {
+            "type":"METAL_CHANNEL_IRON",
+            "id":"right",
+            "position":{"x":0,"y":4,"z":0},
+            "rotation":{"x":0,"y":0,"z":0},
+            "dimension":[1.5,0.125,48,2.5]
+        }
+
+    ]
+}
+        

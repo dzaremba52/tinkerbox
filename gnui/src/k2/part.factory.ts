@@ -10,7 +10,11 @@ class PartFactory {
         console.log('partType ',part.type,part.id, part.color);
         if (part.type == 'COLUMN') {
             k2part = new K2.Column(part.id,part.name, part.color, scene, part.dimension[0]);
-        } else if (part.type == 'BEAM') {
+        } else if (part.type == 'FLOOR') {
+            k2part = new K2.Floor(part.id,part.name,part.color, part.dimension[0], part.dimension[1],part.dimension[2], scene);
+        } else if (part.type == 'WALL') {
+            k2part = new K2.Wall(part.id,part.name,part.color, part.dimension[0], part.dimension[1],part.dimension[2], scene);
+         } else if (part.type == 'BEAM') {
             k2part = new K2.Beam(part.id,part.name,part.color, scene, part.dimension[0]);
         } else if (part.type == 'BASE') {
             k2part = new K2.Base(part.id,part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
@@ -19,10 +23,14 @@ class PartFactory {
         } else if (part.type == 'METAL_BENT_ROD') {
             let rod : K2.MetalBentRod = (<any>part) as K2.MetalBentRod;
              k2part = new K2.MetalBentRod(part.id,rod.name,rod.dimension[0], rod.dimension[1],rod.dimension[2],rod.bendLens, rod.bendAngles,scene);
-       } else if (part.type == 'ANGLE_IRON') {
+        } else if (part.type == 'METAL_ANGLE_IRON') {
             k2part = new K2.AngleIron(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
-        } else if (part.type == 'FLAT_IRON') {
+        } else if (part.type == 'METAL_CHANNEL_IRON') {
+            k2part = new K2.ChannelIron(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],part.dimension[3],scene);
+        } else if (part.type == 'METAL_FLAT_IRON') {
             k2part = new K2.FlatIron(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        } else if (part.type == 'METAL_FLAT_IRON_CUT') {
+            k2part = new K2.FlatIronCut(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'KATONSTRAIGHT') {
             k2part = new K2.KatoNStraight(part.id,part.name,part.dimension[2],scene);
         } else if (part.type == 'KATONCURVE') {
@@ -35,14 +43,18 @@ class PartFactory {
             k2part = new K2.QuarterByX(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'PLYWOOD') {
             k2part = new K2.Plywood(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
+
         } else if (part.type == 'BLACK_PIPE') {
             k2part = new K2.BlackPipe(part.id,part.name,part.dimension[0], part.dimension[1],scene);
-        } else if (part.type == 'COPPER_PIPE') {
+        } else if (part.type == 'COPPER_FLOOR_FLANGE') {
+            k2part = new K2.CopperFloorFlange(part.id,part.name,part.dimension[0], part.dimension[1],scene);
+         } else if (part.type == 'COPPER_PIPE') {
             k2part = new K2.CopperPipe(part.id,part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'COPPER_ELBOW') {
             k2part = new K2.CopperElbow(part.id,part.name,part.dimension[0], part.dimension[1],scene);
         } else if (part.type == 'COPPER_TEE') {
             k2part = new K2.CopperTee(part.id,part.name,part.dimension[0], part.dimension[1], part.dimension[2],scene);
+
         } else if (part.type == 'BUSHING') {
             k2part = new K2.Bushing(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         } else if (part.type == 'SPROCKET') {
@@ -107,15 +119,25 @@ class PartFactory {
             k2part = new K2.Column(part['id'],part['name'], bcolor, scene, part['dimension'][0]); 
         } else if (part['type'] == 'BEAM') {
             k2part = new K2.Beam(part['id'],part['name'], bcolor, scene, part['dimension'][0]);
+
+        } else if (part['type'] == 'FLOOR') {
+            k2part = new K2.Floor(part['id'],part['name'],part['color'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        } else if (part['type'] == 'WALL') {
+            k2part = new K2.Wall(part['id'],part['name'],part['color'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+
         } else if (part['type'] == 'METAL_ROD') {
             k2part = new K2.MetalRod(part['id'],part['name'],part['dimension'][0], part['dimension'][1],scene);
         } else if (part['type'] == 'METAL_BENT_ROD') {
             k2part = new K2.MetalBentRod(part['id'],part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],
                         bendLens, bendAngles,scene);
-       } else if (part['type'] == 'ANGLE_IRON') {
+        } else if (part['type'] == 'METAL_ANGLE_IRON') {
             k2part = new K2.AngleIron(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
-        } else if (part['type'] == 'FLAT_IRON') {
+        } else if (part['type'] == 'METAL_CHANNEL_IRON') {
+            k2part = new K2.ChannelIron(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2],  part['dimension'][3],scene);
+        } else if (part['type'] == 'METAL_FLAT_IRON') {
             k2part = new K2.FlatIron(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        } else if (part['type'] == 'METAL_FLAT_IRON_CUT') {
+            k2part = new K2.FlatIronCut(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'KATONSTRAIGHT') {
             k2part = new K2.KatoNStraight(part['id'],part['name'], part['dimension'][2], scene);
         } else if (part['type'] == 'KATONCURVE') {
@@ -128,14 +150,19 @@ class PartFactory {
             k2part = new K2.QuarterByX(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'PLYWOOD') {
             k2part = new K2.Plywood(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+
         } else if (part['type'] == 'BLANK_PIPE') {
             k2part = new K2.BlackPipe(part['id'],part['name'],part['dimension'][0], part['dimension'][1],  scene);
         }else if (part['type'] == 'COPPER_PIPE') {
             k2part = new K2.CopperPipe(part['id'],part['name'],part['dimension'][0], part['dimension'][1], scene);
+        }else if (part['type'] == 'COPPER_FLOOR_FLANGE') {
+            k2part = new K2.CopperFloorFlange(part['id'],part['name'],part['dimension'][0], part['dimension'][1], scene);
         }else if (part['type'] == 'COPPER_ELBOW') {
             k2part = new K2.CopperElbow(part['id'],part['name'],part['dimension'][0], part['dimension'][1], scene);
         }else if (part['type'] == 'COPPER_TEE') {
             k2part = new K2.CopperTee(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+
+
         } else if (part['type'] == 'BUSHING') {
             k2part = new K2.Bushing(part['id'],part['name'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'SPROCKET') {
