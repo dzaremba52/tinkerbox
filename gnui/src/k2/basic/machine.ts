@@ -13,7 +13,7 @@ class Machine {
     id: string;
     type: string;
     constructor(name: string, id: string, type: string) {
-        console.log("new machine",name)
+        //console.log("new machine",name)
         this.name = name;
         this.graph = new Graph();
         this.id = id;
@@ -22,7 +22,7 @@ class Machine {
 
  
     addPart(part: Part) {
-        console.log("addPart",part.id, part.name);
+        //console.log("addPart",part.id, part.name);
         this.parts.set(part.id, part);
         this.updateUids(part);
         this.graph.appendNode(new Node(part), 0);
@@ -109,7 +109,7 @@ class Machine {
         let index = part.id != null ? part.id.indexOf(".") : 0;
         let major = part.id != null ? part.id.substring(0,index) : "1" ;
         let minor = part.id != null ? part.id.substring(index+1) : "1";
-        console.log("updateUids",part.id, major,minor);
+        //console.log("updateUids",part.id, major,minor);
 
         let n = this.uids.get(major);
         if (n == null) {

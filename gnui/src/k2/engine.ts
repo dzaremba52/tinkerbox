@@ -403,10 +403,11 @@ class Engine {
   }
 
   getMachineJSON(user: String, machineName: String): Object {
+    //console.log("getMachineJSON "+machineName)
     let parts = [];
     this.machine.getParts().forEach((p) => {
       //console.log("rotation",p.mesh.rotation,"quaternion",p.mesh.rotationQuaternion)
-    //  console.log("part ", p);
+      //console.log("part ", p);
       let jp = {};
       jp['type'] = PartType[p.type];
       jp['name'] = p.name;
@@ -423,7 +424,7 @@ class Engine {
       // parts.push({'type':PartType[p.type], "name":p.name})
     })
     let machine = { machineName: machineName, userId: user, parts: parts };
-    console.log(JSON.stringify(machine));
+    //console.log(JSON.stringify(machine));
     //return JSON.stringify(machine);
     return machine;
   }
@@ -433,16 +434,18 @@ class Engine {
     let mname = data['machineName']
     let mtype = data['type']
     let uid = data['id']
+
+    console.log("load machine from json")
     //this.machine.dispose();
-    console.log(mname,mtype,uid)
+    //console.log(mname,mtype,uid)
     this.machine = new Machine(mname, uid, mtype);
 
     if (parts != null) {
-      console.log("num parts", parts.length);
+      //console.log("num parts", parts.length);
       parts.forEach((p) => {
 
         if (!p.hasOwnProperty('REM')) {
-          console.log("Load:",p)
+          //console.log("Load:",p)
           let part = PartFactory.createPartFromObject(p, this.scene);
           if (part != null) {
             this.machine.addPart(part);

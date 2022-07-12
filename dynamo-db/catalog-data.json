@@ -400,9 +400,9 @@
   "id" : "803",
   "name" : "Stairs",
   "group" : "FloorPlan",
-  "type" : "Stairs",
+  "type" : "STAIRS",
   "description" : "A Stair case",
-  "dimension" : [7,3,0,125],
+  "dimension" : [36, 84,0.125],
 "smallImage" : "stair.jpg"
 }
 ]

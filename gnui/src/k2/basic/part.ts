@@ -63,7 +63,7 @@ class Part {
   }
 
   setRotation(v : BABYLON.Vector3) {
-    console.log("setRotation: ",v);
+    //console.log("setRotation: ",v);
     this.rotation = v;
     this.mesh.rotation = v;
   }

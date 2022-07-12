@@ -59,7 +59,7 @@ export class CatalogComponent implements OnInit {
        x => {
          //console.log('next',x);
          JSON.parse(x).Items.forEach(p => {
-           console.log('part:',p);
+           //console.log('part:',p);
             this.parts.push(p);
            });
        },

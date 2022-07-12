@@ -24,11 +24,17 @@ class Stairs extends Part {
     this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: h},scene)
     this.mesh.visibility = 0;
 
-    let dh = .6
-    let dw = .4
-    let h1 = 0
-    while (h1 <= h) {
-        let m =  BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: 2},scene)
+    let dh = 8
+    let dw = 4
+    let h1 = h
+    let y = h;
+    while (h1 > 0) {
+        let m =  BABYLON.MeshBuilder.CreateBox(id, {height: 2, width: w, depth: 12},scene);
+        m.material = material;
+        this.mesh.addChild(m);
+        m.position = new BABYLON.Vector3(0,y,h1)
+        h1 -= dh;
+        y -= dh;
     }
   
 

@@ -7,7 +7,7 @@ class PartFactory {
     static createPart(part : Part, scene : BABYLON.Scene) : K2.Part {
         let k2part : K2.Part = null;
         //const color = this.getColorFromHex(part.color);
-        console.log('partType ',part.type,part.id, part.color);
+        //console.log('partType ',part.type,part.id, part.color);
         if (part.type == 'COLUMN') {
             k2part = new K2.Column(part.id,part.name, part.color, scene, part.dimension[0]);
         } else if (part.type == 'FLOOR') {
@@ -104,18 +104,18 @@ class PartFactory {
         }
         
 
-        console.log("rot=",rot[1],rot.y)
+        //console.log("rot=",rot[1],rot.y)
   
         const color = part['color'];
-        let locked : boolean = part['locked'] != null ? part['locked'] : false;
-        console.log(typeof pos, typeof rot)
+        let locked : boolean = part['locked'] != null ? part['locked'] : true;
+        //console.log(typeof pos, typeof rot)
         let bcolor = null;
         if (color != null) {
             bcolor = new BABYLON.Color3(color.r, color.g, color.b);
         }
         const bendLens = part['bendLens'];
         const bendAngles = part['bendAngles'];
-        console.log("create part position", position, "rotation ", rotation);
+        //console.log("create part position", position, "rotation ", rotation);
         //console.log('part type',part['type']);
         if (part['type'] == 'COLUMN') {
             k2part = new K2.Column(part['id'],part['name'], bcolor, scene, part['dimension'][0]); 
