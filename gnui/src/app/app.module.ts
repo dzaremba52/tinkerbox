@@ -24,6 +24,8 @@ import { FileUploadComponent } from './menubar/file-upload/file-upload.component
 import { FileSaveComponent } from './menubar/file-save/file-save.component';
 import { LoadersComponent } from './machine/loaders/loaders.component';
 import { SaveMachineComponent } from './machine/save-machine/save-machine.component';
+import { FooterComponent } from './footer/footer.component';
+import { ObjectComponent } from './dialogs/object/object.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -38,7 +40,9 @@ import { SaveMachineComponent } from './machine/save-machine/save-machine.compon
     FileUploadComponent,
     FileSaveComponent,
     LoadersComponent,
-    SaveMachineComponent
+    SaveMachineComponent,
+    FooterComponent,
+    ObjectComponent
   ],
   imports: [
     BrowserModule,
@@ -56,6 +60,6 @@ import { SaveMachineComponent } from './machine/save-machine/save-machine.compon
   ],
   providers: [],
   bootstrap: [AppComponent],
-  entryComponents:[ObjectEditorComponent]
+  entryComponents:[ObjectEditorComponent, ObjectComponent]
 })
 export class AppModule { }

@@ -14,7 +14,7 @@ import { Animator } from './animation/animator';
 import { AnimationEngine } from './animation/engine';
 import {Machine} from './basic/machine';
 import {UT, Axis} from './utils'
- 
+import {Listener} from './listener' 
 
 enum EngineState {
   STARTING,
@@ -48,6 +48,7 @@ class Engine {
   shiftKey: boolean = false;
   axis : string = "Y";
   state : EngineState = EngineState.IDLE;
+  listeners  = []
   public static getInstance(canvas): Engine {
     if (Engine.instance == null) {
       Engine.instance = new Engine(canvas);
@@ -104,7 +105,9 @@ class Engine {
     });
   }
 
- 
+ addListener(l : Listener) {
+   this.listeners.push(l);
+ }
 
   setSelected(p: Part) {
     if (this.selected != null) {
@@ -113,7 +116,11 @@ class Engine {
   //  this.planeRotation.attachedMesh = p.mesh;
     this.selected = p;
     p.onSelectStart();
-
+    let pos = this.selected.mesh.position;
+    for (var l of this.listeners) {
+      l.onSelect(p.id)
+      l.onTranslate(pos.x, pos.y, pos.z)
+    }
   }
 
   lockedSelected() {
@@ -240,7 +247,7 @@ class Engine {
     let dy = 0;
     let dz = 0;
     let div = 10;
-    console.log(this.scene.pointerX, this.scene.pointerY)
+    //console.log(this.scene.pointerX, this.scene.pointerY)
     switch (this.axis) {
       case "X" :
         dy = (this.startY - this.scene.pointerX)/div;
@@ -261,10 +268,14 @@ class Engine {
         this.startY = this.scene.pointerY;
         break;
     }
-console.log(dx,dy,dz);
+//console.log(dx,dy,dz);
     let p = this.selected.mesh.position;
     let v = new BABYLON.Vector3(p.x+dx,p.y+dy,p.z+dz);
     this.selected.setPosition(v);
+
+    for (var l of this.listeners) {
+      l.onTranslate(v.x, v.y, v.z);
+    }
 
   }
   showDefaultAxis() {

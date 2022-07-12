@@ -384,7 +384,7 @@
   "type" : "FLOOR",
   "description" : "A floor",
   "dimension" : [24,0.125,56],
-"smallImage" : "floor.png"
+"smallImage" : "concrete.jpg"
 
 }
 ,{
@@ -394,7 +394,15 @@
   "type" : "WALL",
   "description" : "A Wall",
   "dimension" : [10,7,0,125],
-"smallImage" : "wall.png"
-
+"smallImage" : "concrete2.jpg"
+}
+,{
+  "id" : "803",
+  "name" : "Stairs",
+  "group" : "FloorPlan",
+  "type" : "Stairs",
+  "description" : "A Stair case",
+  "dimension" : [7,3,0,125],
+"smallImage" : "stair.jpg"
 }
 ]

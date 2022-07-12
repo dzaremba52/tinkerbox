@@ -3,6 +3,7 @@ import {ObjectEditorComponent} from './dialogs/object-editor/object-editor.compo
 import {Engine} from '../k2/engine'
 import { NewMachineComponent } from './machine/new-machine/new-machine.component';
 import { User } from './domain/User';
+import {FooterComponent} from './footer/footer.component'
 import { PreferencesComponent } from './user/preferences/preferences.component';
 @Injectable({
   providedIn: 'root'
@@ -12,5 +13,6 @@ export class ConnectorService {
   public objectEditor: ObjectEditorComponent;
   public newMachine: NewMachineComponent;
   public preferences: PreferencesComponent;
+  public footer: FooterComponent;
   constructor() { }
 }

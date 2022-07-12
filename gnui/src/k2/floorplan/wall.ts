@@ -6,7 +6,7 @@ import * as BABYLON from 'babylonjs';
  * 10/20/20
  */
 class Wall extends Part {
-  default_image = "./assets/concrete.jpg"
+  default_image = "./assets/concrete2.jpg"
   constructor(id: string, n: string, image_name: string, w: number, h: number, d: number, scene: BABYLON.Scene) {
     super(id, n, PartType.WALL);
 

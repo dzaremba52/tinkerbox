@@ -14,6 +14,8 @@ class PartFactory {
             k2part = new K2.Floor(part.id,part.name,part.color, part.dimension[0], part.dimension[1],part.dimension[2], scene);
         } else if (part.type == 'WALL') {
             k2part = new K2.Wall(part.id,part.name,part.color, part.dimension[0], part.dimension[1],part.dimension[2], scene);
+        } else if (part.type == 'STAIRS') {
+            k2part = new K2.Stairs(part.id,part.name,part.dimension[0], part.dimension[1], scene);
          } else if (part.type == 'BEAM') {
             k2part = new K2.Beam(part.id,part.name,part.color, scene, part.dimension[0]);
         } else if (part.type == 'BASE') {
@@ -124,6 +126,8 @@ class PartFactory {
             k2part = new K2.Floor(part['id'],part['name'],part['color'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'WALL') {
             k2part = new K2.Wall(part['id'],part['name'],part['color'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
+        } else if (part['type'] == 'STAIRS') {
+            k2part = new K2.Stairs(part['id'],part['name'],part['dimension'][0], part['dimension'][1], scene);
 
         } else if (part['type'] == 'METAL_ROD') {
             k2part = new K2.MetalRod(part['id'],part['name'],part['dimension'][0], part['dimension'][1],scene);

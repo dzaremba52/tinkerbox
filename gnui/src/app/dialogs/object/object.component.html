@@ -1,0 +1,22 @@
+<h1 mat-dialog-title>{{data.id}}</h1>
+<div mat-dialog-content>
+<mat-form-field>   
+        <mat-label>Position</mat-label>       
+        <input matInput type=text [(ngModel)]="position" placeholder="Ex. -1.5,4.75,0" > 
+</mat-form-field>
+<mat-form-field>
+        <mat-label>Rotation</mat-label>       
+        <input matInput type=text [(ngModel)]="rotation" placeholder="Ex. 45,90,0" > 
+</mat-form-field>
+
+
+
+
+</div>
+
+<div mat-dialog-actions>
+
+  <button mat-button (click)="onClose()">Close</button>
+  <button mat-button (click)="onUpdate()">Update</button>
+</div>
+

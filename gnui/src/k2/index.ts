@@ -60,3 +60,4 @@ export * from './rbs/parts/gateswitch'
 
 export * from './floorplan/floor'
 export * from './floorplan/wall'
+export * from './floorplan/stairs'

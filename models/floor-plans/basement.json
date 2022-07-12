@@ -1,9 +1,28 @@
 {"machineName":"basement","userId":"dzaremba",
     "parts":[
 
-        {"type":"BASE","id":"b1","position":{"x":0,"y":-1,"z":0},"rotation":{"x":0,"y":0,"z":0},
-        "dimension":[101,182,1],"color":{"r":0.34,"g":0.54,"b":0.34}}
-
+        {"type":"FLOOR","id":"b1","position":{"x":0,"y":-0.1,"z":0},"rotation":{"x":0,"y":0,"z":0},
+        "dimension":[314,0.125,498]}
+        ,{"type":"WALL","id":"w1","position":{"x":12,"y":42,"z":-249},"rotation":{"x":0,"y":0,"z":0},
+            "dimension":[290,84,0.125]}
+        ,{"type":"WALL","id":"w2","position":{"x":-130,"y":42,"z":-92.52},"rotation":{"x":0,"y":1.57,"z":0},
+            "dimension":[312,84,0.125]}
+        ,{"type":"WALL","id":"w3","position":{"x":-142,"y":42,"z":61.5},"rotation":{"x":0,"y":0,"z":0},
+            "dimension":[24,84,0.125]}
+        ,{"type":"WALL","id":"w4","position":{"x":-154,"y":42,"z":150},"rotation":{"x":0,"y":1.57,"z":0},
+            "dimension":[180,84,0.125]}
+        ,{"type":"WALL","id":"w5","position":{"x":-47,"y":42,"z":240},"rotation":{"x":0,"y":0,"z":0},
+            "dimension":[222,84,0.125]}
+        ,{"type":"WALL","id":"w6","position":{"x":64,"y":42,"z":152},"rotation":{"x":0,"y":1.57,"z":0},
+            "dimension":[184,84,0.125]}
+        ,{"type":"WALL","id":"w7","position":{"x":108,"y":42,"z":59},"rotation":{"x":0,"y":0,"z":0},
+            "dimension":[96,84,0.125]}
+        ,{"type":"WALL","id":"w8","position":{"x":156,"y":42,"z":-95},"rotation":{"x":0,"y":1.57,"z":0},
+            "dimension":[312,84,0.125]}
+   
+    
+    
+    
 
     ]
       

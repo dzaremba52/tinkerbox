@@ -85,7 +85,8 @@ enum PartType {
 
   FLOOR,
   WALL,
-  
+  STAIRS,
+
   CUBOID,
   SPHERE,
   ROD,
