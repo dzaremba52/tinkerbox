@@ -16,7 +16,13 @@ class PartFactory {
             k2part = new K2.Wall(part.id,part.name,part.color, part.dimension[0], part.dimension[1],part.dimension[2], scene);
         } else if (part.type == 'STAIRS') {
             k2part = new K2.Stairs(part.id,part.name,part.dimension[0], part.dimension[1], scene);
-         } else if (part.type == 'BEAM') {
+        } else if (part.type == 'WORKBENCH') {
+            k2part = new K2.WorkBench(part.id,part.name,part.subType, part.dimension[0],part.dimension[1],part.dimension[2], scene);
+        } else if (part.type == 'DOOR') {
+            k2part = new K2.Door(part.id,part.name,part.subType, part.color,part.dimension[0],part.dimension[1],part.dimension[2], scene);
+        } else if (part.type == 'WINDOW') {
+            k2part = new K2.Window(part.id,part.name,part.subType, part.color,part.dimension[0],part.dimension[1],part.dimension[2], scene);
+       } else if (part.type == 'BEAM') {
             k2part = new K2.Beam(part.id,part.name,part.color, scene, part.dimension[0]);
         } else if (part.type == 'BASE') {
             k2part = new K2.Base(part.id,part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
@@ -115,6 +121,7 @@ class PartFactory {
         }
         const bendLens = part['bendLens'];
         const bendAngles = part['bendAngles'];
+        const subType = part['subType']
         //console.log("create part position", position, "rotation ", rotation);
         //console.log('part type',part['type']);
         if (part['type'] == 'COLUMN') {
@@ -128,6 +135,12 @@ class PartFactory {
             k2part = new K2.Wall(part['id'],part['name'],part['color'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);
         } else if (part['type'] == 'STAIRS') {
             k2part = new K2.Stairs(part['id'],part['name'],part['dimension'][0], part['dimension'][1], scene);
+        } else if (part['type'] == 'WORKBENCH') {
+            k2part = new K2.WorkBench(part['id'],part['name'],part['subType'],part['dimension'][0], part['dimension'][1],part['dimension'][2], scene);
+        } else if (part['type'] == 'DOOR') {
+            k2part = new K2.Door(part['id'],part['name'],part['subType'],part['color'],part['dimension'][0], part['dimension'][1],part['dimension'][2], scene);
+        } else if (part['type'] == 'WINDOW') {
+            k2part = new K2.Window(part['id'],part['name'],part['subType'],part['color'],part['dimension'][0], part['dimension'][1],part['dimension'][2], scene);
 
         } else if (part['type'] == 'METAL_ROD') {
             k2part = new K2.MetalRod(part['id'],part['name'],part['dimension'][0], part['dimension'][1],scene);

@@ -405,4 +405,44 @@
   "dimension" : [36, 84,0.125],
 "smallImage" : "stair.jpg"
 }
+,{
+  "id" : "804",
+  "name" : "Wood WorkBench",
+  "group" : "FloorPlan",
+  "type" : "WORKBENCH",
+  "description" : "A wood workbench",
+  "dimension" : [96, 40, 28],
+  "subType" : "WOOD",
+"smallImage" : "workbench-wood.jpg"
+}
+,{
+  "id" : "805",
+  "name" : "Metal WorkBench",
+  "group" : "FloorPlan",
+  "type" : "WORKBENCH",
+  "description" : "A metal workbench",
+  "dimension" : [96, 40, 28],
+  "subType" : "METAL",
+"smallImage" : "workbench-metal.jpg"
+}
+,{
+  "id" : "806",
+  "name" : "Door",
+  "group" : "FloorPlan",
+  "type" : "DOOR",
+  "description" : "A door",
+  "dimension" : [40, 84, 2],
+  "subType" : "WOOD",
+"smallImage" : "door.jpg"
+}
+,{
+  "id" : "807",
+  "name" : "Window",
+  "group" : "FloorPlan",
+  "type" : "WINDOW",
+  "description" : "A window",
+  "dimension" : [36, 20, 4],
+  "subType" : "CASEMENT",
+"smallImage" : "window-casement.jpg"
+}
 ]

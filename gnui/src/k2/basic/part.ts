@@ -9,6 +9,7 @@ class Part {
   name: string;
   id: string;
   type: PartType;
+  subType: string;
   mesh: BABYLON.Mesh;
   position: BABYLON.Vector3;
   rotation: BABYLON.Vector3;
@@ -86,6 +87,9 @@ enum PartType {
   FLOOR,
   WALL,
   STAIRS,
+  WORKBENCH,
+  WINDOW,
+  DOOR,
 
   CUBOID,
   SPHERE,

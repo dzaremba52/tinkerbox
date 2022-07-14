@@ -174,8 +174,9 @@ class Engine {
                 if (part != null && !part.isLocked()) {
                   this.setSelected(part);
                   console.log("found selected in machine")
+                  this.k2camera.camera.detachControl() ;  
                 } 
-                this.k2camera.camera.detachControl() ;               
+             
               }
               //let ray = scene.createPickingRay(scene.pointerX+187, scene.pointerY+40, BABYLON.Matrix.Identity(),this.camera ,true);
               //var hit = scene.pickWithRay(ray);
@@ -420,6 +421,7 @@ class Engine {
       jp['color'] = p.color;
       jp['textureFile'] = p.textureFile;
       jp['locked'] = p.locked;
+      jp['subType'] = p.subType;
       parts.push(jp);
       // parts.push({'type':PartType[p.type], "name":p.name})
     })

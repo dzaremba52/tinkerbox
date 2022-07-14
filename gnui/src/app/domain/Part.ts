@@ -3,6 +3,7 @@ class Part {
     description : string;
     id : string;
     group: string;
+    subType : string;
     smallImage : string;  
     type : string;
     dimension : number[];
