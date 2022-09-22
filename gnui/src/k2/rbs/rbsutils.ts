@@ -10,6 +10,25 @@ class RU {
 
     static color = new BABYLON.Color3(0.75,0.75,0.75);
 
+    static create_bushing(len: number, diameter: number,  scene: BABYLON.Scene) {
+
+        var path = [
+            new BABYLON.Vector3(len/2, 0, 0.0),
+            new BABYLON.Vector3(-len/2, 0, 0.0)
+          ];
+        var mesh = BABYLON.MeshBuilder.CreateTube("t1", {path: path, radius: diameter/2, 
+                sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: true}, scene);
+        let color = new BABYLON.Color3(0.70,0.45,0.26);        
+        const material = new BABYLON.StandardMaterial('Text', scene);
+        material.backFaceCulling = false;
+        material.specularColor = color;
+        material.ambientColor = color;
+        material.diffuseColor = color;
+        mesh.material = material;
+           
+        return mesh;
+    }
+
     static create_rod( len : number, diameter : number, scene : BABYLON.Scene) {
         let mesh = BABYLON.MeshBuilder.CreateCylinder('r', {height : len, diameter : diameter}, scene);
         

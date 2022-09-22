@@ -376,7 +376,25 @@
 "smallImage" : "rbs_spiral.png"
 
 }
+,{
+  "id" : "706",
+  "name" : "Gate Switch",
+  "group" : "RBS",
+  "type" : "RBS_GATE_SWITCH",
+  "description" : "Spiral",
+  "dimension" : [12, 360,0.125,1.25],
+"smallImage" : "rbs_gate_switch.png"
 
+},{
+  "id" : "707",
+  "name" : "Railroad Switch",
+  "group" : "RBS",
+  "type" : "RBS_RR_SWITCH",
+  "description" : "Spiral",
+  "dimension" : [12, 360,0.125,1.25],
+"smallImage" : "rbs_rr_switch.png"
+
+}
 ,{
   "id" : "801",
   "name" : "Floor",
@@ -444,5 +462,14 @@
   "dimension" : [36, 20, 4],
   "subType" : "CASEMENT",
 "smallImage" : "window-casement.jpg"
+}
+,{
+  "id" : "808",
+  "name" : "Post",
+  "group" : "FloorPlan",
+  "type" : "POST",
+  "description" : "A post",
+  "dimension" : [4, 84, 4],
+"smallImage" : "post.jpg"
 }
 ]

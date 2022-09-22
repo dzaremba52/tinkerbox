@@ -131,6 +131,7 @@ enum PartType {
   RBS_LOOP,
   RBS_SPIRAL,
   RBS_BUMPS,
-  RBS_GATE_SWITCH
+  RBS_GATE_SWITCH,
+  RBS_RR_SWITCH
 }
 export {Part, PartType};

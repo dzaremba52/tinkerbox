@@ -27,7 +27,7 @@ class CurveSegment extends Segment {
         //     t = .2;
         // }
         return speed;
-    }
+    } 
 
     computeSpeed(inSpeed : number) : number {
         let sdelta = (this.p1.y-this.p2.y);
@@ -48,8 +48,8 @@ class CurveSegment extends Segment {
     }
     getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
-        let x = (Math.sin(UT.ToRad(this.traveled)) * this.radius);
-        let z = (Math.cos(UT.ToRad(this.traveled)) * this.radius);
+        let x = (Math.sin(UT.ToRad(this.traveled)) * this.radius)-this.p1.x;
+        let z = (Math.cos(UT.ToRad(this.traveled)) * this.radius)-this.p1.z;
         let y = 0;
         this.traveled += amt;
         let newPos = new Vector3(x,y,z)

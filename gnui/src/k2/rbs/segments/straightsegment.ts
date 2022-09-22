@@ -19,7 +19,7 @@ class StraightSegment extends Segment {
      * a funtion to compute how much an object should travel this step
      */
     amtToTravel(speed : number) : number {
-         return speed;
+         return speed; 
     }
 
     computeSpeed(inSpeed : number) : number {

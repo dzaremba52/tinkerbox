@@ -10,7 +10,7 @@ class RBSCurve extends Part {
     constructor(id: string, n : string, radius: number, degrees: number, diameter : number, width : number, scene : BABYLON.Scene) {
         super(id,n, PartType.RBS_CURVE);
         this.dimension[0] = degrees;
-        this.dimension[1] = diameter;
+        this.dimension[1] = diameter; 
         this.dimension[2] = width;
         this.dimension[3] = radius;
         console.log("curve","id",id,"radius",radius,"degrees",degrees,"diameter",diameter,"width",width)
@@ -46,22 +46,22 @@ class RBSCurve extends Part {
         let x = 0;
         let z = 0;
 
-        let mesh = BABYLON.Mesh.CreateBox(this.name, 0.5);
+        let mesh = BABYLON.Mesh.CreateBox(this.name, 2.5);
         x = Math.sin(UT.ToRad(0)) * radius;
         z = Math.cos(UT.ToRad(0)) * radius;
         mesh.position.x = x;
         mesh.position.z = z;
         this.endPoints.push(mesh);
-        //mesh.isVisible = false;
+        mesh.isVisible = true;
         this.mesh.addChild(mesh);
 
-        mesh = BABYLON.Mesh.CreateBox(this.name, 0.5);
+        mesh = BABYLON.Mesh.CreateBox(this.name, 2.5);
         x = Math.sin(UT.ToRad(degrees)) * radius;
         z = Math.cos(UT.ToRad(degrees)) * radius;
         mesh.position.x = x;
         mesh.position.z = z;
         this.endPoints.push(mesh);
-        //mesh.isVisible = false;
+        mesh.isVisible = true;
         this.mesh.addChild(mesh);
     }
     getSegment() : Segment{

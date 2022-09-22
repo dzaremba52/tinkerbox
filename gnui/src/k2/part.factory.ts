@@ -22,7 +22,10 @@ class PartFactory {
             k2part = new K2.Door(part.id,part.name,part.subType, part.color,part.dimension[0],part.dimension[1],part.dimension[2], scene);
         } else if (part.type == 'WINDOW') {
             k2part = new K2.Window(part.id,part.name,part.subType, part.color,part.dimension[0],part.dimension[1],part.dimension[2], scene);
-       } else if (part.type == 'BEAM') {
+        } else if (part.type == 'POST') {
+            k2part = new K2.Post(part.id,part.name,part.color,part.dimension[0],part.dimension[1], scene);
+
+        } else if (part.type == 'BEAM') {
             k2part = new K2.Beam(part.id,part.name,part.color, scene, part.dimension[0]);
         } else if (part.type == 'BASE') {
             k2part = new K2.Base(part.id,part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
@@ -75,6 +78,8 @@ class PartFactory {
             k2part = new K2.RBSStraight(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         }  else if (part.type == 'RBS_GATE_SWITCH') {
             k2part = new K2.RBSGateSwitch(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
+        }  else if (part.type == 'RBS_RR_SWITCH') {
+            k2part = new K2.RBSRRSwitch(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],scene);
         }   else if (part.type == 'RBS_CURVE') {
             k2part = new K2.RBSCurve(part.id,part.name,part.dimension[0], part.dimension[1],part.dimension[2],part.dimension[3],scene);
         }   else if (part.type == 'RBS_SPIRAL') {
@@ -141,6 +146,9 @@ class PartFactory {
             k2part = new K2.Door(part['id'],part['name'],part['subType'],part['color'],part['dimension'][0], part['dimension'][1],part['dimension'][2], scene);
         } else if (part['type'] == 'WINDOW') {
             k2part = new K2.Window(part['id'],part['name'],part['subType'],part['color'],part['dimension'][0], part['dimension'][1],part['dimension'][2], scene);
+        } else if (part['type'] == 'POST') {
+            k2part = new K2.Post(part['id'],part['name'],part['color'],part['dimension'][0], part['dimension'][1], scene);
+
 
         } else if (part['type'] == 'METAL_ROD') {
             k2part = new K2.MetalRod(part['id'],part['name'],part['dimension'][0], part['dimension'][1],scene);
@@ -198,6 +206,8 @@ class PartFactory {
             k2part = new K2.RBSLoop(part['id'],part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],part['dimension'][3],scene);
         }  else if (part['type'] == 'RBS_GATE_SWITCH') {
             k2part = new K2.RBSGateSwitch(part['id'],part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],scene);
+        }  else if (part['type'] == 'RBS_RR_SWITCH') {
+            k2part = new K2.RBSRRSwitch(part['id'],part['name'],part['dimension'][0], part['dimension'][1],part['dimension'][2],scene);
        }  else if (part['type'] == 'RBS_SPIRAL') {
             k2part = new K2.RBSSpiral(part['id'],part['name'],part['dimension'][0], part['dimension'][1],
                 part['dimension'][2],part['dimension'][3],part['dimension'][4],part['dimension'][5],scene);

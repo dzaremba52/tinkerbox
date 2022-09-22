@@ -1,6 +1,6 @@
 import {Vector3} from 'babylonjs';
 
-abstract class Segment {
+abstract class Segment { 
 
     distance: number = 0; // how far must object travel in segment
     traveled: number = 0; // how far has it gone so far
