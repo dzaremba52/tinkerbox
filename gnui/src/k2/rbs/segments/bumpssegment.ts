@@ -2,19 +2,27 @@ import {Segment} from '../../animation/segment'
 import {UT} from '../../utils'
 import {Vector3} from 'babylonjs';
 class BumpsSegment extends Segment {
+    atEnd() {
+        throw new Error('Method not implemented.');
+    }
+    getRotation(current: Vector3, speed: number): Vector3 {
+        throw new Error('Method not implemented.');
+    }
     p1 : Vector3;
     p2 : Vector3;
     height : number;
     SC:number = 500;
     angle : number = 0;
     da : number = 10;
+    distance : number = 0;
+    traveled : number = 0;
     constructor(p1 : Vector3, p2 : Vector3, t : Vector3, r: Vector3, 
      length: number,  height: number ) {
         super();
         this.p1 = p1.clone();
         this.p2 = p2.clone();
-        this.translation = t;
-        this.rotation = r;
+        ////this.translation = t;
+        //this.rotation = r;
         this.distance = length;
         this.height = height;
         }

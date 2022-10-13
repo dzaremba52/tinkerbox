@@ -52,7 +52,7 @@ class RBSCurve extends Part {
         mesh.position.x = x;
         mesh.position.z = z;
         this.endPoints.push(mesh);
-        mesh.isVisible = true;
+        mesh.isVisible = false;
         this.mesh.addChild(mesh);
 
         mesh = BABYLON.Mesh.CreateBox(this.name, 2.5);
@@ -61,7 +61,7 @@ class RBSCurve extends Part {
         mesh.position.x = x;
         mesh.position.z = z;
         this.endPoints.push(mesh);
-        mesh.isVisible = true;
+        mesh.isVisible = false;
         this.mesh.addChild(mesh);
     }
     getSegment() : Segment{
@@ -69,8 +69,9 @@ class RBSCurve extends Part {
         this.endPoints[1].computeWorldMatrix(true);
         let c1 = this.endPoints[0].getBoundingInfo().boundingBox.centerWorld;
         let c2 = this.endPoints[1].getBoundingInfo().boundingBox.centerWorld;      
-        console.log('get segment',c1,c2)   
-        return new CurveSegment(c2,c1, this.dimension[3], this.dimension[0])
+        console.log('get curve segment',c1,c2,this.dimension[3],this.dimension[0])   
+        console.log("curve rotation",this.rotation)
+        return new CurveSegment(c2,c1, this.dimension[3], this.dimension[0], this.rotation)
     }
 
   

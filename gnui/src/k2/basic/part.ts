@@ -59,7 +59,7 @@ class Part {
   }
   setPosition(v : BABYLON.Vector3) {
     //console.log("setPosition: ",v);
-    this.position = v;
+    this.position = v.clone();
     this.mesh.position = v;
   }
 
@@ -77,7 +77,7 @@ class Part {
   }
 
   getPosition() : BABYLON.Vector3 {
-    return this.rotation;
+    return this.position;
   }
 }
 

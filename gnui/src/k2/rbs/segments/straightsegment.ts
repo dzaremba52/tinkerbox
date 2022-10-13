@@ -5,15 +5,24 @@ import {Vector3} from 'babylonjs';
 let SC  = 1000;
 
 class StraightSegment extends Segment {
+    reset() {
+        this.traveled = 0;
+    }
 
     p1 : Vector3;
     p2 : Vector3;
-
+    distance : number;
+    traveled: number;
      constructor(p1 : Vector3, p2 : Vector3) {
         super();
         this.p1 = p1.clone();
         this.p2 = p2.clone();
         this.distance = UT.distance(p1, p2);
+        this.traveled = 0;
+    }
+
+    atEnd() : boolean {
+        return this.traveled > this.distance;
     }
     /**
      * a funtion to compute how much an object should travel this step
@@ -29,10 +38,15 @@ class StraightSegment extends Segment {
         //return inSpeed;
         return newSpeed;
     }
-    amtToRotate(speed : number) : number {
+    amtToRotateZ(speed : number) : number {
         let a = this.amtToTravel(speed) * 30;
         console.log("amtToRotate",a)
         return UT.ToRad(a);
+    }
+
+    getRotation(current : Vector3, speed : number) : Vector3 {
+        let a = this.amtToTravel(speed) * 30;
+        return new Vector3(0,0, UT.ToRad(a)) ;       
     }
     getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);

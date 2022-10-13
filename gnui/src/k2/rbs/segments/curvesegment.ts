@@ -5,18 +5,39 @@ import {Vector3} from 'babylonjs';
 let SC  = 500;
 
 class CurveSegment extends Segment {
+    reset() {
+        this.traveled = 0;
+    }
+    atEnd() {
+        return this.startAngle + this.traveled > this.endAngle;
+    }
+    getRotation(current: Vector3, speed: number): Vector3 {
+        let a = this.amtToTravel(speed)/.01
+        return new Vector3(0,0, UT.ToRad(a)) ; 
+    }
 
     p1 : Vector3;
     p2 : Vector3;
     radius : number;
     degrees : number;
-     constructor(p1 : Vector3, p2 : Vector3, radius: number, degrees: number) {
+    distance: number;
+    traveled : number;
+    speed : number;
+    rotation: Vector3;
+    startAngle : number;
+    endAngle : number;
+     constructor(p1 : Vector3, p2 : Vector3, radius: number, degrees: number, rotate : Vector3) {
         super();
         this.p1 = p1.clone();
         this.p2 = p2.clone();
         this.radius = radius;
-        this.degrees = degrees;
         this.distance = degrees;
+        this.traveled =0;
+        this.speed = 5;
+        this.rotation = rotate;
+        this.startAngle = UT.FromRad(this.rotation.y+1.57);
+        this.endAngle = this.startAngle + degrees;
+        console.log("curve segment rotation from ",this.startAngle,"to", this.endAngle)
     }
     /**
      * a funtion to compute how much an object should travel this step
@@ -26,7 +47,7 @@ class CurveSegment extends Segment {
         // if (t == 0) {
         //     t = .2;
         // }
-        return speed;
+        return speed*10;
     } 
 
     computeSpeed(inSpeed : number) : number {
@@ -40,16 +61,16 @@ class CurveSegment extends Segment {
         }
         newSpeed = 1;
         console.log(inSpeed, sdelta, newSpeed)
-        return newSpeed;
+        return newSpeed*10;
     }
     amtToRotate(speed : number) : number {
-        let a = this.amtToTravel(speed)/.01
+        let a = this.amtToTravel(speed*this.speed)/1
         return UT.ToRad(a);
     }
     getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
-        let x = (Math.sin(UT.ToRad(this.traveled)) * this.radius)-this.p1.x;
-        let z = (Math.cos(UT.ToRad(this.traveled)) * this.radius)-this.p1.z;
+        let x = (Math.sin(UT.ToRad(this.startAngle+this.traveled)) * this.radius); //-this.p1.x;
+        let z = (Math.cos(UT.ToRad(this.startAngle+this.traveled)) * this.radius); //-this.p1.z;
         let y = 0;
         this.traveled += amt;
         let newPos = new Vector3(x,y,z)

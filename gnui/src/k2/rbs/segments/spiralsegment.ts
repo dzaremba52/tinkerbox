@@ -5,6 +5,15 @@ import {Vector3} from 'babylonjs';
 let SCz  = .1;
 let SC  = 800;
 class SpiralSegment extends Segment {
+    reset() {
+        throw new Error('Method not implemented.');
+    }
+    atEnd() {
+        throw new Error('Method not implemented.');
+    }
+    getRotation(current: Vector3, speed: number): Vector3 {
+        throw new Error('Method not implemented.');
+    }
 
     p1 : Vector3;
     p2 : Vector3;
@@ -13,13 +22,17 @@ class SpiralSegment extends Segment {
     dy : number;
     dr : number;
     down : number;
+    distance : number;
+    traveled : number;
+    rotation : Vector3;
+    translation: Vector3;
      constructor(p1 : Vector3, p2 : Vector3, t : Vector3, r: Vector3, 
         radius: number, degrees: number, dy : number, dr : number) {
         super();
         this.p1 = p1.clone();
         this.p2 = p2.clone();
-        this.translation = t;
-        this.rotation = r;
+      //  this.translation = t;
+       // this.rotation = r;
         this.radius = radius;
         this.degrees = degrees;
         this.distance = degrees;

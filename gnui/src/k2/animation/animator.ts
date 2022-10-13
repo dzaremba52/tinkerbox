@@ -19,55 +19,36 @@ class Animator {
     name: string;
     state: AnimationState;
     segment: Segment = null;
-    machine: Machine;
     startAt: Part;
     atEnd: boolean = false; 
     part : Part;
+    speed: Number;
     constructor(name: string, machine: Machine, model: Actor, startAt: Part) {
         this.name = name;
-        this.machine = machine;
         this.actor = model;
         this.startAt = startAt;
         this.state = AnimationState.STARTING;
+        this.speed = 1;
         console.log('new animator',name,model,startAt);
     }
 
     start() {
         console.log('starting animation of ', this.name);
-        this.actor.speed = 0.1
-        // this.graph = new Graph();
-        // let mgraph = this.machine.graph;
-        // mgraph.reset();
-        // while (mgraph.hasNext(0)) {
-        //     let n = mgraph.next(0);
-        //     let p = n.data as RBSPart;
-        //     if (p.hasSegment) {
-        //         let s: Segment = p.getSegment();
-        //         s.reset()
-        //         this.graph.appendNode(new Node(s), 0);
-        //         console.log("next ", n, p.name, p.getSegment());
-        //     }
-        // }
-        // this.graph.reset();
-        // this.graph.next(0)
         this.atEnd = false;
         this.part = this.startAt;
         this.segment = this.startAt.getSegment()
         let pos = this.segment.getStartPosition();
         console.log("start",this.actor.part)
-        this.actor.part.setPosition(pos);
-        console.log("..... speed :",this.actor.speed)
+        this.actor.setPosition(pos);
     }
     step() {
         if ((this.segment != null) && !this.atEnd) {
             if (!this.segment.atEnd()) {
-                //console.log('Animator ',this.name,"step",this.segment.getNextPosition(this.model.getCurrentPosition(), this.speed))
-                this.actor.speed = this.segment.computeSpeed(this.actor.speed);
-                this.actor.part.setPosition(this.segment.getNextPosition(this.actor.part.getPosition(), this.actor.speed));
-                let r = this.segment.amtToRotate(this.actor.speed);
-                //console.log("amount to rotate",r)
-                let rot = new BABYLON.Vector3(0,0,r)
-                this.actor.part.rotate(rot)
+                let pos = this.actor.getPosition().clone();
+                let speed = this.actor.getSpeed()
+                this.actor.setPosition(this.segment.getNextPosition(pos, speed));
+                this.actor.setRotation(this.segment.getRotation(pos, speed));
+                this.actor.computeNewSpeed(pos);
             } else {
                 //console.log('atEnd',this.model.position)
                 if (this.part.children.length > 0) {
