@@ -1,0 +1,24 @@
+{"machineName":"rbs-test-1","userId":"dzaremba",
+    "parts":[
+        {"type":"RBS_BALL","id":"b1","position":{"x":0,"y":0.4,"z":0},
+        "rotation":{"x":0,"y":0,"z":0},"dimension":[0.75],"textureFile":"red.jpg"}  
+
+        ,{"type":"RBS_FRAME_RECTANGLE","id":"s1","position":{"x":0,"y":0,"z":0},
+            "rotation":{"x":0,"y":0,"z":0.0}, "dimension":[29, 19.25]}  
+
+        ,{"type":"RBS_U_STARTER","id":"s1","position":{"x":13,"y":12,"z":0},
+            "rotation":{"x":0,"y":0,"z":0.0}, "dimension":[12, 8]}  
+
+
+    ],
+    "connections" : [ 
+
+
+
+      ],
+       "animators" : [  
+        {"id" : "a1", "model": "b1", "startAt" : "s1"}
+       ]
+    }
+
+  

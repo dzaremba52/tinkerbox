@@ -29,6 +29,39 @@ class RU {
         return mesh;
     }
 
+    static create_square_rod(id: string, len: number, diameter: number, scene: BABYLON.Scene) {
+        let color = new BABYLON.Color3(0.75,0.75,0.75);
+        var mesh = BABYLON.MeshBuilder.CreateBox(id, {height: len, width: diameter, depth: diameter});
+  
+    const material = new BABYLON.StandardMaterial('Text', scene);
+    material.backFaceCulling = false;
+    material.specularColor = color;
+    material.ambientColor = color;
+    material.diffuseColor = color;
+    mesh.material = material;
+    return mesh;
+  
+    }
+
+    static create_bent_rod(len1 : number, len2:number, degree:number, radius:number, diameter:number, scene: BABYLON.Scene) {
+        let mesh = BABYLON.MeshBuilder.CreateBox("gate", {height: 1, width: 1, depth: 1},scene)
+        mesh.visibility = 0;
+
+        let m1 = RU.create_rod(len1, diameter, scene);
+        m1.rotation.z = 1.57;
+        m1.position.x = -len1/2;
+        m1.position.z = radius;
+        mesh.addChild(m1);
+        let c = RU.create_curved_rod(Axis.Y, radius, diameter, 180, scene);
+        mesh.addChild(c);
+        let m2 = RU.create_rod(len2, diameter, scene);
+        m2.position.z = -radius;
+        m2.position.x = -len2/2;
+        m2.rotation.z = 1.57;
+        mesh.addChild(m2);
+        return mesh;
+       
+    }
     static create_rod( len : number, diameter : number, scene : BABYLON.Scene) {
         let mesh = BABYLON.MeshBuilder.CreateCylinder('r', {height : len, diameter : diameter}, scene);
         

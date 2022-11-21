@@ -58,6 +58,9 @@ export * from './rbs/parts/spiral'
 export * from './rbs/parts/bumps'
 export * from './rbs/parts/gateswitch'
 export * from './rbs/parts/rrswitch'
+export * from "./rbs/frames/rectangle"
+export * from "./rbs/composite/ustarter"
+export * from "./rbs/composite/twolevelstarted"
 
 export * from './floorplan/floor'
 export * from './floorplan/wall'

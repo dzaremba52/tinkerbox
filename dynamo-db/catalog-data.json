@@ -393,6 +393,30 @@
   "description" : "Spiral",
   "dimension" : [12, 360,0.125,1.25],
 "smallImage" : "rbs_rr_switch.png"
+},{
+  "id" : "709",
+  "name" : "U Starter",
+  "group" : "RBS",
+  "type" : "RBS_U_STARTER",
+  "description" : "Spiral",
+  "dimension" : [12, 8,0],
+"smallImage" : "ustarter.png"
+},{
+  "id" : "710",
+  "name" : "TwoLevel Starter",
+  "group" : "RBS",
+  "type" : "RBS_TWO_LEVEL_STARTER",
+  "description" : "Spiral",
+  "dimension" : [12, 8,0],
+"smallImage" : "twolevelstarter.png"
+},{
+  "id" : "708",
+  "name" : "Rectangle Frame",
+  "group" : "RBS",
+  "type" : "RBS_Frame_Rectangle",
+  "description" : "Spiral",
+  "dimension" : [24, 12,1.25],
+"smallImage" : "rbs_frame.png"
 
 }
 ,{
