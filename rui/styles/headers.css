@@ -1,9 +1,15 @@
+.header {
+    position: fixed;
+    width:100%;
+    top:0px;
+    left:0px;
+    z-index: 1;
 
+}
 .logo-icon-left {
     height:32px;
-    margin-top: 12px;
+    margin-top: 6px;
     margin-left:10px;
-    margin-right: 10px;
 }
 .logo-icon-right {
     height:24px;
@@ -15,11 +21,27 @@
     height:50px;
     background-color:white;
     display:grid; 
-    grid-template-columns: 1fr 1fr 1fr
+    grid-template-columns: 1fr 1fr 1fr; 
+     
 }
 .top-header-button {
     border:none;
     background-color:white;
+    margin-top:6px;
+    color:blue;
+    font-size:16px;
+    height:40px;
+    
+}
+.user-button {
+    border:none;
+    background-color:white;
+    margin-top:6px;
+    margin-right:16px;
+    color:black;
+    font-size:18px;
+    height:40px;
+    
 }
 .bot-header {
     height:50px;
@@ -36,12 +58,41 @@
     margin-left:3px;
 }
 .icon-3d {
-    height:36px;
-    margin-top:6px;
+    height:30px;
+    margin-top:12px;
     margin-left:12px;
 }
 .icon-run {
-    height:36px;
-    margin-top:6px;
+    height:30px;
+    margin-top:12px;
     margin-left:20px;
+}
+.product-name {
+    font-size:18px;
+    font-weight:bold;
+    color:blue;
+    margin-top:2px;
+    border:none;
+    background-color: white;
+    margin-right:20px;
+    height:44px;
+ 
+}
+.machine-label {
+    color:blue;
+    margin-right:3px;
+    font-size:18px;
+}
+.machine-name {
+    font-weight:bold;
+    margin-top:17px;
+    margin-left:6px;
+}
+.user-picture {
+    height:24px;
+    margin-top: 16px;
+    margin-left:10px;
+    margin-right: 10px;
+    border-radius: 16px;
+   
 }

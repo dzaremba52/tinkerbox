@@ -1,0 +1,9 @@
+.sidebar {
+    position:fixed;
+    top:160px;
+    border-bottom-right-radius:0px;
+    bottom:0px;
+    width:160px;
+    right:0px;
+    background-color: aqua;
+}

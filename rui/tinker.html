@@ -3,14 +3,24 @@
     <head>
         <title>RBS Builder</title>
         <link rel="stylesheet" href="styles/headers.css">
+        <link rel="stylesheet" href="styles/sidebar.css">
+        <link rel="stylesheet" href="styles/menus.css">
     </head>
     <body>
         <div class="header">
             <div class="top-header">
-                <div style="display:flex;flex-direction:row">
-                    <img class="logo-icon-left" src="icons/logo.png">
-                    <img class="logo-icon-left" src="icons/menu.png">
-                    <button class="top-header-button">File</button>
+                <div style="display:flex;flex-direction:row;">
+                    
+                    <img class="logo-icon-left" src="icons/construction.png">
+                    <button class="product-name">TinkerBox</button>
+                    <div class="dropdown">
+                        <button class="dropbtn">File</button>
+                        <div class="dropdown-content">
+                            <a href="#">New Machine</a>
+                            <a href="#">Import Machine</a>
+                            <a href="#">Save</a>
+                          </div>
+                    </div>
                     <button class="top-header-button">Edit</button>
                     <button class="top-header-button">View</button>
                     <button class="top-header-button">Execute</button>
@@ -18,12 +28,19 @@
     
                     </div>
                 <div style="display:flex;flex-direction:row;justify-content:center">
-                    <p>Machine Name:</p>
-                    <input class="mach-name" type="text" placeholder="The Name">
+                    <button class="top-header-button">Machine:</button>
+                 
+                    <p class="machine-name" id="machineName">Last Building North</p>
+         
                 </div>
                 <div style="display:flex;flex-direction:row; justify-content: right;">
                     <img class="logo-icon-right" src="icons/camera.png">
-                    <img class="logo-icon-right" src="icons/user.png">
+                    <img class="user-picture" src="images/don.jpg">
+                    <div class="dropdown">
+                        <button class="user-button">Don Zaremba</button>
+                        
+                    </div>
+                    
                 </div>     
             </div>
             <div class="bot-header">
@@ -37,8 +54,10 @@
                     <img class="icon-run" src="icons/running.png">
                     <img class="icon-run" src="icons/stop.png">
                 </div>
-
             </div>
+        </div>
+        <div class="sidebar">
+            Sidebar
         </div>
     </body>
 </html>
