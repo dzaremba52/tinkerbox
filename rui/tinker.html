@@ -5,8 +5,10 @@
         <link rel="stylesheet" href="styles/headers.css">
         <link rel="stylesheet" href="styles/sidebar.css">
         <link rel="stylesheet" href="styles/menus.css">
+        <link rel="stylesheet" href="styles/workspace.css">
+        <script src="script/main.js"></script>
     </head>
-    <body>
+    <body style="padding-top:100px;padding-left:0px; margin:0px;">
         <div class="header">
             <div class="top-header">
                 <div style="display:flex;flex-direction:row;">
@@ -56,8 +58,23 @@
                 </div>
             </div>
         </div>
-        <div class="sidebar">
-            Sidebar
+        <div class="right-nav-arrow">
+            <img class="icon-run" src="icons/right-arrow.png"  id="right-arrow" onclick="closeSide()">
+        </div>
+        <div class="left-nav-arrow">
+            <img class="icon-run" src="icons/left-arrow.png" id="left-arrow" onclick="openSide()">
+        </div>
+       <div class="sidebar" id="sidebar">
+            <div class="side-menu">
+                <button class="side-button">
+                    Rolling Ball
+                </button>
+                <img class="drop-arrow" src="icons/drop-down-arrow.png">
+            </div>
+           
+        </div>
+        <div class="workspace">
+            Workspace
         </div>
     </body>
 </html>

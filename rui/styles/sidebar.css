@@ -1,9 +1,46 @@
 .sidebar {
     position:fixed;
-    top:160px;
+    top:100px;
     border-bottom-right-radius:0px;
     bottom:0px;
     width:160px;
     right:0px;
-    background-color: aqua;
+    border:solid;
+    border-width: 1;
+    background-color: whitesmoke;
+    transition: width 1s;
+ 
 }
+.right-nav-arrow {
+    position:fixed;
+    right:160px;
+    top:400px;
+    z-index:1;
+}
+.left-nav-arrow {
+    position:fixed;
+    right:10px;
+    top:400px;
+    z-index:1;
+    display:block;
+}
+.side-menu {
+    position: relative;
+    display: inline-block; 
+    border:solid;
+    border-width:1px;
+}
+.side-button {
+    background-color: white;
+    color: blue;
+    padding: 12px;
+    font-size: 12px;
+    border: none;
+    width:132px;
+ 
+  }
+  .drop-arrow {
+    color:white;
+    height:12px;
+    margin-right:8px;
+  }
