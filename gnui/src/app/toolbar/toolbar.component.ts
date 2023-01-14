@@ -18,6 +18,9 @@ export class ToolbarComponent implements OnInit {
 
   ngOnInit(): void {
   }
+  logoClick(): void {
+    
+  }
   homeClick(): void {
     alert("Home")
   }

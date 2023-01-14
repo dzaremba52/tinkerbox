@@ -1,7 +1,8 @@
-.mainContainer {
+.workspace {
     position: absolute;
     width: 100%;
     height: 100%;
+    margin-top:50px;
   }
 
   .leftNav {
@@ -25,3 +26,41 @@
     width: 200px;
     height: 100%;
   }
+  .headers {
+    position:fixed;
+    width:100%;
+    top:0px;
+    left:0px;
+    z-index: 300;
+  }
+.right-nav-arrow {
+    position:fixed;
+    right:190px;
+    top:400px;
+    z-index:101;
+}
+.left-nav-arrow {
+    position:fixed;
+    right:10px;
+    top:400px;
+    z-index:101;
+    display:block;
+}
+.arrow-icon {
+  height:30px;
+  margin-top:12px;
+  margin-left:20px;
+}
+.sidebar {
+  position:fixed;
+  top:50px;
+  border-bottom-right-radius:0px;
+  bottom:0px;
+  width:190px;
+  right:0px;
+  border:solid;
+  border-width: 1px;
+  background-color: rgb(240,240,240);
+  transition: width 1s;
+  z-index: 200;
+}

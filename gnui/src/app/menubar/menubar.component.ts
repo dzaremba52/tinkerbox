@@ -34,6 +34,9 @@ export class MenubarComponent implements OnInit {
     //this.populateLoaders();
   }
 
+  logoClick(): void {
+    
+  }
   newMachine() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.disableClose = true;

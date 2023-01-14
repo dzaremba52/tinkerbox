@@ -439,7 +439,7 @@ class Engine {
 
     console.log("load machine from json")
     //this.machine.dispose();
-    //console.log(mname,mtype,uid)
+    console.log(mname,mtype,uid)
     this.machine = new Machine(mname, uid, mtype);
 
     if (parts != null) {
@@ -447,7 +447,7 @@ class Engine {
       parts.forEach((p) => {
 
         if (!p.hasOwnProperty('REM')) {
-          //console.log("Load:",p)
+          console.log("Load:",p)
           let part = PartFactory.createPartFromObject(p, this.scene);
           if (part != null) {
             this.machine.addPart(part);

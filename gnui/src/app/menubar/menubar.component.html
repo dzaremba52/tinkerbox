@@ -1,4 +1,97 @@
+<div class="header">
+  <div class="top-header">
+      <div style="display:flex;flex-direction:row;">
+          
+          <img class="logo-icon-left" src="assets/icons/construction.png">
+          <button class="product-name">TinkerBox</button>
+          <div class="dropdown">
+              <button class="dropbtn">File</button>
+              <div class="dropdown-content">
+                <button class="menuButton" (click)="newMachine()">New Machine</button>
+                <button class="menuButton">Load Machine</button>                
+                <button class="menuButton">Save Machine</button>
+
+                </div>
+          </div>
+          <div class="dropdown">
+            <button class="dropbtn">View</button>
+            <div class="dropdown-content">
+                <a href="#">Show Grid</a>
+                <a href="#">Show Axis</a>
+              </div>
+        </div>
+           <button class="top-header-button">Options</button>
+
+      </div>
+      <div style="display:flex;flex-direction:row;justify-content:center">
+          <button class="top-header-button">Machine:</button>
+       
+          <p class="machine-name" id="machineName">Last Building North</p>
+
+      </div>
+      <div style="display:flex;flex-direction:row; justify-content: right;">
+          <img class="logo-icon-right" src="assets/icons/camera.png">
+          <img class="user-picture" src="assets/don.jpg">
+          <div class="dropdown">
+              <button class="user-button">Don Zaremba</button>
+              
+          </div>
+          
+      </div>     
+  </div>
+</div>
+
+<!---
 <div class="menubar">
+  <div class="top-header">
+    <div style="display:flex;flex-direction:row;">
+      <img  class="logo-icon-left" (click)="logoClick()"
+        width="16"
+        alt="Angular Logo"
+        src="/assets/icons/construction.png"
+      /> 
+      <button class="product-name">TinkerBox</button>
+      <div class="dropdown">
+        <button class="dropbtn">File</button>
+        <div class="dropdown-content">
+  
+            <button class="menuItem" (click)="newMachine()">New Machine ...</button>
+            <button class="menuItem" (click)="saveMachine()">Save (to cloud)</button>
+            <button class="menuItem" (click)="loadMachine()">Open (from cloud)</button>
+
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn">View</button>
+      <div class="dropdown-content">
+          <a href="#">Show Grid</a>
+          <a href="#">Import Machine</a>
+          <a href="#">Save</a>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:row;justify-content:center">
+      <button class="top-header-button">Machine:</button>
+   
+      <p class="machine-name" id="machineName">Last Building North</p>
+    </div>
+    <div style="display:flex;flex-direction:row; justify-content: right;">
+      <img class="logo-icon-right" src="assets/icons/camera.png">
+      <img class="user-picture" src="assets/don.jpg">
+      <div class="dropdown">
+          <button class="user-button">Don Zaremba</button>   
+      </div>
+    </div>
+  </div>  
+</div>
+</div>
+-->
+<!--
+  <button class="dropdown">Edit</button>
+  <button class="top-header-button">View</button>
+  <button class="top-header-button">Execute</button>
+  <button class="top-header-button">Options</button>
+-->
+<!--
     <button mat-button [matMenuTriggerFor]="menu">
         File</button>
     <mat-menu #menu="matMenu">
@@ -30,6 +123,7 @@
         <button mat-menu-item (click)="hideAxis()">Hide Axis</button>
 
       </mat-menu>
+    -->
       <!--
       <button mat-button [matMenuTriggerFor]="loadersMenu">Loaders</button>
 
@@ -65,6 +159,8 @@
         </ng-container>
       </mat-menu>
     -->
+
+    <!--
       <button mat-button [matMenuTriggerFor]="editMenu">Execute</button>
       <button mat-button [matMenuTriggerFor]="editMenu">Options</button>
 
@@ -76,6 +172,6 @@
         <button mat-menu-item>Switch Users</button>
   
       </mat-menu>
-    
-</div>
+    -->
+
 

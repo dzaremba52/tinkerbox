@@ -1,0 +1,68 @@
+<!DOCTYPE>
+<html>
+    <head>
+        <title>TK Builder</title>
+        <link rel="stylesheet" href="styles/headers.css">
+        <link rel="stylesheet" href="styles/sidebar.css">
+        <link rel="stylesheet" href="styles/menus.css">
+        <link rel="stylesheet" href="styles/workspace.css">
+        <script src="out/script/tk/main.js"></script>
+    </head>
+    <body style="padding-top:50px;padding-left:0px; margin:0px;">
+        <div class="header">
+            <div class="top-header">
+                <div style="display:flex;flex-direction:row;">
+                    
+                    <img class="logo-icon-left" src="icons/construction.png">
+                    <button class="product-name">TinkerBox</button>
+                    <div class="dropdown">
+                        <button class="dropbtn">File</button>
+                        <div class="dropdown-content">
+                            <a href="#">New Machine</a>
+                            <a href="#">Import Machine</a>
+                            <a href="#">Save</a>
+                          </div>
+                    </div>
+                    <button class="top-header-button">Edit</button>
+                    <button class="top-header-button">View</button>
+                    <button class="top-header-button">Execute</button>
+                    <button class="top-header-button">Options</button>
+    
+                </div>
+                <div style="display:flex;flex-direction:row;justify-content:center">
+                    <button class="top-header-button">Machine:</button>
+                 
+                    <p class="machine-name" id="machineName">Last Building North</p>
+         
+                </div>
+                <div style="display:flex;flex-direction:row; justify-content: right;">
+                    <img class="logo-icon-right" src="icons/camera.png">
+                    <img class="user-picture" src="images/don.jpg">
+                    <div class="dropdown">
+                        <button class="user-button">Don Zaremba</button>
+                        
+                    </div>
+                    
+                </div>     
+            </div>
+        </div>
+        <div class="right-nav-arrow">
+            <img class="icon-run" src="icons/right-arrow.png"  id="right-arrow" onclick="closeSide()">
+        </div>
+        <div class="left-nav-arrow">
+            <img class="icon-run" src="icons/left-arrow.png" id="left-arrow" onclick="openSide()">
+        </div>
+       <div class="sidebar" id="sidebar">
+            <div class="side-menu">
+                <button class="side-button">
+                    Rolling Ball
+                </button>
+                <img class="drop-arrow" src="icons/drop-down-arrow.png">
+            </div>
+           
+        </div>
+        <div class="workspace">
+            Workspace
+        </div>
+    </body>
+</html>
