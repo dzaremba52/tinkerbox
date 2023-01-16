@@ -6,7 +6,7 @@ import { from } from 'rxjs';
  * 1/9/20
  */
 export * from './engine';
-export * from './basic/part';
+export * from './machine/part';
 export * from './basic/cuboid';
 export * from './basic/rod';
 export * from './basic/numbercube';

@@ -132,3 +132,9 @@
 .menuButton:hover {
   font-weight:bold;
 }
+
+.menuLine{
+  color:rgb(0, 0, 107);
+  margin-left:20px;
+  margin-right:20px;
+}

@@ -1,6 +1,6 @@
-import {Part} from '../app/domain/Part'
+import {Part} from '../../app/domain/Part'
 import * as BABYLON from 'babylonjs';
-import * as K2  from './'
+import * as K2  from '..'
 
 class PartFactory {
 
@@ -105,10 +105,12 @@ class PartFactory {
        return k2part;
     }
     static createPartFromObject(part : Object, scene  : BABYLON.Scene) : K2.Part {
+        console.log('Machine.createPartFromObject')
         let k2part : K2.Part = null;
 
         //const position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);
         const pos = part['position'];
+
         let rot= part['rotation'];
         let position = null;
         let rotation= null;
@@ -116,11 +118,11 @@ class PartFactory {
             position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);  
             rotation = new BABYLON.Vector3(rot[0],rot[1],rot[2])
         } else {
-            position = new BABYLON.Vector3(pos.x,pos.y,pos.z);  
-            rotation = new BABYLON.Vector3(rot.x,rot.y,rot.z)
+            position = new BABYLON.Vector3(pos._x,pos._y,pos._z);  
+            rotation = new BABYLON.Vector3(rot._x,rot._y,rot._z)
         }
         
-
+        console.log("position:",typeof pos, pos, position)
         //console.log("rot=",rot[1],rot.y)
   
         const color = part['color'];

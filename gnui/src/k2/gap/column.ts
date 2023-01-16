@@ -1,4 +1,4 @@
-import { Part, PartType } from '../basic/part';
+import { Part, PartType } from '../machine/part';
 import * as BABYLON from 'babylonjs';
 import { ColumnConnect } from './columnconnect';
 import {UT} from '../utils'
@@ -13,12 +13,7 @@ class Column extends Part {
     super(id,n, PartType.COLUMN);
     this.dimension[0] = height;
 
-
-    var scolor = color;
-    if (scolor == null) {
-      scolor = '00ffff'
-    }
-    this.color = UT.getColorFromHex(scolor)
+    this.color = UT.getColorFromObject(color)
  
     const w = 0.26;
     const d = 0.26;

@@ -1,4 +1,4 @@
-import {Part, PartType} from '../basic/part';
+import {Part, PartType} from '../machine/part';
 import * as BABYLON from 'babylonjs';
 import {UT} from '../utils'
 /**
@@ -11,11 +11,7 @@ class Post extends Part {
   constructor(id: string, n: string, color: string, r: number, h: number, scene: BABYLON.Scene) {
     super(id, n, PartType.WALL);
 
-    var scolor = color;
-    if (scolor == null) {
-      scolor = '#b7410e'
-    }
-    this.color = UT.getColorFromHex(scolor)
+    this.color = UT.getColorFromObject(color)
     
     this.dimension[0] = r;
     this.dimension[1] = h;

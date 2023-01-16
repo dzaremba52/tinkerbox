@@ -8,9 +8,13 @@
               <button class="dropbtn">File</button>
               <div class="dropdown-content">
                 <button class="menuButton" (click)="newMachine()">New Machine</button>
-                <button class="menuButton">Load Machine</button>                
-                <button class="menuButton">Save Machine</button>
-
+                <button class="menuButton" (click)="loadMachine()">Load Machine</button>                
+                <button class="menuButton" (click)="saveMachine()">Save Machine</button>
+                <hr class="menuLine"/>
+                <button class="menuButton" (click)="importFile()">Import</button>  <br/>             
+                <button class="menuButton" (click)="exportFile()">Export</button>
+                <hr class="menuLine"/>
+                <button class="menuButton" (click)="openLoaders()">Open Loaders</button>                 
                 </div>
           </div>
           <div class="dropdown">
@@ -20,7 +24,13 @@
                 <a href="#">Show Axis</a>
               </div>
         </div>
-           <button class="top-header-button">Options</button>
+        <div class="dropdown">
+          <button class="dropbtn">Options</button>
+          <div class="dropdown-content">
+            <button class="menuButton" (click)="doPreferences()">User Preferences</button>
+            </div>
+       </div>
+            
 
       </div>
       <div style="display:flex;flex-direction:row;justify-content:center">

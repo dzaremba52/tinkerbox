@@ -3,6 +3,7 @@ import {ConnectorService} from '../../connector.service'
 import { MatDialogRef } from '@angular/material/dialog';
 import {MachineService} from '../machine.service';
 import {MachineName} from '../../domain/MachineName'
+import {Machine} from "../../../k2/machine/machine"
 @Component({
   selector: 'app-load-machine',
   templateUrl: './load-machine.component.html',
@@ -56,9 +57,11 @@ export class LoadMachineComponent implements OnInit {
       x => { 
         console.log('getMachine',x);
  
-          this.connect.engine.newMachine(this.selected.name,"1","RBS");
+          let machine = Machine.createMachineFromJSON(x, this.connect.engine.scene);
+          this.connect.engine.setMachine(machine);
+          //this.connect.engine.newMachine(this.selected.name,"1","RBS");
         
-         this.connect.engine.loadMachineFromJSON(x);   
+         //this.connect.engine.loadMachineFromJSON(x);   
 
       
       },

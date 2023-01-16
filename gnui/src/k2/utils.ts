@@ -54,5 +54,17 @@ class UT {
         //console.log(r,g,b);
         return new BABYLON.Color3(r,g,b);
     }
+
+    static getColorFromObject(color: Object) : BABYLON.Color3{
+        if (color == null) {
+            return UT.getColorFromHex('#ffffff')
+        }
+        if (typeof color === 'string') {
+            return UT.getColorFromHex(color)
+        }
+        let c3 = new BABYLON.Color3(color['r'],color['g'],color['b'])
+        return c3;
+   
+    }
 }
 export {UT, Axis}

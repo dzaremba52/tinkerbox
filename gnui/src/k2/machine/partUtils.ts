@@ -1,6 +1,6 @@
 import {Vector3} from 'babylonjs';
 import * as BABYLON from 'babylonjs';
-import {UT} from './utils'
+import {UT} from '../utils'
 class PUT {
 
     static create_bushing(id: string,  l : number, outer: number, inner: number, scene : BABYLON.Scene) {

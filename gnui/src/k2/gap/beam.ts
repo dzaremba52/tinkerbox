@@ -1,4 +1,4 @@
-import {Part, PartType} from '../basic/part';
+import {Part, PartType} from '../machine/part';
 import * as BABYLON from 'babylonjs';
 import {ColumnConnect} from './columnconnect';
 import {UT} from '../utils'
@@ -12,12 +12,8 @@ class Beam extends Part {
   constructor(id: string, n: string,  color: string,  scene: BABYLON.Scene, width : number = 2.7) {
     super(id,n, PartType.BEAM);
     this.dimension[0] = width;
-
-    var scolor = color;
-    if (scolor == null) {
-      scolor = 'ff0000'
-    }
-    this.color = UT.getColorFromHex(scolor)
+ 
+    this.color = UT.getColorFromObject(color)
     const w = width;
     const d = 0.24;
     const h = 0.25;

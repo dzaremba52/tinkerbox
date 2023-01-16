@@ -1,4 +1,4 @@
-import {Part, PartType} from '../basic/part';
+import {Part, PartType} from '../machine/part';
 import * as BABYLON from 'babylonjs';
 import {UT} from '../utils'
 /**
@@ -12,17 +12,15 @@ class Door extends Part {
     super(id, n, PartType.DOOR);
 
 
+    console.log("color", color) 
     let path = this.default_image;
     if (image_name != null && image_name.length > 0) {
         path = "./assets/"+image_name;
     }
-    var scolor = color;
-    if (scolor == null) {
-      scolor = '#ffffff'
-    }
-    this.color = UT.getColorFromHex(scolor)
+
+    this.color = UT.getColorFromObject(color)
+
  
-     
     this.dimension[0] = w;
     this.dimension[1] = h;
     this.dimension[2] = d;       

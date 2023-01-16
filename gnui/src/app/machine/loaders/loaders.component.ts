@@ -6,6 +6,7 @@ import {MachineService} from '../../machine/machine.service';
 import { PreferencesComponent } from '../../user/preferences/preferences.component';
 import {UiStateService} from '../../ui-state.service'
 import {LoaderName} from '../../domain/LoaderName'
+import {Machine} from "../../../k2/machine/machine"
 @Component({
   selector: 'app-loaders',
   templateUrl: './loaders.component.html',
@@ -54,8 +55,10 @@ export class LoadersComponent implements OnInit {
         let sub = this.machines.downloadMachine(machineName).subscribe(
           x => {
             //console.log('next', x);
-            let machine = x['machine'];
-            this.connect.engine.loadMachineFromJSON(machine);
+            let machineData = x['machine'];
+            let machine = Machine.createMachineFromJSON(machineData, this.connect.engine.scene);
+            this.connect.engine.setMachine(machine);
+            //this.connect.engine.loadMachineFromJSON(machine);
           },
           e => console.log('error', e),
           () => {

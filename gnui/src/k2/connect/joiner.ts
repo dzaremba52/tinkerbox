@@ -1,4 +1,4 @@
-import {Part} from '../basic/part'
+import {Part} from '../machine/part'
 
 class Joiner {  
     id : string;

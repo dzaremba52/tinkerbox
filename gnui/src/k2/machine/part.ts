@@ -54,6 +54,10 @@ class Part {
     return this.locked;
   }
   
+  dispose() {
+    console.log("dispose of ",this.name, this.type, this.id)
+    this.mesh.dispose();
+  }
   setLocked(v: boolean) {
     this.locked = v;
   }
@@ -79,6 +83,7 @@ class Part {
   getPosition() : BABYLON.Vector3 {
     return this.position;
   }
+
 }
 
 enum PartType {

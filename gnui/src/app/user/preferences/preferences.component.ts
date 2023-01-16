@@ -8,6 +8,7 @@ import {MachineService} from '../../machine/machine.service';
 import {MachineName} from '../../domain/MachineName'
 import {LoaderName} from '../../domain/LoaderName'
 import {LoaderService} from '../../services/loader.service'
+import {Machine} from "../../../k2/machine/machine"
 @Component({
   selector: 'app-preferences',
   templateUrl: './preferences.component.html',
@@ -131,8 +132,10 @@ selectedMachine(name : string) {
       let sub = this.machineService.downloadMachine(this.modelName).subscribe(
         x => {
           //console.log('next', x);
-          let machine = x['machine'];
-          this.connect.engine.loadMachineFromJSON(machine);
+          let machineData = x['machine'];
+          let machine = Machine.createMachineFromJSON(machineData, this.connect.engine.scene);
+          this.connect.engine.setMachine(machine);
+          //this.connect.engine.loadMachineFromJSON(machineData);
         },
         e => console.log('error', e),
         () => {

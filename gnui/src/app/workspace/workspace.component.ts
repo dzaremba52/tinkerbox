@@ -7,6 +7,7 @@ import {UiStateService} from '../ui-state.service';
 import {User} from '../domain/User'
 import {UserService} from '../user/user.service';
 import {MachineService} from '../machine/machine.service'
+import {Machine} from "../../k2/machine/machine"
 
 @Component({
   selector: 'app-workspace',
@@ -97,9 +98,11 @@ export class WorkspaceComponent implements OnInit {
       x => { 
         console.log('getMachine',x);
  
-          this.k2engine.newMachine(user.machineName,"1","RBS");
+          let machine = Machine.createMachineFromJSON(x, this.k2engine.scene)
+          this.k2engine.setMachine(machine);
+        ////  this.k2engine.newMachine(user.machineName,"1","RBS");
         
-         this.k2engine.loadMachineFromJSON(x);   
+        // this.k2engine.loadMachineFromJSON(x);   
 
       
       },
@@ -112,8 +115,10 @@ export class WorkspaceComponent implements OnInit {
     let sub = this.machines.downloadMachine(user.modelName).subscribe(
       x => {
         console.log('next', x);
-        let machine = x['machine'];
-        this.k2engine.loadMachineFromJSON(machine);
+        let machineData = x['machine'];
+        let machine = Machine.createMachineFromJSON(machineData, this.k2engine.scene);
+        this.k2engine.setMachine(machine);
+        //this.k2engine.loadMachineFromJSON(machine);
       },
       e => console.log('error', e),
       () => {

@@ -1,0 +1,242 @@
+import * as BABYLON from 'babylonjs';
+import { MachineService } from 'src/app/machine/machine.service';
+import {Graph} from '../datastruct/graph'
+import {Node} from '../datastruct/node'
+import { Part, PartType } from './part';
+import { PartFactory } from './part.factory';
+import { Track } from '../track/track';
+import {TrackJoiner} from "../track/trackjoiner"
+import {UT, Axis} from '../utils'
+import {Actor} from '../animation/actor';
+import { Animator } from '../animation/animator';
+import { AnimationEngine } from '../animation/engine';
+class Machine {
+
+    name: string;
+    userId: string;
+    parts: Map<string, Part> = new Map<string, Part>();
+    uids : Map<string, string> = new Map<string, string>();
+    graph: Graph = null;
+    id: string;
+    type: string;
+    constructor(name: string, id: string, userId: string, type: string) {
+        //console.log("new machine",name)
+        this.name = name;
+        this.graph = new Graph();
+        this.id = id;
+        this.userId = userId;
+        this.type = type;
+    }
+
+ 
+    addPart(part: Part) {
+        console.log("addPart",part.type, part.id, part.name);
+        this.parts.set(part.id, part);
+        this.updateUids(part);
+        //this.graph.appendNode(new Node(part), 0);
+    }
+
+
+    deletePart(id : string) {
+        let p : Part = this.getPart(id);
+        if (p != null) {
+            console.log("deleting ",id);
+            p.mesh.dispose();
+            this.parts.delete(id);
+        }
+    }
+    getPart(id: string): Part {
+        //console.log("getPart",id)
+        let p = this.parts.get(id);
+        return p;
+    }
+
+    getParts() {
+        return this.parts;
+    }
+
+    dispose() {
+        this.parts.forEach((p) => { p.dispose() });        
+    }
+    isEmpty() : boolean {
+        return this.parts.size == 0;
+    }
+
+    save(service : MachineService) {
+        let json = this.toJSON();
+        console.log("Saving machine",json);
+        service.save(json);
+       // this.machineService.saveMachine(json);
+       // this.display=false;
+       // this.state.machineName = this.machineName;
+    }
+
+
+      getNextId() : string {
+          let i : number = this.parts.size;
+          return (i+1).toString();
+
+      }
+      getNextUid(id: string) : string {
+ 
+        let index = id.indexOf(".");
+        let major = index > 0 ? id.substring(0,index): id;
+        let n = this.uids.get(major);
+        console.log("getNextUid id:"+id+" n:"+n);
+        if (n == null) {; 
+            return major+".1";
+        } else {
+            return major+"."+((Number.parseInt(n)+1).toString());         
+        }
+    }
+    updateUids(part: Part) {
+
+        let index = part.id != null ? part.id.indexOf(".") : 0;
+        let major = part.id != null ? part.id.substring(0,index) : "1" ;
+        let minor = part.id != null ? part.id.substring(index+1) : "1";
+        //console.log("updateUids",part.id, major,minor);
+
+        let n = this.uids.get(major);
+        if (n == null) {
+            this.uids.set(major, "1");
+        } else {
+            this.uids.set(major, minor);
+        }
+    }
+
+
+    toJSON(): Object {
+    //console.log("getMachineJSON "+machineName)
+        let parts = [];
+        this.getParts().forEach((p) => {
+        //console.log("rotation",p.mesh.rotation,"quaternion",p.mesh.rotationQuaternion)
+        //console.log("part ", p);
+            let jp = {};
+            jp['type'] = PartType[p.type];
+            jp['name'] = p.name;
+            jp['id'] = p.id;
+            jp['position'] = p.mesh.position;
+            //let rot = p.mesh.rotation;
+            //let rotation = new BABYLON.Vector3(UT.FromRad(rot.x),UT.FromRad(rot.y),UT.FromRad(rot.z))
+            jp['rotation'] = p.mesh.rotation;
+            jp['dimension'] = p.dimension;
+            jp['color'] = p.color;
+            jp['textureFile'] = p.textureFile;
+            jp['locked'] = p.locked;
+            jp['subType'] = p.subType;
+            parts.push(jp);
+        // parts.push({'type':PartType[p.type], "name":p.name})
+        })
+        let machine = { machineName: this.name, userId: this.userId, parts: parts };
+        //console.log(JSON.stringify(machine));
+        //return JSON.stringify(machine);
+        return machine;
+    }
+
+    static createMachineFromJSON(data : Object, scene : BABYLON.Scene) : Machine {
+
+        let parts = data['parts'];
+        let mname = data['machineName']
+        let mtype = data['type']
+        let uid = data['id']
+        let userId = data['userId']
+    
+        console.log("load machine from json")
+        //this.machine.dispose();
+        console.log(mname,mtype,uid)
+        let machine = new Machine(mname, uid, userId, mtype);
+    
+        if (parts != null) {
+          //console.log("num parts", parts.length);
+          parts.forEach((p) => {
+    
+            if (!p.hasOwnProperty('REM')) {
+              console.log("Load:",p)
+              let part = PartFactory.createPartFromObject(p, scene);
+              if (part != null) {
+                machine.addPart(part);
+              }
+            }
+          })
+    
+        }
+        let grades = data['grades'];
+        if (grades != null) {
+          grades.forEach((g) => {
+            if (!g.hasOwnProperty('REM')) {
+              let ga = g['grade'];
+              let gindex = 0;
+              while (gindex < ga.length - 1) {
+                let tid = mname + "." + ga[gindex];
+                let grade = parseInt(ga[gindex + 1]);
+                console.log('Grading ', tid, tid, grade);
+                let track = <Track>machine.getPart(tid);
+                if (track == null) {
+                  console.log('Error: cant find part', tid);
+                  return
+                }
+                track.grade = grade;
+                gindex += 2;
+              }
+            }
+          })
+        }
+        let connects = data['connections'];
+        if (connects != null) {
+          console.log('connects', connects.length);
+          connects.forEach((c) => {
+            if (!c.hasOwnProperty('REM')) {
+              let ca = c['connect'];
+              let tindex = 0;
+              while (tindex < ca.length - 1) {
+                let to = UT.getNameAndIndex(mname, ca[tindex]);
+                let from = UT.getNameAndIndex(mname, ca[tindex + 1]);
+                console.log(to, from);
+                let p1 = machine.getPart(to.name);
+                if (p1 == null) {
+                  console.log('Error: can find part', to.name);
+                  return;
+                }
+                let p2 = machine.getPart(from.name);
+                if (p2 == null) {
+                  console.log('Error: can find part', from.name);
+                  return;
+                }
+                p1.addChild(p2);
+                if (p1 instanceof Track) {
+                  let j1 = new TrackJoiner(<Track>p1, to.index);
+                  let j2 = new TrackJoiner(<Track>p2, from.index);
+                  j1.joinWith(j2);
+                }
+                tindex += 2;
+    
+              }
+            }
+          })
+        }
+        let animators = data['animators']
+        if (animators != null) {
+          console.log('animators', animators.length);
+          animators.forEach((a) => {
+            if (!a.hasOwnProperty("REM")) {
+              console.log("Animator",a, a['model'], a['startAt']);
+              //let p = this.machine.getPart(mname + "." + a['model']);
+              let p = machine.getPart(a['model']);
+              let movable = new Actor(p);
+              console.log("creating actor")
+              console.log(movable)
+              console.log(movable.part)
+              //let startAt = this.machine.getPart(mname+"."+a['startAt']) as Part;
+              let startAt = machine.getPart(a['startAt']) as   Part;
+              console.log(startAt)
+              let animator = new Animator(a["name"], machine, movable, startAt);
+              AnimationEngine.getInstance().addAnimator(animator);
+              console.log(p)
+            }
+          })
+        }
+        return machine;
+    }
+}
+
+export { Machine };

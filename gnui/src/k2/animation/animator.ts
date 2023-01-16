@@ -4,9 +4,9 @@ import * as BABYLON from 'babylonjs';
 import { Path } from './path'
 import { Node } from '../datastruct/node';
 import { Segment } from './segment';
-import { Machine } from '../basic/machine';
+import { Machine } from '../machine/machine';
 import { Graph } from 'src/k2/datastruct/graph';
-import { Part } from 'src/k2/basic/part';
+import { Part } from 'src/k2/machine/part';
 
 enum AnimationState {
     STARTING,

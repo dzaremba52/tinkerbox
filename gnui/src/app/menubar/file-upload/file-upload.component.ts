@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialogRef , MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {ConnectorService} from '../../connector.service'
+import {Machine} from "../../../k2/machine/machine"
 @Component({
   selector: 'app-file-upload',
   templateUrl: './file-upload.component.html',
@@ -42,7 +43,9 @@ export class FileUploadComponent implements OnInit {
 
   onImport() {
     let json = JSON.parse(this.fileText);
-    this.connect.engine.loadMachineFromJSON(json);  
+    let machine = Machine.createMachineFromJSON(json, this.connect.engine.scene)
+    this.connect.engine.setMachine(machine)
+    //this.connect.engine.loadMachineFromJSON(json);  
     this.dialogRef.close(); 
   }
 }

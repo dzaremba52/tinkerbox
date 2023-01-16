@@ -1,5 +1,5 @@
 import * as BABYLON from 'babylonjs';
-import {Part} from './part';
+import {Part} from '../machine/part';
 /**
  * Green River Software
  * don

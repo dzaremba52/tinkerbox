@@ -4,15 +4,15 @@ import {Camera} from './camera'
 import {CameraControl} from './control/cameracontrol'
 import {WorkPlane} from './control/workplane'
 import { Connect6 } from './basic/connect6';
-import { Part, PartType } from './basic/part';
+import { Part, PartType } from './machine/part';
 import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
-import { PartFactory } from './part.factory';
+import { PartFactory } from './machine/part.factory';
 import { CreateSTL } from './STLExport';
 import { Track } from './track/track';
 import {Actor} from './animation/actor';
 import { Animator } from './animation/animator';
 import { AnimationEngine } from './animation/engine';
-import {Machine} from './basic/machine';
+import {Machine} from './machine/machine';
 import {UT, Axis} from './utils'
 import {Listener} from './listener' 
 
@@ -57,7 +57,8 @@ class Engine {
   }
   private constructor(canvas) {//: HTMLCanvasElement) {
     this.canvas = canvas
-    this.machine = new Machine("default","0","ANY");
+    // TODO: can't default to daz
+    this.machine = new Machine("default","0","dzaremba","ANY");
     this.engine = new BABYLON.Engine(this.canvas, true);
     
     // tslint:disable-next-line:prefer-const
@@ -132,6 +133,10 @@ class Engine {
     if (this.lastSelected != null) {
       this.machine.deletePart(this.lastSelected.name);
     }
+  }
+
+  setMachine(machine: Machine) {
+    this.machine = machine;
   }
   createScene() {
     // tslint:disable-next-line:prefer-const
@@ -391,9 +396,9 @@ class Engine {
   getScene() : BABYLON.Scene{
     return this.scene;
   }
-  newMachine(name: string, uid: string, type: string) {
+  newMachine(name: string, uid: string, userId: string, type: string) {
     this.machine.dispose();
-    this.machine = new Machine(name, uid, type);
+    this.machine = new Machine(name, uid, userId, type);
   }
 
   removeMachine() {
@@ -403,35 +408,7 @@ class Engine {
     }
   }
 
-  getMachineJSON(user: String, machineName: String): Object {
-    //console.log("getMachineJSON "+machineName)
-    let parts = [];
-    this.machine.getParts().forEach((p) => {
-      //console.log("rotation",p.mesh.rotation,"quaternion",p.mesh.rotationQuaternion)
-      //console.log("part ", p);
-      let jp = {};
-      jp['type'] = PartType[p.type];
-      jp['name'] = p.name;
-      jp['id'] = p.id;
-      jp['position'] = p.mesh.position;
-      //let rot = p.mesh.rotation;
-      //let rotation = new BABYLON.Vector3(UT.FromRad(rot.x),UT.FromRad(rot.y),UT.FromRad(rot.z))
-      jp['rotation'] = p.mesh.rotation;
-      jp['dimension'] = p.dimension;
-      jp['color'] = p.color;
-      jp['textureFile'] = p.textureFile;
-      jp['locked'] = p.locked;
-      jp['subType'] = p.subType;
-      parts.push(jp);
-      // parts.push({'type':PartType[p.type], "name":p.name})
-    })
-    let machine = { machineName: machineName, userId: user, parts: parts };
-    //console.log(JSON.stringify(machine));
-    //return JSON.stringify(machine);
-    return machine;
-  }
-
-  loadMachineFromJSON(data: Object) {
+  loadMachineFromJSONs(data: Object) {
     let parts = data['parts'];
     let mname = data['machineName']
     let mtype = data['type']
@@ -440,7 +417,7 @@ class Engine {
     console.log("load machine from json")
     //this.machine.dispose();
     console.log(mname,mtype,uid)
-    this.machine = new Machine(mname, uid, mtype);
+    this.machine = new Machine(mname, uid, "",mtype);
 
     if (parts != null) {
       //console.log("num parts", parts.length);

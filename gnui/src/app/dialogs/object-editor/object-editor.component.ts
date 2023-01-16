@@ -3,7 +3,7 @@ import {ConnectorService} from '../../connector.service'
 import { MatDialogRef , MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {Catalog, Part} from '../../domain/Part'
 import { Inject } from '@angular/core';
-import { PartFactory } from 'src/k2/part.factory';
+import { PartFactory } from 'src/k2/machine/part.factory';
 import * as K2 from '../../../k2';
 import {U} from '../../../utils'
 @Component({

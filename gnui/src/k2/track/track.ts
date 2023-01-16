@@ -1,5 +1,5 @@
 
-import {Part, PartType} from '../basic/part';
+import {Part, PartType} from '../machine/part';
 
 class Track extends Part {
     isStraight : boolean = true;

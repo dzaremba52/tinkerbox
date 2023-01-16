@@ -1,5 +1,5 @@
 import * as BABYLON from 'babylonjs';
-import {Part, PartType} from '../../basic/part';
+import {Part, PartType} from '../../machine/part';
 import {RU} from '../rbsutils'
 import {UT, Axis} from '../../utils'
 import {StraightSegment} from '../segments/straightsegment'

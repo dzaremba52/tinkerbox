@@ -38,7 +38,7 @@ export class FileSaveComponent implements OnInit {
       let stl : string = this.connect.engine.getMachineSTL(this.connect.engine.machine.name);
       blob = new Blob([stl], {type: "text/plain;charset=utf-8"});
     } else {
-      let json  = this.connect.engine.getMachineJSON(this.uiState.user.name, this.connect.engine.machine.name);
+      let json  = this.connect.engine.machine.toJSON();
       let jsons = JSON.stringify(json);
       blob = new Blob([jsons], {type: "text/plain;charset=utf-8"});
     }

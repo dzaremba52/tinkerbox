@@ -1,6 +1,6 @@
-import {Part, PartType} from '../basic/part';
+import {Part, PartType} from '../machine/part';
 import * as BABYLON from 'babylonjs';
-import {PUT} from '../partUtils'
+import {PUT} from '../machine/partUtils'
 /**
  * Green River Software
  * don

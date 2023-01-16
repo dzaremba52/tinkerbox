@@ -3,7 +3,7 @@
  * don
  * 1/9/20
  */
-import {Part, PartType} from './part';
+import {Part, PartType} from '../machine/part';
 import * as BABYLON from 'babylonjs';
 
 class Cuboid extends Part {

@@ -1,4 +1,4 @@
-import {Part, PartType} from '../basic/part';
+import {Part, PartType} from '../machine/part';
 import * as BABYLON from 'babylonjs';
 import { DiscardBlock } from 'babylonjs/Materials/Node/Blocks/Fragment/discardBlock';
 /**

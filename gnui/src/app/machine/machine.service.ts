@@ -9,7 +9,7 @@ export class MachineService {
   namesUrl = "http://localhost:3000/api/machine/names";
   downloadUrl = "http://localhost:3000/api/machine/download";
 
-  userId : string = "daz";
+  userId : string = "dzaremba";
   constructor(private http: HttpClient) { }
 
   save(machine : Object) {

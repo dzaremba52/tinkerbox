@@ -3,6 +3,7 @@ import {ConnectorService} from '../../connector.service'
 import { MatDialogRef } from '@angular/material/dialog';
 import {MachineService} from '../machine.service';
 import {MachineName} from '../../domain/MachineName'
+import { UiStateService } from 'src/app/ui-state.service';
 @Component({
   selector: 'app-new-machine',
   templateUrl: './new-machine.component.html',
@@ -13,7 +14,7 @@ export class NewMachineComponent implements OnInit {
   names: MachineName[];
   type: string = "RBS";
   id: string;
-  constructor(private connect : ConnectorService, 
+  constructor(private connect : ConnectorService, private uiState : UiStateService,
     public dialogRef: MatDialogRef<NewMachineComponent>,
     private machine: MachineService) { 
 
@@ -26,7 +27,7 @@ export class NewMachineComponent implements OnInit {
   }
 
   create() {
-    this.connect.engine.newMachine(this.name, this.id, this.type);
+    this.connect.engine.newMachine(this.name, this.id, this.uiState.userId,this.type);
     this.dialogRef.close();
   }
 
