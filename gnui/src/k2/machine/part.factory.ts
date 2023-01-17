@@ -1,11 +1,11 @@
-import {Part} from '../../app/domain/Part'
+import {Part as DPart} from '../../app/domain/Part'
 import * as BABYLON from 'babylonjs';
 import * as K2  from '..'
-
+import {Part} from './part'
 class PartFactory {
 
-    static createPart(part : Part, scene : BABYLON.Scene) : K2.Part {
-        let k2part : K2.Part = null;
+    static createPart(part : DPart, scene : BABYLON.Scene) : Part {
+        let k2part : Part = null;
         //const color = this.getColorFromHex(part.color);
         //console.log('partType ',part.type,part.id, part.color);
         if (part.type == 'COLUMN') {
