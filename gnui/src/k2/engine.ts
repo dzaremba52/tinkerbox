@@ -4,9 +4,9 @@ import {Camera} from './camera'
 import {CameraControl} from './control/cameracontrol'
 import {WorkPlane} from './control/workplane'
 import { Connect6 } from './basic/connect6';
-import { Part, PartType } from './machine/part';
+import { Part, PartType } from './part/part';
 import PlaneRotationGizmo = BABYLON.PlaneRotationGizmo;
-import { PartFactory } from './machine/part.factory';
+import { PartFactory } from './part/part.factory';
 import { CreateSTL } from './STLExport';
 import { Track } from './track/track';
 import {Actor} from './animation/actor';

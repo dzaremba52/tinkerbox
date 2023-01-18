@@ -1,10 +1,17 @@
-import {Part as DPart} from '../../app/domain/Part'
+import {CatalogItem} from '../../app/domain/CatalogItem'
 import * as BABYLON from 'babylonjs';
 import * as K2  from '..'
-import {Part} from './part'
+import {Part, PartType} from './part'
+import {PartDefinition, FieldDefinition, FieldType} from './partdef'
 class PartFactory {
 
-    static createPart(part : DPart, scene : BABYLON.Scene) : Part {
+    static Parts : PartDefinition[] = [
+        new PartDefinition('COLUMN', PartType.COLUMN, 'Column', [
+            new FieldDefinition('width',FieldType.NUMBER_FLOAT)
+        ])
+    ];
+
+    static createPart(part : CatalogItem, scene : BABYLON.Scene) : Part {
         let k2part : Part = null;
         //const color = this.getColorFromHex(part.color);
         //console.log('partType ',part.type,part.id, part.color);

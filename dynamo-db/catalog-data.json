@@ -3,19 +3,22 @@
         "id" : "01",
         "name" : "Big Beam",
         "group" : "GAP",
+        "className" : "Beam",
         "type" : "BEAM",
         "description" : "A horizontal bean",
+        "fields" : [{"name":"width","type":"NUMBER_FLOAT"},{"name":"color","type":"COLOR"}],
         "dimension" : [7, 0,0],
   	"smallImage" : "beam-large.png"
     },
     { 
         "id" : "02",
         "name" : "Column",
+        "className" : "Column",
         "group" : "GAP",
         "type": "COLUMN",
         "description" : "A vertical girder",
         "dimension" : [2.7, 0,0],
-	"smallImage" : "girder-small.png"
+	      "smallImage" : "girder-small.png"
       },
       { 
         "id" : "03",

@@ -1,4 +1,4 @@
-class Part {
+class CatalogItem {
     name : string;
     description : string;
     id : string;
@@ -20,7 +20,7 @@ class Part {
 };
 
 interface Catalog {
-    Items : [Part];
+    Items : [CatalogItem];
 }
-export {Part, Catalog}
+export {CatalogItem , Catalog}
     
