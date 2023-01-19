@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import {ConnectorService} from '../../connector.service'
 import { MatDialogRef , MAT_DIALOG_DATA} from '@angular/material/dialog';
-import {Catalog, Part} from '../../domain/Part'
+import {CatalogItem} from '../../domain/CatalogItem'
 import { Inject } from '@angular/core';
-import { PartFactory } from 'src/k2/machine/part.factory';
+import { PartFactory } from 'src/k2/part/part.factory';
 import * as K2 from '../../../k2';
 import {U} from '../../../utils'
 @Component({
@@ -16,7 +16,7 @@ export class ObjectEditorComponent implements OnInit {
   another: boolean = false;
   constructor(private connect : ConnectorService, 
     public dialogRef: MatDialogRef<ObjectEditorComponent>, 
-    @Inject(MAT_DIALOG_DATA) public data: Part) { }
+    @Inject(MAT_DIALOG_DATA) public data: CatalogItem) { }
 
   position: string = "0,0,0";
   rotation: string = "0,0,0";

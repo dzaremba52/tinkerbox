@@ -2,8 +2,8 @@ import * as BABYLON from 'babylonjs';
 import { MachineService } from 'src/app/machine/machine.service';
 import {Graph} from '../datastruct/graph'
 import {Node} from '../datastruct/node'
-import { Part, PartType } from './part';
-import { PartFactory } from './part.factory';
+import { Part, PartType } from '../part/part';
+import { PartFactory } from '../part/part.factory';
 import { Track } from '../track/track';
 import {TrackJoiner} from "../track/trackjoiner"
 import {UT, Axis} from '../utils'

@@ -1,4 +1,4 @@
-import {Part, PartType} from '../../machine/part';
+import {Part, PartType} from '../../part/part';
 import {Track} from '../track'
 import {Joint} from '../joint'
 import {UT} from '../../utils'

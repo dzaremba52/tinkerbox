@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CatalogService } from './catalog.service';
 import {ConnectorService} from '../connector.service';
-import {Catalog, Part} from '../domain/Part'
+import {Catalog, CatalogItem} from '../domain/CatalogItem'
 import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import {ObjectEditorComponent} from '../dialogs/object-editor/object-editor.component'
 @Component({
@@ -11,8 +11,8 @@ import {ObjectEditorComponent} from '../dialogs/object-editor/object-editor.comp
 })
 export class CatalogComponent implements OnInit {
   selected = "Pipes"
-  parts : Part [] =null;
-  filtered : Part[] = [];
+  parts : CatalogItem [] =null;
+  filtered : CatalogItem[] = [];
   constructor(private connect: ConnectorService, private catalog: CatalogService, private dialog: MatDialog) { }
 
   ngOnInit(): void {
@@ -27,8 +27,10 @@ export class CatalogComponent implements OnInit {
     this.selected = (event.target as HTMLSelectElement).value;
     this.updateFiltered();
   }
-  openDialog(part: Part) {
+  openDialog(part: CatalogItem) {
     console.log("open for ",part.name, part.dimension);
+    console.log(part)
+    console.log(part.className)
     const dialogConfig = new MatDialogConfig();
 
     dialogConfig.disableClose = true;

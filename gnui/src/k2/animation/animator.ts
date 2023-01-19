@@ -6,7 +6,7 @@ import { Node } from '../datastruct/node';
 import { Segment } from './segment';
 import { Machine } from '../machine/machine';
 import { Graph } from 'src/k2/datastruct/graph';
-import { Part } from 'src/k2/machine/part';
+import { Part } from 'src/k2/part/part';
 
 enum AnimationState {
     STARTING,
