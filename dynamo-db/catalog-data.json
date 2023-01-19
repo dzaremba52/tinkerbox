@@ -17,6 +17,7 @@
         "group" : "GAP",
         "type": "COLUMN",
         "description" : "A vertical girder",
+        "fields" : [{"name":"width","type":"NUMBER_FLOAT"},{"name":"color","type":"COLOR"}],
         "dimension" : [2.7, 0,0],
 	      "smallImage" : "girder-small.png"
       },

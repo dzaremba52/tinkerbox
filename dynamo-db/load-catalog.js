@@ -22,7 +22,9 @@ parts.forEach((part => {
             "size" : part.size,
             "radius" : part.radius,
             "dimension" : part.dimension,
-	    "smallImage" : part.smallImage
+            "className": part.className,
+            "fields": part.fields,  
+	        "smallImage" : part.smallImage
         }
     };
 docClient.put(params, function(err, data) {
