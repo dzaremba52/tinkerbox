@@ -1,7 +1,10 @@
+import {FieldDefinition} from "../../k2/part/partdef"
 class CatalogItem {
     name : string;
     description : string;
     id : string;
+    className: string;
+    fields: FieldDefinition[];
     group: string;
     subType : string;
     smallImage : string;  
