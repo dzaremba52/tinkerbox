@@ -22,7 +22,7 @@
   }
 
   .rightNav {
-    background-color: rgb(0, 204, 255);
+    background-color: rgb(156, 226, 243);
     width: 200px;
     height: 100%;
   }
@@ -33,34 +33,58 @@
     left:0px;
     z-index: 300;
   }
-.right-nav-arrow {
-    position:fixed;
-    right:190px;
-    top:400px;
-    z-index:101;
-}
-.left-nav-arrow {
-    position:fixed;
-    right:10px;
-    top:400px;
-    z-index:101;
-    display:block;
-}
-.arrow-icon {
-  height:30px;
-  margin-top:12px;
-  margin-left:20px;
-}
+
 .sidebar {
   position:fixed;
   top:50px;
   border-bottom-right-radius:0px;
   bottom:0px;
   width:190px;
-  right:0px;
+  left:0px;
   border:solid;
   border-width: 1px;
   background-color: rgb(240,240,240);
-  transition: width 1s;
+  transition: width 100ms;
   z-index: 200;
+  display: grid;
+  grid-template-columns: 180px 12px;
+}
+.cat-container {
+  background-color: blueviolet;
+}
+
+.exec-container {
+  background-color: aqua;
+  display:none;
+}
+.side-button {
+  font-size:10px;
+  border-radius: 5px;
+  border-width:1px;
+  padding: 6px;
+  margin-top: 5px;
+  margin-right:10px;
+  margin-left:10px;
+}
+.button-row {
+  margin-top:5px;
+  margin-bottom: 10px;
+}
+.left-arrow {
+  display: block;
+   
+}
+.nav-arrow {
+  height:14px;
+  margin-top: 400px;
+  cursor: pointer;
+}
+.right-arrow {
+  display: none;
+}
+.nav-bar {
+  background-color: rgb(238, 228, 228);
+  margin-right:-3px;
+  cursor: pointer;
+  
 }

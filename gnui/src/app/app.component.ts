@@ -9,32 +9,73 @@ export class AppComponent implements OnInit {
   title = 'gnui';
   opened = true;
   ngOnInit(): void {
-    
+    this.openModels()
   }
 
+  openModels(): void {
+    const sb = document.getElementById("exec-container")
+    if (sb) 
+      sb.style.display="none"
+    const ra = document.getElementById("cat-container")
+    if (ra)
+      ra.style.display="block";
+      const eb = document.getElementById("execButton")
+      if (eb)
+        eb.style.backgroundColor = "rgb(240,240,240)"
+      const mb = document.getElementById("modelButton")
+      if (mb)
+        mb.style.backgroundColor = "rgb(156,226,243)"      
+  }
+
+  openExecution(): void {
+    const sb = document.getElementById("cat-container")
+    if (sb) 
+      sb.style.display="none"
+    const ra = document.getElementById("exec-container")
+    if (ra)
+      ra.style.display="block";
+    const eb = document.getElementById("execButton")
+    if (eb)
+      eb.style.backgroundColor = "rgb(156, 226, 243)"
+    const mb = document.getElementById("modelButton")
+    if (mb)
+      mb.style.backgroundColor = "rgb(240,240,240)"
+  }
+  toggleSide(): void {
+    if (this.opened) {
+      this.closeSide();
+      this.opened = false;
+    } else {
+      this.openSide();
+      this.opened = true;
+    }
+  }
   closeSide(): void {
     const sb = document.getElementById("sidebar")
-    if (sb) 
-      sb.style.width="0px"
+    if (sb) {
+      sb.style.width="10px";
+      sb.style.gridTemplateColumns = "8px"
+    } 
+    const sc = document.getElementById("sideContainer")
+    if (sc) sc.style.display="none"    
     const ra = document.getElementById("right-arrow")
-    console.log("clodeSide "+ra)
-    if (ra)
-      ra.style.display="none";
+    if (ra) ra.style.display="block";
     const la = document.getElementById("left-arrow")
-    if (la)
-      la.style.display="block";
+    if (la) la.style.display="none";
   }
 
   openSide() {
     const sb = document.getElementById("sidebar")
-    if (sb) 
-      sb.style.width="190px"
+    if (sb) {
+      sb.style.width="180px"
+      sb.style.gridTemplateColumns = "180px 8px";
+    }
+    const sc = document.getElementById("sideContainer")
+    if (sc) sc.style.display="block"  
     const ra = document.getElementById("right-arrow")
-    if (ra)
-      ra.style.display="block";
+    if (ra) ra.style.display="none";
     const la = document.getElementById("left-arrow")
-    if (la)
-      la.style.display="none";
+    if (la) la.style.display="block";
   }
 }
  

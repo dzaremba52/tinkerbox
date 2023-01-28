@@ -6,21 +6,41 @@
 <!--
 <app-toolbar>
 </app-toolbar>
--->
+
 </div>
 <div class="right-nav-arrow">
-  <img class="arrow-icon" src="assets/right-arrow.png"  id="right-arrow" (click)="closeSide()">
+  <img class="arrow-icon" src="assets/right-arrow.png"  id="right-arrow" (click)="openSide()">
 </div>
 <div class="left-nav-arrow">
-  <img class="arrow-icon" src="assets/left-arrow.png" id="left-arrow" (click)="openSide()">
+  <img class="arrow-icon" src="assets/left-arrow.png" id="left-arrow" (click)="closeSide()">
 </div>
+-->
+   <!-- <app-catalog></app-catalog> -->
 
 <div class="workspace">
 <app-workspace></app-workspace>
 </div>
 <div class="sidebar" id="sidebar">
-  <div class="cat-container">
-    <app-catalog></app-catalog>
+  <div class="sideContainer" id="sideContainer">
+    
+    <div class="button-row">
+      <button class="side-button" id="modelButton" (click)="openModels()">Models</button>
+      <button class="side-button" id="execButton" (click)="openExecution()">Execution</button>
+    </div>
+    
+    <div class="cat-container" id="cat-container">
+      text
+    </div>
+    <div class="exec-container" id="exec-container">
+      item also  
+    </div>
+  
+  </div>
+  <div class="nav-bar" id="nav-bar" (click)="toggleSide()">
+                
+    <img class="left-arrow nav-arrow" src="assets/left-arrow.png" id="left-arrow" >
+    <img class="right-arrow nav-arrow" src="assets/right-arrow.png"  id="right-arrow" >
+  
   </div>
 </div>
  
