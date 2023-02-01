@@ -26,6 +26,7 @@ import { LoadersComponent } from './machine/loaders/loaders.component';
 import { SaveMachineComponent } from './machine/save-machine/save-machine.component';
 import { FooterComponent } from './footer/footer.component';
 import { ObjectComponent } from './dialogs/object/object.component';
+import { SidebarComponent } from './sidebar/sidebar.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -42,7 +43,8 @@ import { ObjectComponent } from './dialogs/object/object.component';
     LoadersComponent,
     SaveMachineComponent,
     FooterComponent,
-    ObjectComponent
+    ObjectComponent,
+    SidebarComponent
   ],
   imports: [
     BrowserModule,

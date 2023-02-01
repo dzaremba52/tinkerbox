@@ -1,0 +1,28 @@
+<div class="sidebar" id="sidebar">
+    <div class="sideContainer" id="sideContainer">
+    
+        <div class="button-row">
+          <button class="side-button" id="modelButton" (click)="openModels()">Models</button>
+          <button class="side-button" id="execButton" (click)="openExecution()">Execution</button>
+        </div>
+        
+        <div class="cat-container" id="cat-container">
+          <div class="model-container">
+            Models goes here
+          </div>
+          <div class="prop-container">
+            Propertes goes here
+          </div>
+        </div>
+        <div class="exec-container" id="exec-container">
+          item also  
+        </div>
+      
+      </div>
+      <div class="nav-bar" id="nav-bar" (click)="toggleSide()">
+                    
+        <img class="left-arrow nav-arrow" src="assets/left-arrow.png" id="left-arrow" >
+        <img class="right-arrow nav-arrow" src="assets/right-arrow.png"  id="right-arrow" >
+      
+      </div>
+</div>
