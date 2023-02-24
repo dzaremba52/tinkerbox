@@ -1,11 +1,13 @@
 import * as BABYLON from 'babylonjs';
 import {Segment} from '../animation/segment'
+import {Engine} from '../engine'
 /**
  * Green River Software
  * don
  * 1/9/20
  */
 class Part {
+  static scene: BABYLON.Scene;
   name: string;
   id: string;
   type: PartType;
@@ -19,11 +21,13 @@ class Part {
   hasSegment : boolean = false;
   children : Part[] = [];
   locked: boolean = false;
+  //scene: BABYLON.Scene;
   constructor(id: string, n: string, t: PartType) {
     this.name = n;
     this.type = t;
     this.id = id;
     this.dimension = [0,0,0,0,0,0];
+    //this.scene = Engine.getEngine().scene;
   }
   getSegment() : Segment{
     return null;

@@ -9,10 +9,11 @@ import {UT} from '../utils'
  */
 class Beam extends Part {
   points: ColumnConnect[] = [];
-  constructor(id: string, n: string,  color: string,  scene: BABYLON.Scene, width : number = 2.7) {
+  constructor(id: string, n: string,   width: number, color: string, scene: BABYLON.Scene) {
     super(id,n, PartType.BEAM);
+    //console.log("Bean",width, color)
     this.dimension[0] = width;
- 
+    console.log("Beam",color,width,scene)
     this.color = UT.getColorFromObject(color)
     const w = width;
     const d = 0.24;
@@ -20,7 +21,7 @@ class Beam extends Part {
     const rh = 0.2;
     const rd = 0.1;
     const zdx = 0.1;
-    const box = BABYLON.MeshBuilder.CreateBox(n, {height: h, width: w, depth: d});
+    const box = BABYLON.MeshBuilder.CreateBox(n, {height: h, width: w, depth: d},scene);
     const material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
     material.specularColor = this.color;
@@ -28,7 +29,7 @@ class Beam extends Part {
     material.diffuseColor = this.color;
     box.material = material;
 
-    const rbox = BABYLON.MeshBuilder.CreateBox(id, {height: rh, width: w + 0.2, depth: rd});
+    const rbox = BABYLON.MeshBuilder.CreateBox(id, {height: rh, width: w + 0.2, depth: rd},scene);
     rbox.position = new BABYLON.Vector3(0, 0, -zdx);
     let subCSG =  BABYLON.CSG.FromMesh(rbox);
    // scene.addMesh(rbox);
@@ -44,6 +45,7 @@ class Beam extends Part {
     this.mesh = finalCSG.toMesh(id, material, scene, true);
     this.mesh.metadata = this;
 
+    //scene.addMesh(this.mesh)
    // this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3((w / 2) + 0.1 , (h / 2) - 0.12, 0)));
    // this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3((-w / 2) - 0.1, (h / 2) - 0.12, 0)));
 

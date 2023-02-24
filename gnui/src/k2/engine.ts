@@ -15,6 +15,7 @@ import { AnimationEngine } from './animation/engine';
 import {Machine} from './machine/machine';
 import {UT, Axis} from './utils'
 import {Listener} from './listener' 
+import {Beam} from './gap/beam'
 
 enum EngineState {
   STARTING,
@@ -49,12 +50,18 @@ class Engine {
   axis : string = "Y";
   state : EngineState = EngineState.IDLE;
   listeners  = []
+
   public static getInstance(canvas): Engine {
     if (Engine.instance == null) {
       Engine.instance = new Engine(canvas);
     }
     return Engine.instance;
   }
+  public static getEngine() : Engine
+  {
+    return Engine.instance;
+  }
+  
   private constructor(canvas) {//: HTMLCanvasElement) {
     this.canvas = canvas
     // TODO: can't default to daz
@@ -73,7 +80,7 @@ class Engine {
    const theCameraControl = new CameraControl(this, this.k2camera);
    this.cameraControl = theCameraControl;
     this.workPlane = new WorkPlane(this, 60,5,Axis.Y,this.scene);
-   // this.createBasic(this.scene);
+   this.createBasic(this.scene);
     // Make the gizmo manager to handle objects
     
     /*
@@ -519,6 +526,8 @@ class Engine {
     const ncube = new K2.NumberCube("n",'n1', 5, scene);
     ncube.mesh.position.z = 10;
     rod.mesh.position.x = 10;
+
+    //const beam = new Beam('1','beam',20,'#FF0000',scene)
     // tslint:disable-next-line:only-arrow-functions
     //  ncube.mesh.onAfterWorldMatrixUpdateObservable.add(function(info) {
     //   console.log(info.rotationQuaternion);

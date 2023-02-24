@@ -8,6 +8,7 @@ import * as BABYLON from 'babylonjs';
 class BlackPipe extends Part {
   constructor(id: string, n: string, l: number, r: number,  scene: BABYLON.Scene) {
     super(id, n, PartType.BLACK_PIPE);
+
    // color.toArray
     let color = new BABYLON.Color3(0.3,0.3,0.3);
         // @ts-ignore

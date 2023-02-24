@@ -8,21 +8,93 @@
         
         <div class="cat-container" id="cat-container">
           <div class="model-container">
-            Models goes here
+            <select class="model-select" (change)="onChange($event)">
+                <optgroup class="model-group" label="RR Track">a
+                    <option value="KATO" class="model-option">Kato Unitrack N</option>
+                    <option value="Peco" class="model-option">Peco</option>
+                  </optgroup>
+                  <optgroup label="Construct">
+                    <option value="RBS" class="model-option">Rolling Ball Structure</option>
+                    <option value="LUMBER" class="model-option">Lumber</option>
+                    <option value="PIPE" class="model-option">Pipes</option>
+                    <option value="FloorPlan" class="model-option">Floor Plan</option>
+            
+                    <option value="METAL" class="model-option">Metal</option>
+                    <option value="GEARS" class="model-option">Gears and such</option>
+                  </optgroup>
+                  <optgroup label="Toys">
+                    <option value="GAP" class="model-option">Girders & Columns</option>
+                    <option value="Peco" class="model-option">Peco</option>
+                  </optgroup>
+            </select>
+            <div class="model-grid">
+              <div id="model-grid" *ngFor="let item of filtered">
+                <img src="assets/{{item.smallImage}}" class="model-image" (click)="modelClick(item)">
+               <!-- <span class="model-tooltip">{{item.name}}</span>   -->           
+              </div>      
+            </div>
           </div>
-          <div class="prop-container">
-            Propertes goes here
-          </div>
+        <div class="prop-container">
+            <div class="field-container">
+              <div class="field-holder">
+                <div class="model-name">
+                  {{model_name}}
+                </div>
+              </div>
+
+              <div class="field-holder">
+                <span class='field-name'>position:</span>
+                <input [(ngModel)]="pos[0]" type="number" class="field-number" id="p0">,
+                <input [(ngModel)]="pos[1]" type="number" class="field-number"  id="p1">,
+                <input [(ngModel)]="pos[2]" type="number" class="field-number" id="p2">
+              </div>
+              <div class="field-holder">
+                <span class='field-name'>rotation:</span>
+                <input [(ngModel)]="rot[0]" type="number" class="field-number" value="0">,
+                <input [(ngModel)]="rot[1]" type="number" class="field-number" value="0">,
+                <input [(ngModel)]="rot[2]" type="number" class="field-number" value="0">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_width">
+                <span class="field-name">width</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_width" id="fd_width_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_height">
+                <span class="field-name">height</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_height" id="fd_height_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_length">
+                <span class="field-name">length</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_length" id="fd_length_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_radius">
+                <span class="field-name">radius</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_radius" id="fd_radius_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_color">
+                <span class="field-name">color</span>
+                <input type="color" class="field-number" [(ngModel)]="fd_color" id="fd_color_v">
+              </div>
+
+            </div>
+  
+            <div class="model-buttons">
+              <div class="buton-row">
+                <button class="side-button" id="createButton" (click)="createModel()">Create</button>
+                <button class="side-button" id="cancelButton" (click)="cancel()">Cancel</button>
+                      
+              </div>
+            </div>
         </div>
+        
         <div class="exec-container" id="exec-container">
           item also  
         </div>
       
-      </div>
-      <div class="nav-bar" id="nav-bar" (click)="toggleSide()">
+    </div>
+    <div class="nav-bar" id="nav-bar" (click)="toggleSide()">
                     
         <img class="left-arrow nav-arrow" src="assets/left-arrow.png" id="left-arrow" >
         <img class="right-arrow nav-arrow" src="assets/right-arrow.png"  id="right-arrow" >
       
-      </div>
+    </div>
 </div>
