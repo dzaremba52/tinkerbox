@@ -120,6 +120,24 @@ export class SidebarComponent implements OnInit {
       mb.style.backgroundColor = "rgb(240,240,240)"
   }
 
+  openView(): void {
+    let sb = document.getElementById("cat-container")
+    if (sb) 
+      sb.style.display="none"
+    sb = document.getElementById("model-container")
+      if (sb) 
+        sb.style.display="none"    
+    const ra = document.getElementById("view-container")
+    if (ra)
+      ra.style.display="block";
+    const eb = document.getElementById("viewButton")
+    if (eb)
+      eb.style.backgroundColor = "rgb(156, 226, 243)"
+    const mb = document.getElementById("modelButton")
+    if (mb)
+      mb.style.backgroundColor = "rgb(240,240,240)"
+  }
+
   onChange(event):void {
     const group = event.target.value;
     this.selected = group;
