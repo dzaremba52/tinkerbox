@@ -30,8 +30,7 @@
             </select>
             <div class="model-grid">
               <div id="model-grid" *ngFor="let item of filtered">
-                <img src="assets/{{item.smallImage}}" class="model-image" (click)="modelClick(item)">
-               <!-- <span class="model-tooltip">{{item.name}}</span>   -->           
+                <img src="assets/{{item.smallImage}}" class="model-image" (click)="modelClick(item)">         
               </div>      
             </div>
           </div>
@@ -86,18 +85,32 @@
               </div>
             </div>
         </div>
-        
+        </div>
         <div class="exec-container" id="exec-container">
+          <p>view continer</p>
           item also  
         </div>
         
         <div class="view-container" id="view-container">
-          item also  
+          <div class="view-holder">
+            <div class="grid-container">
+              <div class="view-cb">
+                <input type="checkbox" id="showAxis" name="axis">
+                <label for="axis">Show Axis</label>
+              </div>
+              <div class="view-cb">
+                <input type="checkbox" id="showGrid" name="showGrid">
+                <label for="showGrid">Show Grid</label>
+              </div>
+           </div>
+          </div>
         </div>
      
-    </div>
+    
+  
+  </div>
     <div class="nav-bar" id="nav-bar" (click)="toggleSide()">
-                    654654645645654
+                    
         <img class="left-arrow nav-arrow" src="assets/left-arrow.png" id="left-arrow" >
         <img class="right-arrow nav-arrow" src="assets/right-arrow.png"  id="right-arrow" >
       

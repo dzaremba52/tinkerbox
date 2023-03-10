@@ -42,7 +42,7 @@
     display:none;
   }
   .view-container {
-    background-color: rgb(162, 0, 255);
+    background-color: rgb(240,240,240);
     display:none;
   }
   .side-button {
@@ -148,5 +148,34 @@ input::-webkit-inner-spin-button {
 }
 .field-dynamic {
   display: none
+}
+.view-holder {
+  background-color: rgb(240,240,240);
+  flex:0 1 100%;
+  min-height: 50%;
+  max-height:50%;
+  border:solid;
+  border-color:lightgray;
+  border-width:1px;
+}
+.grid-container {
+  border:1px;
+
+}
+.view-cb {
+  font-size:10px;
+  margin-left:6px;
+  margin-top: 4px;
+}
+.view-cb input {
+  vertical-align: middle;
+}
+.view-cb label span {
+  vertical-align: middle;
+}
+.view-cb label {
+  display: inline-block;
+  padding-right: 10px;
+  white-space: nowrap;
 }
 
