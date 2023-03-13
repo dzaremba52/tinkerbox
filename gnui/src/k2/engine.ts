@@ -297,6 +297,9 @@ class Engine {
   showGrid(v : boolean) {
     this.workPlane.show(v);
   }
+  showGridWithParams(v : boolean, dim : number, size: number, axis:Axis) {
+    this.workPlane.showWithParams(v, dim, size,axis);
+  }
   rotateOnMove() {
     let div = 10;
     let dx = (this.startX - this.scene.pointerX)/div;

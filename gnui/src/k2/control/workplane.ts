@@ -10,16 +10,26 @@
  import {Axis} from '../utils'
 import { zip } from 'rxjs';
 import { ShowOnDirtyErrorStateMatcher } from '@angular/material/core';
+import { ScreenSizeBlock } from 'babylonjs';
  
  class WorkPlane  {
      scene : BABYLON.Scene;
      engine : Engine;
      mesh: BABYLON.LinesMesh;
+     dim:number;
+     size:number;
+     axis:Axis;
 
      constructor( engine: Engine, dim: number, size: number, axis: Axis, scene: BABYLON.Scene) {
         this.engine = engine;
         this.scene = scene;
+        this.dim = dim;
+        this.size = size;
+        this.axis = axis;
+        this.createGrid(dim, size, axis)
+     }
 
+    createGrid(dim: number, size: number, axis: Axis) {
         var mylines = [];
         const w : number = dim * size /2;
         var z: number = 0;
@@ -74,14 +84,28 @@ import { ShowOnDirtyErrorStateMatcher } from '@angular/material/core';
           
         }
         */
-        this.mesh = BABYLON.MeshBuilder.CreateLineSystem("linesystem", {lines: mylines},scene)
+        this.mesh = BABYLON.MeshBuilder.CreateLineSystem("linesystem", {lines: mylines},this.scene)
         this.mesh.color = new BABYLON.Color3(.2, .2, .2);
+        return this.mesh;
      }
 
      show(v: boolean) {
          this.mesh.isVisible = v;
      }
 
+     showWithParams(v: boolean, dim : number, size: number,axis:Axis) {
+        console.log('showWithparams',dim,size)
+        if (dim == this.dim && size == this.size) {
+            this.show(v)
+        } else {
+            this.mesh.dispose();
+            this.createGrid(dim, size, axis);
+            this.show(v);
+            this.dim = dim;
+            this.size = size;
+            this.axis = axis;
+        }
+     }
     }
 
 export {WorkPlane};

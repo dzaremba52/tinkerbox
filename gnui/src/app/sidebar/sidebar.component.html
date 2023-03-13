@@ -95,14 +95,56 @@
           <div class="view-holder">
             <div class="grid-container">
               <div class="view-cb">
-                <input type="checkbox" id="showAxis" name="axis">
+                <input type="checkbox" id="showAxis" [(ngModel)]="showAxis" name="axis">
                 <label for="axis">Show Axis</label>
               </div>
               <div class="view-cb">
-                <input type="checkbox" id="showGrid" name="showGrid">
+                <input type="checkbox" id="showGrid" [(ngModel)]="showGrid" name="showGrid">
                 <label for="showGrid">Show Grid</label>
               </div>
-           </div>
+              <div class="grid-field">
+                <span class="field-name">grid dim</span>
+                <input type="number" class="field-number" [(ngModel)]="grid_dimension">
+              </div>
+              <div class="grid-field">
+                <span class="field-name">grid size</span>
+                <input type="number" class="field-number" [(ngModel)]="grid_size">
+              </div>
+              <div class="grid-field">
+                <span class="field-name">grid axis</span>
+                <input type="text" class="field-number" [(ngModel)]="grid_axis">
+              </div>
+
+          </div>
+          <div class="camera-container">
+            <div class="model-name">
+              Camera
+            </div>
+            <div class="view-row">
+              <img  id="xaxis" class="tb-button highlight axis-img" (click)="xaxis()" title="x axis"
+              width="24"
+              alt="Angular Logo"
+              src="/assets/x-cube.png"
+              />
+              <img  id="yaxis" class="tb-button nohighlight axis-img" (click)="yaxis()" title="y axis"
+              width="24"
+              alt="Angular Logo"
+              src="/assets/y-cube.png"
+              />
+              <img  id="zaxis" class="tb-button nohighlight axis-img" (click)="zaxis()" title="z axis"
+              width="24"
+              alt="Angular Logo"
+              src="/assets/z-cube.png"/>
+              
+            </div>
+          </div>
+           <div class="view-buttons">
+            <div class="buton-row">
+              <button class="side-button" id="applyButton" (click)="applyToView()">Apply</button>
+
+                    
+            </div>
+          </div>
           </div>
         </div>
      

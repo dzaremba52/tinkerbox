@@ -4,6 +4,7 @@ import {Catalog, CatalogItem} from '../domain/CatalogItem'
 import { CatalogService } from '../catalog/catalog.service'
 import {PartFactory} from '../../k2/part/part.factory'
 import {Part} from '../../k2/part/part'
+import {UT, Axis} from '../../k2/utils'
 import { FieldType } from 'src/k2/part/partdef';
 import {FormsModule} from '@angular/forms'
 @Component({
@@ -26,6 +27,11 @@ export class SidebarComponent implements OnInit {
   fd_length = 12;
   fd_radius =1.25
   fd_height = 1
+  showAxis : boolean = false;
+  showGrid : boolean = true;
+  grid_dimension : number = 60;
+  grid_size : number = 5;
+  grid_axis ="Y"
 
   constructor(private connect: ConnectorService, private catalog: CatalogService) { 
 
@@ -39,6 +45,14 @@ export class SidebarComponent implements OnInit {
     this.updateFiltered(this.selected);
   }
 
+  applyToView() {
+    let axis: Axis = Axis.Y;
+    if (this.grid_axis == "X") 
+      axis = Axis.X;
+    else if (this.grid_axis == "Z")
+      axis = Axis.Z;
+    this.connect.engine.showGridWithParams(this.showGrid,this.grid_dimension, this.grid_size, axis)
+  }
   createModel() {
     var args = [];
     args.push("id1");

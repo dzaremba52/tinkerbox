@@ -178,4 +178,27 @@ input::-webkit-inner-spin-button {
   padding-right: 10px;
   white-space: nowrap;
 }
+.grid-field {
+  margin-left:28px;
+}
+.grid-container {
+  margin-top: 10px;
+  border:solid;
+  border-width: 1px;
+  border-radius:5px;
+}
+.camera-container {
+  margin-top: 10px;
+  border:solid;
+  border-width: 1px;
+  border-radius:5px;
+}
+.view-row{
+  margin-top:5px;
+  margin-bottom: 10px;
+}
+.axis-img {
+  margin-top:4px;
+  margin-left:24px;
+}
 
