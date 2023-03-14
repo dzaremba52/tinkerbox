@@ -32,6 +32,9 @@ export class SidebarComponent implements OnInit {
   grid_dimension : number = 60;
   grid_size : number = 5;
   grid_axis ="Y"
+  containers = ["cat-container","view-container","exec-container"];
+  buttons = ["modelButton","viewButton","execButton"  ]
+  axis =["xaxis","yaxis","zaxis"]
 
   constructor(private connect: ConnectorService, private catalog: CatalogService) { 
 
@@ -42,6 +45,7 @@ export class SidebarComponent implements OnInit {
     if (this.parts == null) { 
       this.populateCatalog(); 
     }
+    this.updateAxis(1,2,0)
     this.updateFiltered(this.selected);
   }
 
@@ -104,54 +108,69 @@ export class SidebarComponent implements OnInit {
     if (la) la.style.display="block";
   }
 
-  openModels(): void {
-    const sb = document.getElementById("exec-container")
+  updateButtons(close1, close2, open): void {
+    //console.log(this.containers[close1], this.containers[close2], this.containers[open])
+    let sb = document.getElementById(this.containers[close1])
     if (sb) 
       sb.style.display="none"
-    const ra = document.getElementById("cat-container")
-    if (ra)
-      ra.style.display="block";
-      const eb = document.getElementById("execButton")
-      if (eb)
-        eb.style.backgroundColor = "rgb(240,240,240)"
-      const mb = document.getElementById("modelButton")
-      if (mb)
-        mb.style.backgroundColor = "rgb(156,226,243)"      
+    sb = document.getElementById(this.containers[close2])
+    if (sb) 
+      sb.style.display="none"
+    sb = document.getElementById(this.containers[open])
+    if (sb) 
+        sb.style.display="block"    
+    let eb = document.getElementById(this.buttons[close1])
+    if (eb)
+          eb.style.backgroundColor = "rgb(240,240,240)"
+    eb = document.getElementById(this.buttons[close2])
+    if (eb)
+          eb.style.backgroundColor = "rgb(240,240,240)"
+    eb = document.getElementById(this.buttons[open])
+    if (eb)
+        eb.style.backgroundColor = "rgb(156,226,243)"
+                  
+  }
+  openModels(): void {
+    this.updateButtons(1,2,0);
   }
 
   openExecution(): void {
-    const sb = document.getElementById("cat-container")
-    if (sb) 
-      sb.style.display="none"
-    const ra = document.getElementById("exec-container")
-    if (ra)
-      ra.style.display="block";
-    const eb = document.getElementById("execButton")
-    if (eb)
-      eb.style.backgroundColor = "rgb(156, 226, 243)"
-    const mb = document.getElementById("modelButton")
-    if (mb)
-      mb.style.backgroundColor = "rgb(240,240,240)"
+    this.updateButtons(0,1,2);
   }
 
   openView(): void {
-    let sb = document.getElementById("cat-container")
-    if (sb) 
-      sb.style.display="none"
-    sb = document.getElementById("model-container")
-      if (sb) 
-        sb.style.display="none"    
-    const ra = document.getElementById("view-container")
-    if (ra)
-      ra.style.display="block";
-    const eb = document.getElementById("viewButton")
-    if (eb)
-      eb.style.backgroundColor = "rgb(156, 226, 243)"
-    const mb = document.getElementById("modelButton")
-    if (mb)
-      mb.style.backgroundColor = "rgb(240,240,240)"
+    this.updateButtons(0,2,1);
+
+  }
+  updateAxis(un1, un2, selected) {
+    let img = document.getElementById(this.axis[un1]);
+    if (img) 
+      img.style.opacity = "0.2"
+    img = document.getElementById(this.axis[un2]);
+    if (img) 
+      img.style.opacity = "0.2"
+    img = document.getElementById(this.axis[selected]);
+      if (img) 
+        img.style.opacity = "1.0"
+  }
+  xaxis() : void {
+    this.connect.engine.axis = "X";
+    this.connect.engine.getCamera().setAxis(Axis.X);
+    this.updateAxis(1,2,0)
+
+  }
+  yaxis() : void {
+    this.connect.engine.axis = "Y";
+    this.connect.engine.getCamera().setAxis(Axis.Y)
+    this.updateAxis(0,2,1)
   }
 
+  zaxis() : void {
+    this.connect.engine.axis = "Z";
+    this.connect.engine.getCamera().setAxis(Axis.Z)
+    this.updateAxis(0,1,2);
+
+  }
   onChange(event):void {
     const group = event.target.value;
     this.selected = group;
