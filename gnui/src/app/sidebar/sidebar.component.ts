@@ -7,6 +7,7 @@ import {Part} from '../../k2/part/part'
 import {UT, Axis} from '../../k2/utils'
 import { FieldType } from 'src/k2/part/partdef';
 import {FormsModule} from '@angular/forms'
+import * as BABYLON from 'babylonjs';
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
@@ -35,7 +36,12 @@ export class SidebarComponent implements OnInit {
   containers = ["cat-container","view-container","exec-container"];
   buttons = ["modelButton","viewButton","execButton"  ]
   axis =["xaxis","yaxis","zaxis"]
-
+  position_x = 20;
+  position_y = 200;
+  position_z = 400;
+  look_x = 0;
+  look_y = 0;
+  look_z = 0;
   constructor(private connect: ConnectorService, private catalog: CatalogService) { 
 
   }
@@ -45,10 +51,19 @@ export class SidebarComponent implements OnInit {
     if (this.parts == null) { 
       this.populateCatalog(); 
     }
-    this.updateAxis(1,2,0)
+
     this.updateFiltered(this.selected);
   }
 
+  lookChange() {
+    const newTarget : BABYLON.Vector3 = new BABYLON.Vector3(this.look_x, this.look_y, this.look_z);
+    this.connect.engine.getCamera().setLookAt(newTarget)
+  }
+  posChange() {
+   
+    const newPosition : BABYLON.Vector3 = new BABYLON.Vector3(this.position_x, this.position_y, this.position_z);
+    this.connect.engine.getCamera().setPosition(newPosition)
+  }
   applyToView() {
     let axis: Axis = Axis.Y;
     if (this.grid_axis == "X") 

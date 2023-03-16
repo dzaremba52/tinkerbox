@@ -118,7 +118,7 @@
           </div>
           <div class="camera-container">
             <div class="model-name">
-              Camera
+              Camera View
             </div>
             <div class="view-row">
               <img  id="xaxis" class="tb-button highlight axis-img" (click)="xaxis()" title="x axis"
@@ -138,6 +138,47 @@
               
             </div>
           </div>
+          <div class="camera-container">
+              <div class="model-name">
+                Camera
+              </div>
+              <div class="pos-look-holder">
+                <div class="small-name">
+                  Position
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-500" max="500" [(ngModel)]="position_x" (input)="posChange()">X
+                  <input type="number" id="xrangeValue" class="field-number" [(ngModel)]="position_x">                 
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-500" max="500" [(ngModel)]="position_y" (input)="posChange()">Y
+                  <input type="number" id="yrangeValue" class="field-number" [(ngModel)]="position_y">                 
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-500" max="500" [(ngModel)]="position_z" (input)="posChange()">Z
+                  <input type="number" id="zrangeValue" class="field-number" [(ngModel)]="position_z">                 
+                </div>
+              </div>
+              <div>
+              <div class="pos-look-holder">
+                <div class="small-name">
+                  Look At
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-50" max="50" [(ngModel)]="look_x" (input)="lookChange()">X
+                  <input type="number" id="xlookValue" class="field-number" [(ngModel)]="look_x">                 
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-50" max="50" [(ngModel)]="look_y" (input)="lookChange()">Y
+                  <input type="number" id="ylookValue" class="field-number" [(ngModel)]="look_y">                 
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-50" max="50" [(ngModel)]="look_z" (input)="lookChange()">Z
+                  <input type="number" id="zlookValue" class="field-number" [(ngModel)]="look_z">                 
+                </div>
+                </div>
+              </div>
+       </div>
            <div class="view-buttons">
             <div class="buton-row">
               <button class="side-button" id="applyButton" (click)="applyToView()">Apply</button>

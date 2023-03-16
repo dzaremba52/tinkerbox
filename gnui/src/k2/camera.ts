@@ -4,7 +4,7 @@ import {Axis} from './utils'
 class Camera {
     engine : K2.Engine;
     scene : BABYLON.Scene;
-    camera: BABYLON.Camera;
+    camera: BABYLON.ArcRotateCamera;
     distance: number = 200;
     position: BABYLON.Vector3 = new BABYLON.Vector3(0,0,0);
  
@@ -30,7 +30,9 @@ class Camera {
     setPosition(v : BABYLON.Vector3) {
         this.camera.position = v;
     }
-
+    setLookAt(v: BABYLON.Vector3) {
+        this.camera.setTarget(v);
+    }
     setDirection(p: BABYLON.Vector3) {
         let targetCamera = <BABYLON.TargetCamera>this.camera;
         targetCamera.cameraDirection = p;
