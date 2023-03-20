@@ -1,0 +1,251 @@
+
+.sidebar {
+    position:fixed;
+    top:52px;
+    border-bottom-right-radius:0px;
+    bottom:0px;
+    width:192px;
+    left:0px;
+    border:none;
+    border-width: 1px;
+    border-color:lightgray;
+    background-color: rgb(240,240,240);
+    transition: width 100ms;
+    z-index: 0;
+    display: grid;
+    grid-template-columns: 180px 12px;
+  }
+  .cat-container {
+   
+    display:flex;
+    flex: 0 1 50%;
+    height:100%;
+  }
+  
+  .model-name {
+    font-size:14px;
+  }
+  .small-name {
+    font-size:12px;
+  }
+  .model-container {
+ 
+    flex:0 1 100%;
+    min-height: 50%;
+    max-height:50%;
+  }
+  .prop-container {
+    background-color: rgb(240,240,240);
+    flex:0 1 100%;
+    min-height: 50%;
+    max-height:50%;
+    border:solid;
+    border-color:lightgray;
+    border-width:1px;
+  }
+  .exec-container {
+    background-color: aqua;
+    display:none;
+  }
+  .view-container {
+    background-color: rgb(240,240,240);
+    display:none;
+  }
+  .side-button {
+    font-size:10px;
+    border-radius: 5px;
+    border-width:1px;
+    padding: 6px;
+    margin-top: 5px;
+    margin-right:5px;
+    margin-left:5px;
+  }
+  .button-row {
+    margin-top:5px;
+    margin-bottom: 10px;
+  }
+  .left-arrow {
+    display: block;
+     
+  }
+  .nav-arrow {
+    height:14px;
+    margin-top: 400px;
+    cursor: pointer;
+  }
+  .right-arrow {
+    display: none;
+  }
+  .nav-bar {
+    background-color: rgb(238, 228, 228);
+    margin-right:-3px;
+    cursor: pointer;
+    
+  }
+  .model-select {
+    margin-top: 3px;
+    margin-left: 10px;
+    border-radius: 5px;
+    border-width:1px;
+    font-size:12px;
+    
+  }
+  .model-option {
+    font-size: 10px;
+  }
+  .model-group {
+    font-size:12px;
+  }
+  
+
+option:checked{
+    color: blue;
+}
+.model-image {
+  height:50px;
+  cursor: pointer;
+  margin-left:5px;
+}
+.model-grid {
+  margin-top:8px;
+  margin-left:0px;
+  display: grid;
+  grid-template-columns: 60px 60px 60px;
+}
+.model-image .model-tooltip {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 6px;
+ 
+  /* Position the tooltip text - see examples below! */
+  position: absolute;
+  z-index: 199;
+}
+/* Show the tooltip text when you mouse over the tooltip container */
+.model-image:hover .model-tooltip {
+  visibility: visible;
+  background-color: red;
+}
+.field-name {
+  font-size: 12px;
+  margin-right:6px;
+}
+.field-number {
+  font-size:10px;
+  width:28px;
+  border:none;
+  background-color: lightgray;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.field-container {
+  margin-top:10px;
+}
+.field-holder {
+  margin-top:4px;
+  margin-left:4px;
+}
+.field-dynamic {
+  display: none
+}
+.view-holder {
+  background-color: rgb(240,240,240);
+  flex:0 1 100%;
+  min-height: 50%;
+  max-height:50%;
+  border:solid;
+  border-color:lightgray;
+  border-width:1px;
+}
+.grid-container {
+  border:1px;
+
+}
+.view-cb {
+  font-size:10px;
+  margin-left:6px;
+  margin-top: 4px;
+}
+.view-cb input {
+  vertical-align: middle;
+}
+.view-cb label span {
+  vertical-align: middle;
+}
+.view-cb label {
+  display: inline-block;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+.grid-field {
+  margin-left:28px;
+}
+.grid-container {
+  margin-top: 10px;
+  border:solid;
+  border-width: 1px;
+  border-radius:5px;
+}
+.camera-container {
+  margin-top: 10px;
+  border:solid;
+  border-width: 1px;
+  border-radius:5px;
+}
+.view-row{
+  margin-top:5px;
+  margin-bottom: 10px;
+}
+.axis-img {
+  margin-top:4px;
+  margin-left:24px;
+  opacity: 0.2;
+}
+.xcamera-range input {
+  margin-top:30%;
+  margin-bottom:15%;
+  -webkit-transform:rotate(90deg);
+  -moz-transform:rotate(90deg);
+  -o-transform:rotate(90deg);
+  transform:rotate(270deg);
+  }
+  
+
+.pos-look-holder {
+  margin-left:6px;
+  margin-top:4px;
+  margin-bottom:6px;
+}
+.camera-slider {
+  width:100px;
+  height:8px;
+  background:#fcfcfc;
+
+  align-items:center;
+  box-shadow:0px 15px 40px #7E6D5766;
+}
+
+ .camera-slider input[type=”range”] {
+  -webkit-appearance:none !important;
+  height:20px;
+  background:#7E6D57;
+  border:none;
+  outline:none;
+ }
+ .camera-slider input[type=”range”]::-webkit-slider-thumb {
+  -webkit-appearance:none !important;
+  width:3px;
+  height:3px;
+
+  cursor:pointer;
+ }
+ .camera-slider input[type=”range”]::-webkit-slider-thumb:hover {
+  background:#7E6D57;
+ }

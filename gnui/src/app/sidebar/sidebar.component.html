@@ -1,0 +1,201 @@
+<div class="sidebar" id="sidebar">
+    <div class="sideContainer" id="sideContainer">
+    
+        <div class="button-row">
+          <button class="side-button" id="modelButton" (click)="openModels()">Models</button>
+          <button class="side-button" id="viewButton" (click)="openView()">View</button>
+          <button class="side-button" id="execButton" (click)="openExecution()">Execution</button>
+        </div>
+        
+        <div class="cat-container" id="cat-container">
+          <div class="model-container">
+            <select class="model-select" (change)="onChange($event)">
+                <optgroup class="model-group" label="RR Track">a
+                    <option value="KATO" class="model-option">Kato Unitrack N</option>
+                    <option value="Peco" class="model-option">Peco</option>
+                  </optgroup>
+                  <optgroup label="Construct">
+                    <option value="RBS" class="model-option">Rolling Ball Structure</option>
+                    <option value="LUMBER" class="model-option">Lumber</option>
+                    <option value="PIPE" class="model-option">Pipes</option>
+                    <option value="FloorPlan" class="model-option">Floor Plan</option>
+            
+                    <option value="METAL" class="model-option">Metal</option>
+                    <option value="GEARS" class="model-option">Gears and such</option>
+                  </optgroup>
+                  <optgroup label="Toys">
+                    <option value="GAP" class="model-option">Girders & Columns</option>
+                    <option value="Peco" class="model-option">Peco</option>
+                  </optgroup>
+            </select>
+            <div class="model-grid">
+              <div id="model-grid" *ngFor="let item of filtered">
+                <img src="assets/{{item.smallImage}}" class="model-image" (click)="modelClick(item)">         
+              </div>      
+            </div>
+          </div>
+        <div class="prop-container">
+            <div class="field-container">
+              <div class="field-holder">
+                <div class="model-name">
+                  {{model_name}}
+                </div>
+              </div>
+
+              <div class="field-holder">
+                <span class='field-name'>position:</span>
+                <input [(ngModel)]="pos[0]" type="number" class="field-number" id="p0">,
+                <input [(ngModel)]="pos[1]" type="number" class="field-number"  id="p1">,
+                <input [(ngModel)]="pos[2]" type="number" class="field-number" id="p2">
+              </div>
+              <div class="field-holder">
+                <span class='field-name'>rotation:</span>
+                <input [(ngModel)]="rot[0]" type="number" class="field-number" value="0">,
+                <input [(ngModel)]="rot[1]" type="number" class="field-number" value="0">,
+                <input [(ngModel)]="rot[2]" type="number" class="field-number" value="0">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_width">
+                <span class="field-name">width</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_width" id="fd_width_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_height">
+                <span class="field-name">height</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_height" id="fd_height_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_length">
+                <span class="field-name">length</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_length" id="fd_length_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_radius">
+                <span class="field-name">radius</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_radius" id="fd_radius_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_color">
+                <span class="field-name">color</span>
+                <input type="color" class="field-number" [(ngModel)]="fd_color" id="fd_color_v">
+              </div>
+
+            </div>
+  
+            <div class="model-buttons">
+              <div class="buton-row">
+                <button class="side-button" id="createButton" (click)="createModel()">Create</button>
+                <button class="side-button" id="cancelButton" (click)="cancel()">Cancel</button>
+                      
+              </div>
+            </div>
+        </div>
+        </div>
+        <div class="exec-container" id="exec-container">
+          <p>view continer</p>
+          item also  
+        </div>
+        
+        <div class="view-container" id="view-container">
+          <div class="view-holder">
+            <div class="grid-container">
+              <div class="view-cb">
+                <input type="checkbox" id="showAxis" [(ngModel)]="showAxis" name="axis">
+                <label for="axis">Show Axis</label>
+              </div>
+              <div class="view-cb">
+                <input type="checkbox" id="showGrid" [(ngModel)]="showGrid" name="showGrid">
+                <label for="showGrid">Show Grid</label>
+              </div>
+              <div class="grid-field">
+                <span class="field-name">grid dim</span>
+                <input type="number" class="field-number" [(ngModel)]="grid_dimension">
+              </div>
+              <div class="grid-field">
+                <span class="field-name">grid size</span>
+                <input type="number" class="field-number" [(ngModel)]="grid_size">
+              </div>
+              <div class="grid-field">
+                <span class="field-name">grid axis</span>
+                <input type="text" class="field-number" [(ngModel)]="grid_axis">
+              </div>
+
+          </div>
+          <div class="camera-container">
+            <div class="model-name">
+              Camera View
+            </div>
+            <div class="view-row">
+              <img  id="xaxis" class="tb-button highlight axis-img" (click)="xaxis()" title="x axis"
+              width="24"
+              alt="Angular Logo"
+              src="/assets/x-cube.png"
+              />
+              <img  id="yaxis" class="tb-button nohighlight axis-img" (click)="yaxis()" title="y axis"
+              width="24"
+              alt="Angular Logo"
+              src="/assets/y-cube.png"
+              />
+              <img  id="zaxis" class="tb-button nohighlight axis-img" (click)="zaxis()" title="z axis"
+              width="24"
+              alt="Angular Logo"
+              src="/assets/z-cube.png"/>
+              
+            </div>
+          </div>
+          <div class="camera-container">
+              <div class="model-name">
+                Camera
+              </div>
+              <div class="pos-look-holder">
+                <div class="small-name">
+                  Position
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-500" max="500" [(ngModel)]="position_x" (input)="posChange()">X
+                  <input type="number" id="xrangeValue" class="field-number" [(ngModel)]="position_x" (input)="posChange()">                 
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-500" max="500" [(ngModel)]="position_y" (input)="posChange()">Y
+                  <input type="number" id="yrangeValue" class="field-number" [(ngModel)]="position_y">                 
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-500" max="500" [(ngModel)]="position_z" (input)="posChange()">Z
+                  <input type="number" id="zrangeValue" class="field-number" [(ngModel)]="position_z">                 
+                </div>
+              </div>
+              <div>
+              <div class="pos-look-holder">
+                <div class="small-name">
+                  Look At
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-50" max="50" [(ngModel)]="look_x" (input)="lookChange()">X
+                  <input type="number" id="xlookValue" class="field-number" [(ngModel)]="look_x">                 
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-50" max="50" [(ngModel)]="look_y" (input)="lookChange()">Y
+                  <input type="number" id="ylookValue" class="field-number" [(ngModel)]="look_y">                 
+                </div>
+                <div class="camera-range">
+                  <input type="range" class="camera-slider" value="25" min="-50" max="50" [(ngModel)]="look_z" (input)="lookChange()">Z
+                  <input type="number" id="zlookValue" class="field-number" [(ngModel)]="look_z">                 
+                </div>
+                </div>
+              </div>
+       </div>
+           <div class="view-buttons">
+            <div class="buton-row">
+              <button class="side-button" id="applyButton" (click)="applyToView()">Apply</button>
+
+                    
+            </div>
+          </div>
+          </div>
+        </div>
+     
+    
+  
+  </div>
+    <div class="nav-bar" id="nav-bar" (click)="toggleSide()">
+                    
+        <img class="left-arrow nav-arrow" src="assets/left-arrow.png" id="left-arrow" >
+        <img class="right-arrow nav-arrow" src="assets/right-arrow.png"  id="right-arrow" >
+      
+    </div>
+</div>

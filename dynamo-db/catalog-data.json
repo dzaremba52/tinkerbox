@@ -1,14 +1,19 @@
 [
     {
         "id" : "01",
-        "name" : "Big Beam",
+        "name" : "Beam",
         "group" : "GAP",
         "className" : "Beam",
         "type" : "BEAM",
         "description" : "A horizontal bean",
-        "fields" : [{"name":"width","type":"NUMBER_FLOAT"},{"name":"color","type":"COLOR"}],
+        "fields" : [
+ 
+          {"name":"width","type":"NUMBER_FLOAT","value":"7","id":"fd_width"},
+          {"name":"color","type":"COLOR","value":"#FF0000","id":"fd_color"}
+        ] ,
         "dimension" : [7, 0,0],
-  	"smallImage" : "beam-large.png"
+  	     "smallImage" : "beam-large.png",
+         "version" : "2"
     },
     { 
         "id" : "02",
@@ -17,37 +22,16 @@
         "group" : "GAP",
         "type": "COLUMN",
         "description" : "A vertical girder",
-        "fields" : [{"name":"width","type":"NUMBER_FLOAT"},{"name":"color","type":"COLOR"}],
+        "fields" : [
+
+          {"name":"height","type":"NUMBER_FLOAT","value":"2.7","id":"fd_height"},
+          {"name":"color","type":"COLOR","value":"#0000FF","id":"fd_color"}
+        ],
         "dimension" : [2.7, 0,0],
-	      "smallImage" : "girder-small.png"
+	      "smallImage" : "girder-small.png",
+        "version" : "2"
       },
-      { 
-        "id" : "03",
-        "name" : "Small Column",
-        "group" : "GAP",
-        "type" : "COLUMN",
-        "dimension" : [1.7, 0,0],
-        "description" : "A wall panel",
-   	"smallImage" : "girder-small.png"
-     },
-     { 
-      "id" : "04",
-      "name" : "Big Column",
-      "group" : "GAP",
-      "type" : "COLUMN",
-      "description" : "A wall panel",
-      "dimension" : [8.3, 0,0],
-   "smallImage" : "girder-small.png"
-   } ,     
-   { 
-    "id" : "05",
-    "name" : "Beam",
-    "group" : "GAP",
-    "type" : "BEAM",
-    "description" : "A wall panel",
-    "dimension" : [5.2, 0,0],
- "smallImage" : "beam-small.png"
- },
+
  { 
   "id" : "06",
   "name" : "Base",
@@ -59,13 +43,19 @@
 },
  { 
   "id" : "105",
-  "name" : "Rod 1/16",
+  "name" : "Rod",
   "group" : "METAL",
+  "className" : "MetalRod",
   "type" : "METAL_ROD",
-  "description" : "A wall panel",
+  "description" : "A Metal Rod",
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"19","id":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"0.1875","id":"fd_radius"}
+  ],
   "dimension" : [6, 0.1875,0],
 "smallImage" : "rod-1-16.png"
 }
+
 , { 
   "id" : "106",
   "name" : "Rod 3/16",
@@ -86,19 +76,32 @@
 },
 { 
   "id" : "108",
-  "name" : "Angle Iron 1/2 x 72",
+  "name" : "Angle Iron",
+  "className": "AngleIron",
   "group" : "METAL",
   "type" : "METAL_ANGLE_IRON",
   "description" : "Angle Iron",
   "dimension": [1.5, 0.125, 36],
+  "fields" : [
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","id":"fd_width"},
+    {"name":"thickness","type":"NUMBER_FLOAT","value":"0.125","id":"fd_height"},
+    {"name":"length", "type": "NUMBER_FLOAT","value":"36","id":"fd_length"}
+  ],
   "smallImage" : "angle-iron-1-1-2.png"
 },
 { 
   "id" : "109",
   "name" : "Flat Iron",
   "group" : "METAL",
+  "className" : "FlatIron",
   "type" : "METAL_FLAT_IRON",
   "description" : "Flat Iron",
+  "fields" : [
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","id":"fd_width"},
+    {"name":"thickness","type":"NUMBER_FLOAT","value":"0.125","id":"fd_height"},
+    {"name":"length", "type": "NUMBER_FLOAT","value":"36","id":"fd_length"}
+  ],
+
   "dimension": [1.5, 0.125, 36],
   "smallImage" : "flat-iron.png"
 },
@@ -122,37 +125,61 @@
 { 
   "id" : "201",
   "name" : "Black Pipe",
+  "className" : "BlackPipe",
   "group" : "PIPE",
   "type" : "BLACK_PIPE",
   "description" : "A wall panel",
   "dimension" : [6, 0.75,0],
-"smallImage" : "blackpipe-3-4.png"
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"7","id":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","id":"fd_radius"}
+  ],
+  "smallImage" : "blackpipe-3-4.png"
 },
 { 
   "id" : "202",
   "name" : "Copper Pipe",
   "group" : "PIPE",
   "type" : "COPPER_PIPE",
+  "className" :"CopperPipe",
   "description" : "A wall panel",
   "dimension" : [6, 0.75,0],
-"smallImage" : "copperpipe-3-4.png"
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"7","id":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","id":"fd_radius"}
+  ],
+
+  "smallImage" : "copperpipe-3-4.png"
 },
 { 
   "id" : "203",
   "name" : "Copper Elbow",
   "group" : "PIPE",
   "type" : "COPPER_ELBOW",
+  "className" : "CopperElbow",
   "description" : "A wall panel",
   "dimension" : [1, 0.75,0],
-"smallImage" : "copper-elbow.png"
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"7","id":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","id":"fd_radius"}
+  ],
+
+  "smallImage" : "copper-elbow.png"
 },{ 
   "id" : "204",
   "name" : "Copper T Joint",
   "group" : "PIPE",
   "type" : "COPPER_TEE",
+  "className" : "CopperTee",
   "description" : "A wall panel",
   "dimension" : [2.425, 0.75,0.75],
-"smallImage" : "copper-tee.png"
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"7","id":"fd_length"},
+    {"name":"height","type":"NUMBER_FLOAT","value":"7","id":"fd_height"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","id":"fd_radius"}
+  ],
+
+  "smallImage" : "copper-tee.png"
 },
 { 
   "id" : "401",

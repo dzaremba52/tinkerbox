@@ -3,20 +3,51 @@ import * as BABYLON from 'babylonjs';
 import * as K2  from '..'
 import {Part, PartType} from './part'
 import {PartDefinition, FieldDefinition, FieldType} from './partdef'
+import {Engine} from '../engine'
+import {UT} from '../utils'
 class PartFactory {
 
     static Parts : PartDefinition[] = [
         new PartDefinition('COLUMN', PartType.COLUMN, 'Column', [
-            new FieldDefinition('width',FieldType.NUMBER_FLOAT)
+            new FieldDefinition('width',FieldType.NUMBER_FLOAT,"8")
         ])
     ];
 
+    static createModel(part:CatalogItem, scene: BABYLON.Scene, args, pos : number[], rot: number[]) : Part {
+        console.log('Create model '+part.className)
+       // console.log('Scene',scene)
+        if (Part.scene == null) {
+            Part.scene = Engine.getEngine().scene;
+        }
+        console.log("createModel",args.length, args[0],args[1],args[2])
+   //     var newInstance = Object.create(window[className].prototype);
+//newInstance.constructor.apply(newInstance, instanceparameters);
+        //const pipe = new K2.CopperPipe('p1','pipe',10, 3, scene)
+       //var newInstance: any = new (<any>K2)[part.className](args[0],args[1],args[2],args[3]);
+       // var newInstance = Object.create(window['K2.'+part.className]);
+       // var newPart = newInstance as Part
+        //console.log(newPart)
+       // return newPart;
+       var newInstance: any = null;
+       var model: Part = null;
+       if (args.length == 5) {
+            newInstance = new (<any>K2)[part.className](args[0],args[1],args[2],args[3],args[4]);
+       } else if (args.length == 6) {
+            newInstance = new (<any>K2)[part.className](args[0],args[1],args[2],args[3],args[4],args[5]);
+       }
+       if (newInstance != null) {
+            model = newInstance as Part
+            model.setPosition(new BABYLON.Vector3(pos[0],pos[1],pos[2]));
+            model.setRotation(new BABYLON.Vector3(UT.ToRadIf(rot[0]),UT.ToRadIf(rot[1]),UT.ToRadIf(rot[2])));
+       }
+       return model
+    }
     static createPart(part : CatalogItem, scene : BABYLON.Scene) : Part {
         let k2part : Part = null;
         //const color = this.getColorFromHex(part.color);
         //console.log('partType ',part.type,part.id, part.color);
         if (part.type == 'COLUMN') {
-            k2part = new K2.Column(part.id,part.name, part.color, scene, part.dimension[0]);
+            k2part = new K2.Column(part.id,part.name, part.dimension[0],part.color, scene);
         } else if (part.type == 'FLOOR') {
             k2part = new K2.Floor(part.id,part.name,part.color, part.dimension[0], part.dimension[1],part.dimension[2], scene);
         } else if (part.type == 'WALL') {
@@ -33,7 +64,7 @@ class PartFactory {
             k2part = new K2.Post(part.id,part.name,part.color,part.dimension[0],part.dimension[1], scene);
 
         } else if (part.type == 'BEAM') {
-            k2part = new K2.Beam(part.id,part.name,part.color, scene, part.dimension[0]);
+            k2part = new K2.Beam(part.id,part.name, part.dimension[0],part.color,scene);
         } else if (part.type == 'BASE') {
             k2part = new K2.Base(part.id,part.name, part.dimension[0], part.dimension[1], part.dimension[2], scene);
         } else if (part.type == 'METAL_ROD') {
@@ -145,9 +176,9 @@ class PartFactory {
         //console.log("create part position", position, "rotation ", rotation);
         //console.log('part type',part['type']);
         if (part['type'] == 'COLUMN') {
-            k2part = new K2.Column(part['id'],part['name'], bcolor, scene, part['dimension'][0]); 
+            k2part = new K2.Column(part['id'],part['name'], bcolor,  part['dimension'][0],scene); 
         } else if (part['type'] == 'BEAM') {
-            k2part = new K2.Beam(part['id'],part['name'], bcolor, scene, part['dimension'][0]);
+            k2part = new K2.Beam(part['id'],part['name'], bcolor, part['dimension'][0],scene);
 
         } else if (part['type'] == 'FLOOR') {
             k2part = new K2.Floor(part['id'],part['name'],part['color'],part['dimension'][0], part['dimension'][1], part['dimension'][2], scene);

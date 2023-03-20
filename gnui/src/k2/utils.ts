@@ -12,7 +12,12 @@ class UT {
     static ToRad(d : number) : number {
         return d * this.PI180;
     }
-
+    static ToRadIf(d : number) : number {
+        if (d > Math.PI)
+            return d * this.PI180;
+        else
+            return d;
+    }
     static FromRad(r  : number) : number {
         return r * this.C180P;
     }
@@ -43,6 +48,7 @@ class UT {
         return {'name' : name, 'index' : index};
     }
     static getColorFromHex(hex : string) : BABYLON.Color3 {
+        console.log("getColor",hex,hex.slice(1,3),hex.slice(3,5))
         let r = 0;
         let g = 0;
         let b = 0;
@@ -51,7 +57,7 @@ class UT {
             g = parseInt(hex.slice(3,5), 16) /255.0;
             b = parseInt(hex.slice(5,7), 16) /255.0;
         }
-        //console.log(r,g,b);
+        console.log("r,g,b",r,g,b);
         return new BABYLON.Color3(r,g,b);
     }
 

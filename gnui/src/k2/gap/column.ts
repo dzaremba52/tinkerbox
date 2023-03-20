@@ -9,10 +9,11 @@ import {UT} from '../utils'
  */
 class Column extends Part {
   points: ColumnConnect[] = [];
-  constructor(id: string, n: string, color: string, scene: BABYLON.Scene, height: number = 2) {
+  constructor(id: string, n: string, height: number, color: string,  scene: BABYLON.Scene) {
     super(id,n, PartType.COLUMN);
     this.dimension[0] = height;
 
+    console.log("Column",color,height,scene)
     this.color = UT.getColorFromObject(color)
  
     const w = 0.26;
@@ -23,7 +24,7 @@ class Column extends Part {
     const rw = 0.2;
     const zdx = 0.1;
     console.log('height', h);
-    const box = BABYLON.MeshBuilder.CreateBox(id, { height: h, width: w, depth: d });
+    const box = BABYLON.MeshBuilder.CreateBox(id, { height: h, width: w, depth: d },scene);
     const material = new BABYLON.StandardMaterial('Text', scene);
     material.backFaceCulling = false;
     material.specularColor = this.color;
@@ -32,7 +33,7 @@ class Column extends Part {
     box.material = material;
     box.metadata = this;
 
-    const rbox = BABYLON.MeshBuilder.CreateBox(id, { height: rh, width: rw, depth: rd });
+    const rbox = BABYLON.MeshBuilder.CreateBox(id, { height: rh, width: rw, depth: rd },scene);
     rbox.position = new BABYLON.Vector3(0, 0, -zdx);
     let subCSG = BABYLON.CSG.FromMesh(rbox);
     // scene.addMesh(rbox);
@@ -47,7 +48,7 @@ class Column extends Part {
     scene.removeMesh(box);
     this.mesh = finalCSG.toMesh(id, material, scene, true);
     this.mesh.metadata = this;
-
+    scene.addMesh(this.mesh)
     //  this.points.push(new ColumnConnect(this, scene, 0.2, 0, new BABYLON.Vector3(0, (h / 2) + 0.12, 0)));
     //  this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3(w, (h / 2) - 0.12, 0)));
     // this.points.push(new ColumnConnect(this, scene, 0.2, 1, new BABYLON.Vector3(-w, (h / 2) - 0.12, 0)));

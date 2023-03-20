@@ -22,7 +22,8 @@ enum FieldType{
 class FieldDefinition {
     label: string;
     type: FieldType;
-    constructor(label: string, type: FieldType) {
+    value: string;
+    constructor(label: string, type: FieldType, value: string) {
         this.label = label;
         this.type = type;
     }

@@ -1,5 +1,6 @@
 import {Part, PartType} from '../part/part';
 import * as BABYLON from 'babylonjs';
+import {Engine} from '../engine'
 /**
  * Green River Software
  * don
@@ -8,7 +9,9 @@ import * as BABYLON from 'babylonjs';
 class CopperPipe extends Part {
   constructor(id: string, n: string, l: number, r: number,  scene: BABYLON.Scene) {
     super(id, n, PartType.COPPER_PIPE);
-    
+   
+    console.log('CopperPipe args',n,l,r,scene);
+
    this.dimension[0] = l;
    this.dimension[1] = r;
    let color = new BABYLON.Color3(0.72,0.45,0.20);
@@ -27,7 +30,7 @@ class CopperPipe extends Part {
           sideOrientation: BABYLON.Mesh.DOUBLESIDE, updatable: true}, scene);
     this.mesh = tube;
     this.mesh.material = material;
-    scene.addMesh(this.mesh);
+    scene.addMesh(this.mesh)
     this.mesh.metadata = this;
 
   }
