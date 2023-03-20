@@ -1,0 +1,82 @@
+
+    {
+        "userId" : "dzaremba",
+        "machineName" : "Build-1",
+        "description" : "Building #1",
+        "parts" : [
+            {
+                "type":"METAL_ANGLE_IRON",
+                "name":"left",
+                "position":{"x":-1.5,"y":0,"z":0},
+                "rotation":{"x":-1.5708,"y":0,"z":0},
+                "dimension":[1.5,0.125,48]
+            },
+            {
+                "type":"METAL_ANGLE_IRON",
+                "name":"right",
+                "position":{"x":1.5,"y":0,"z": -0.75},
+                "rotation":{"x":-1.5708,"y":1.5708,"z":0},
+                "dimension":[1.5,0.125,48]
+            },
+            {
+                "type":"METAL_FLAT_IRON",
+                "name":"bottom-front",
+                "position":{"x":0,"y":-24,"z": -0.75},
+                "rotation":{"x":0,"y":1.5708,"z":0},
+                "dimension":[2,0.125,16]
+            },
+            {
+                "type":"SPROCKET",
+                "name":"sp1",
+                "position":{"x":0.0,"y":25,"z":1},
+                "rotation":{"x":-1.5708,"y":0,"z":0},
+                "dimension":[45,7.45,0.05] 
+            } ,
+            {
+                "type":"SPROCKET",
+                "name":"sp2",
+                "position":{"x":-0.25,"y":-17.5,"z":1},
+                "rotation":{"x":-1.5708,"y":0,"z":0},
+                "dimension":[45,7.45,0.05] 
+            }  ,
+            {
+                "type":"METAL_ANGLE_IRON",
+                "name":"left-back",
+                "position":{"x":-1.5,"y":-12,"z":-9},
+                "rotation":{"x":-1.5708,"y":0,"z":0},
+                "dimension":[1.5,0.125,24]
+            },
+            {
+                "type":"METAL_ANGLE_IRON",
+                "name":"right-back",
+                "position":{"x":1.5,"y":-12,"z": -9.75},
+                "rotation":{"x":-1.5708,"y":1.5708,"z":0},
+                "dimension":[1.5,0.125,24]
+            },
+            {
+                "type":"METAL_FLAT_IRON",
+                "name":"bottom-back",
+                "position":{"x":0,"y":-24,"z": -9.75},
+                "rotation":{"x":0,"y":1.5708,"z":0},
+                "dimension":[2,0.125,16]
+            },
+            {
+                "type":"METAL_FLAT_IRON",
+                "name":"right-size",
+                "position":{"x":-2.5,"y":-0.75,"z": -6},
+                "rotation":{"x":0,"y":0,"z":1.5708},
+                "dimension":[2,0.125,9]
+            },
+            {
+                "type":"METAL_FLAT_IRON",
+                "name":"left-size",
+                "position":{"x":1.75,"y":-0.75,"z": -6},
+                "rotation":{"x":0,"y":0,"z":1.5708},
+                "dimension":[2,0.125,9]
+            }
+         
+           ]
+   
+    }
+   
+

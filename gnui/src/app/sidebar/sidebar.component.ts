@@ -36,9 +36,9 @@ export class SidebarComponent implements OnInit {
   containers = ["cat-container","view-container","exec-container"];
   buttons = ["modelButton","viewButton","execButton"  ]
   axis =["xaxis","yaxis","zaxis"]
-  position_x = 20;
-  position_y = 200;
-  position_z = 400;
+  position_x = 40;
+  position_y = 0;
+  position_z = 0;
   look_x = 0;
   look_y = 0;
   look_z = 0;
@@ -53,6 +53,13 @@ export class SidebarComponent implements OnInit {
     }
 
     this.updateFiltered(this.selected);
+    this.connect.engine.getCamera().addMotionCallback(() => {
+      let camera = this.connect.engine.getCamera();
+      let pos = camera.getPosition();
+      this.position_x = pos.x;
+      this.position_y = pos.y;
+      this.position_z = pos.z;
+      console.log('Vew changed',pos)});
   }
 
   lookChange() {

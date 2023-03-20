@@ -62,6 +62,7 @@ class Engine {
     return Engine.instance;
   }
   
+  
   private constructor(canvas) {//: HTMLCanvasElement) {
     this.canvas = canvas
     // TODO: can't default to daz
@@ -80,7 +81,8 @@ class Engine {
    const theCameraControl = new CameraControl(this, this.k2camera);
    this.cameraControl = theCameraControl;
     this.workPlane = new WorkPlane(this, 60,5,Axis.Y,this.scene);
-   this.createBasic(this.scene);
+    this.showAxis(100)
+   //this.createBasic(this.scene);
     // Make the gizmo manager to handle objects
     
     /*

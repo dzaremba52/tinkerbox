@@ -148,7 +148,7 @@
                 </div>
                 <div class="camera-range">
                   <input type="range" class="camera-slider" value="25" min="-500" max="500" [(ngModel)]="position_x" (input)="posChange()">X
-                  <input type="number" id="xrangeValue" class="field-number" [(ngModel)]="position_x">                 
+                  <input type="number" id="xrangeValue" class="field-number" [(ngModel)]="position_x" (input)="posChange()">                 
                 </div>
                 <div class="camera-range">
                   <input type="range" class="camera-slider" value="25" min="-500" max="500" [(ngModel)]="position_y" (input)="posChange()">Y
