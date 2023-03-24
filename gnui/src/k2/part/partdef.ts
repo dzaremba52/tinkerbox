@@ -20,12 +20,15 @@ enum FieldType{
     COLOR3
 }
 class FieldDefinition {
-    label: string;
+    name: string;
     type: FieldType;
     value: string;
-    constructor(label: string, type: FieldType, value: string) {
-        this.label = label;
+    htmlId: string;
+    constructor(name: string, type: FieldType, value: string, htmlId : string) {
+        this.name = name;
         this.type = type;
+        this.value = value;
+        this.htmlId = htmlId;
     }
 }
 

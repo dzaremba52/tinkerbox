@@ -1,6 +1,7 @@
 import * as BABYLON from 'babylonjs';
 import {Segment} from '../animation/segment'
 import {Engine} from '../engine'
+import {FieldDefinition} from './partdef'
 /**
  * Green River Software
  * don
@@ -21,6 +22,8 @@ class Part {
   hasSegment : boolean = false;
   children : Part[] = [];
   locked: boolean = false;
+  className : string;
+  fields: FieldDefinition[];
   //scene: BABYLON.Scene;
   constructor(id: string, n: string, t: PartType) {
     this.name = n;
@@ -31,6 +34,33 @@ class Part {
   }
   getSegment() : Segment{
     return null;
+  }
+  toJSON() : Object{
+    let jp = {};
+    jp['type'] = PartType[this.type];
+    jp['name'] = this.name;
+    jp['id'] = this.id;
+    jp['position'] = this.mesh.position;
+    jp['rotation'] = this.mesh.rotation;
+    jp['className'] = this.className;
+    jp['fields'] = [];
+    for (let field of this.fields) {
+      let fd = {};
+      fd['name'] = field.name;
+      fd['htmlId'] = field.htmlId;
+      fd['value'] = field.value;
+      fd['type'] = field.type; 
+      jp['fields'].push(fd);
+    }
+    return jp;
+  }
+
+  getArgs() {
+    let args = [];
+    for (let field of this.fields) {
+      args.push(field.value)
+    }
+    return args;
   }
   onSelectStart() {
    console.log(this.name, 'onSelectStart');

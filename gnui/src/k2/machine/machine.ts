@@ -32,7 +32,7 @@ class Machine {
     addPart(part: Part) {
         console.log("addPart",part.type, part.id, part.name);
         this.parts.set(part.id, part);
-        this.updateUids(part);
+        //this.updateUids(part);
         //this.graph.appendNode(new Node(part), 0);
     }
 
@@ -106,28 +106,18 @@ class Machine {
 
 
     toJSON(): Object {
-    //console.log("getMachineJSON "+machineName)
+    console.log("getMachineJSON "+this.name)
         let parts = [];
         this.getParts().forEach((p) => {
         //console.log("rotation",p.mesh.rotation,"quaternion",p.mesh.rotationQuaternion)
-        //console.log("part ", p);
-            let jp = {};
-            jp['type'] = PartType[p.type];
-            jp['name'] = p.name;
-            jp['id'] = p.id;
-            jp['position'] = p.mesh.position;
-            //let rot = p.mesh.rotation;
-            //let rotation = new BABYLON.Vector3(UT.FromRad(rot.x),UT.FromRad(rot.y),UT.FromRad(rot.z))
-            jp['rotation'] = p.mesh.rotation;
-            jp['dimension'] = p.dimension;
-            jp['color'] = p.color;
-            jp['textureFile'] = p.textureFile;
-            jp['locked'] = p.locked;
-            jp['subType'] = p.subType;
-            parts.push(jp);
+          let part : Part = p;
+          console.log("to json part ", part);
+          let obj :Object = p.toJSON();
+          console.log('part object',obj)
+          parts.push(obj);
         // parts.push({'type':PartType[p.type], "name":p.name})
         })
-        let machine = { machineName: this.name, userId: this.userId, parts: parts };
+        let machine = { machineName: this.name, userId: this.userId, id: this.id, type: this.type, parts: parts };
         //console.log(JSON.stringify(machine));
         //return JSON.stringify(machine);
         return machine;
@@ -143,11 +133,11 @@ class Machine {
     
         console.log("load machine from json")
         //this.machine.dispose();
-        console.log(mname,mtype,uid)
+        console.log(mname,mtype,userId,uid)
         let machine = new Machine(mname, uid, userId, mtype);
     
         if (parts != null) {
-          //console.log("num parts", parts.length);
+          console.log("num parts", parts.length);
           parts.forEach((p) => {
     
             if (!p.hasOwnProperty('REM')) {

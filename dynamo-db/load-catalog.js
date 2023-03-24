@@ -19,9 +19,6 @@ parts.forEach((part => {
             "name": part.name,
             "description": part.description,
             "type" : part.type,
-            "size" : part.size,
-            "radius" : part.radius,
-            "dimension" : part.dimension,
             "className": part.className,
             "fields": part.fields,  
 	        "smallImage" : part.smallImage

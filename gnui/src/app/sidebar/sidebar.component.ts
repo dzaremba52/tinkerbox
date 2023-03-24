@@ -19,8 +19,9 @@ export class SidebarComponent implements OnInit {
   selected ="PIPE"
   parts : CatalogItem [] =null;
   filtered : CatalogItem[] = [];
+  openFields : string[] = [];
   model_name = "MODEL";
-  model = null;
+  model : CatalogItem = null;
   pos : number[] = [0,0,0];
   rot : number[] = [0,0,0]
   fd_width = 8
@@ -42,6 +43,7 @@ export class SidebarComponent implements OnInit {
   look_x = 0;
   look_y = 0;
   look_z = 0;
+  id : number = 1;
   constructor(private connect: ConnectorService, private catalog: CatalogService) { 
 
   }
@@ -59,7 +61,8 @@ export class SidebarComponent implements OnInit {
       this.position_x = pos.x;
       this.position_y = pos.y;
       this.position_z = pos.z;
-      console.log('Vew changed',pos)});
+      //console.log('Vew changed',pos)
+    });
   }
 
   lookChange() {
@@ -81,16 +84,19 @@ export class SidebarComponent implements OnInit {
   }
   createModel() {
     var args = [];
-    args.push("id1");
+    args.push(this.id);
+    this.id++;
     args.push(this.model.name);
     for (var field of this.model.fields) {
-      console.log("field",field.id,this[field.id])
-      args.push(this[field.id])
+     // console.log("field",field.value)
+      args.push(this[field.htmlId]);
+      field.value = this[field.htmlId];
     }
  
     args.push(this.connect.engine.scene);
 
-    const part: Part = PartFactory.createModel(this.model, this.connect.engine.scene, args, this.pos, this.rot)
+    const part: Part = PartFactory.createModel(this.model, this.connect.engine.scene, args,this.model.fields, this.pos, this.rot);
+    this.connect.engine.machine.addPart(part);
 
   }
   toggleSide(): void {
@@ -223,16 +229,27 @@ export class SidebarComponent implements OnInit {
     this.updateFieldVars();
   }
   updateFieldVars() {
+    this.closeFields();
       for (var field of this.model.fields) {
-        console.log(field)
-        var fd = document.getElementById(field.id)
+        console.log('htmlId',field.htmlId)
+        var fd = document.getElementById(field.htmlId)
         fd.style.display='block';
-        console.log(field.id,"=",field.value)
-        this[field.id] = field.value;      
+        console.log(field.htmlId,"=",field.value)
+        this[field.htmlId] = field.value;    
+        this.openFields.push(field.htmlId)  
       }
   }
 
- 
+  closeFields() {
+    console.log(this.openFields)
+    for (var htmlField of this.openFields) {
+      console.log('htmlField',htmlField);
+      var fd = document.getElementById(htmlField)
+      fd.style.display='none';
+
+    }
+    this.openFields = [];
+  }
   cancel() {
 
   }

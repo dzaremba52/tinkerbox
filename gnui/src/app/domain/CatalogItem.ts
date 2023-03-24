@@ -9,10 +9,7 @@ class CatalogItem {
     subType : string;
     smallImage : string;  
     type : string;
-    dimension : number[];
-    alt1 : number[];
-    alt2 : number[];
-    textureFile : string;
+  
     color : string = "010101";
     position : number[] = [0,0,0];
     rotation : number[] = [0,0,0];
