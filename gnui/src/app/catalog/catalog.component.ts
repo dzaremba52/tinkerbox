@@ -28,7 +28,7 @@ export class CatalogComponent implements OnInit {
     this.updateFiltered();
   }
   openDialog(part: CatalogItem) {
-    console.log("open for ",part.name, part.dimension);
+   // console.log("open for ",part.name, part.dimension);
     console.log(part)
     console.log(part.className)
     const dialogConfig = new MatDialogConfig();

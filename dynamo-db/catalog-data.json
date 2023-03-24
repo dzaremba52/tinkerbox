@@ -8,12 +8,10 @@
         "description" : "A horizontal bean",
         "fields" : [
  
-          {"name":"width","type":"NUMBER_FLOAT","value":"7","id":"fd_width"},
-          {"name":"color","type":"COLOR","value":"#FF0000","id":"fd_color"}
+          {"name":"width","type":"NUMBER_FLOAT","value":"7","htmlId":"fd_width"},
+          {"name":"color","type":"COLOR","value":"#FF0000","htmlId":"fd_color"}
         ] ,
-        "dimension" : [7, 0,0],
-  	     "smallImage" : "beam-large.png",
-         "version" : "2"
+  	     "smallImage" : "beam-large.png"
     },
     { 
         "id" : "02",
@@ -24,12 +22,10 @@
         "description" : "A vertical girder",
         "fields" : [
 
-          {"name":"height","type":"NUMBER_FLOAT","value":"2.7","id":"fd_height"},
-          {"name":"color","type":"COLOR","value":"#0000FF","id":"fd_color"}
+          {"name":"height","type":"NUMBER_FLOAT","value":"2.7","htmlId":"fd_height"},
+          {"name":"color","type":"COLOR","value":"#0000FF","htmlId":"fd_color"}
         ],
-        "dimension" : [2.7, 0,0],
-	      "smallImage" : "girder-small.png",
-        "version" : "2"
+	      "smallImage" : "girder-small.png"
       },
 
  { 
@@ -49,8 +45,8 @@
   "type" : "METAL_ROD",
   "description" : "A Metal Rod",
   "fields" : [
-    {"name":"length","type":"NUMBER_FLOAT","value":"19","id":"fd_length"},
-    {"name":"radius","type":"NUMBER_FLOAT","value":"0.1875","id":"fd_radius"}
+    {"name":"length","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"0.1875","htmlId":"fd_radius"}
   ],
   "dimension" : [6, 0.1875,0],
 "smallImage" : "rod-1-16.png"
@@ -83,9 +79,9 @@
   "description" : "Angle Iron",
   "dimension": [1.5, 0.125, 36],
   "fields" : [
-    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","id":"fd_width"},
-    {"name":"thickness","type":"NUMBER_FLOAT","value":"0.125","id":"fd_height"},
-    {"name":"length", "type": "NUMBER_FLOAT","value":"36","id":"fd_length"}
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"},
+    {"name":"thickness","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_height"},
+    {"name":"length", "type": "NUMBER_FLOAT","value":"36","htmlId":"fd_length"}
   ],
   "smallImage" : "angle-iron-1-1-2.png"
 },
@@ -97,9 +93,9 @@
   "type" : "METAL_FLAT_IRON",
   "description" : "Flat Iron",
   "fields" : [
-    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","id":"fd_width"},
-    {"name":"thickness","type":"NUMBER_FLOAT","value":"0.125","id":"fd_height"},
-    {"name":"length", "type": "NUMBER_FLOAT","value":"36","id":"fd_length"}
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"},
+    {"name":"thickness","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_height"},
+    {"name":"length", "type": "NUMBER_FLOAT","value":"36","htmlId":"fd_length"}
   ],
 
   "dimension": [1.5, 0.125, 36],
@@ -131,8 +127,8 @@
   "description" : "A wall panel",
   "dimension" : [6, 0.75,0],
   "fields" : [
-    {"name":"length","type":"NUMBER_FLOAT","value":"7","id":"fd_length"},
-    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","id":"fd_radius"}
+    {"name":"length","type":"NUMBER_FLOAT","value":"7","htmlId":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","htmld":"fd_radius"}
   ],
   "smallImage" : "blackpipe-3-4.png"
 },
@@ -145,8 +141,8 @@
   "description" : "A wall panel",
   "dimension" : [6, 0.75,0],
   "fields" : [
-    {"name":"length","type":"NUMBER_FLOAT","value":"7","id":"fd_length"},
-    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","id":"fd_radius"}
+    {"name":"length","type":"NUMBER_FLOAT","value":"7","htmlId":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_radius"}
   ],
 
   "smallImage" : "copperpipe-3-4.png"
@@ -160,8 +156,8 @@
   "description" : "A wall panel",
   "dimension" : [1, 0.75,0],
   "fields" : [
-    {"name":"length","type":"NUMBER_FLOAT","value":"7","id":"fd_length"},
-    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","id":"fd_radius"}
+    {"name":"length","type":"NUMBER_FLOAT","value":"7","htmlId":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_radius"}
   ],
 
   "smallImage" : "copper-elbow.png"
@@ -174,9 +170,9 @@
   "description" : "A wall panel",
   "dimension" : [2.425, 0.75,0.75],
   "fields" : [
-    {"name":"length","type":"NUMBER_FLOAT","value":"7","id":"fd_length"},
-    {"name":"height","type":"NUMBER_FLOAT","value":"7","id":"fd_height"},
-    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","id":"fd_radius"}
+    {"name":"length","type":"NUMBER_FLOAT","value":"7","htmlId":"fd_length"},
+    {"name":"height","type":"NUMBER_FLOAT","value":"7","htmlId":"fd_height"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_radius"}
   ],
 
   "smallImage" : "copper-tee.png"

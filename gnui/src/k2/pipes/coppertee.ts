@@ -10,6 +10,7 @@ class CopperTee extends Part {
   constructor(id: string, n: string, l: number, t: number, r: number,  scene: BABYLON.Scene) {
     super(id, n, PartType.COPPER_TEE);
     
+    console.log('CopperTee',l,t,r)
    this.dimension[0] = l;
    this.dimension[1] = t;
    this.dimension[2] = r;

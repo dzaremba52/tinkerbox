@@ -24,7 +24,7 @@ export class ObjectEditorComponent implements OnInit {
   ngOnInit(): void {
     this.connect.objectEditor = this;
     //console.log("dimension",this.data.dimension, this.dimension);
-    this.dimension = U.convertNumArrayToString(this.data.dimension);
+    //this.dimension = U.convertNumArrayToString(this.data.dimension);
 
   }
   onClose() {
@@ -34,7 +34,7 @@ export class ObjectEditorComponent implements OnInit {
 
     this.data.position = U.convertToNumberArray(this.position);
     this.data.rotation = U.convertToNumberArray(this.rotation);
-    this.data.dimension = U.convertToNumberArray(this.dimension);
+   // this.data.dimension = U.convertToNumberArray(this.dimension);
     //console.log("dimension",this.data.dimension, this.dimension);
     /*console.log("data.id",this.data.id); */
     this.data.id = this.connect.engine.machine.getNextId();
