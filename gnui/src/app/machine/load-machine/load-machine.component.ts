@@ -21,15 +21,21 @@ export class LoadMachineComponent implements OnInit {
     this.populateNames();
   }
   load() { 
-    //this.connect.engine.newMachine(this.name);
+    console.log("load")
+   this.loadMachine();
 
   }
 
   cancel() {
     this.dialogRef.close();
   }
-
+  delete() {
+    console.log("delete");
+    this.deleteMachine();
+    this.populateNames();
+  }
   setSelected(m : MachineName) {
+    console.log(m)
     this.selected = m;
   }
   populateNames() {
@@ -42,6 +48,8 @@ export class LoadMachineComponent implements OnInit {
        m.name = p.machineName;
        m.count = p.count;
        m.created = p.created;
+       m.image = p.image;
+       //console.log('image',p.image)
        this.names.push(m);
      });
    },
@@ -50,6 +58,29 @@ export class LoadMachineComponent implements OnInit {
  );
  }
 
+ deleteMachine() {
+  if (this.selected != null) {
+    console.log("Delete machine",this.selected);
+    this.machine.deleteMachine(this.selected.name).subscribe(
+      x => { 
+        console.log('deleted Machine',x);
+ 
+         //// let machine = Machine.createMachineFromJSON(x, this.connect.engine.scene);
+          //this.connect.engine.setMachine(machine);
+          //this.connect.engine.newMachine(this.selected.name,"1","RBS");
+        
+         //this.connect.engine.loadMachineFromJSON(x);   
+
+      
+      },
+      e => console.log('error',e),
+      () => console.log('complete')
+    );
+    
+
+  }
+ 
+ }
  loadMachine() {
   if (this.selected != null) {
     console.log("Loading machine",this.selected);
