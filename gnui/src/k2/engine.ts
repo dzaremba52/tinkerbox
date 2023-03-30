@@ -49,7 +49,8 @@ class Engine {
   shiftKey: boolean = false;
   axis : string = "Y";
   state : EngineState = EngineState.IDLE;
-  listeners  = []
+  listeners  = [];
+  image : any = null;
 
   public static getInstance(canvas): Engine {
     if (Engine.instance == null) {
@@ -394,7 +395,15 @@ class Engine {
     return scene;
   }
 
+  captureScreen() {
+    let pos = new BABYLON.Vector3(-80,80,80);
+    this.k2camera.setPosition(pos)
+    BABYLON.Tools.CreateScreenshotUsingRenderTarget(this.engine, this.k2camera.camera,300,this.captureCallback); 
+  }
 
+  captureCallback(data)  {
+    Engine.getEngine().image = data;
+  }
   getCamera() : Camera {
     return this.k2camera;
   }

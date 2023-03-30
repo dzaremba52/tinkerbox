@@ -154,7 +154,7 @@ var getMachineNames = function (req, res) {
                     let m = data.Items[i];
                     //console.log(m)
                     let l = (m.parts == undefined) ? 0 : m.parts.length;
-                    let item = { userId: m.userId, machineName: m.machineName, created: m.created, count: l };
+                    let item = { userId: m.userId, machineName: m.machineName, created: m.created, count: l , image: m.image};
                     //console.log(item)
                     names.push(item);
                 }

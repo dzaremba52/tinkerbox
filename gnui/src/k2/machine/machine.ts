@@ -19,6 +19,7 @@ class Machine {
     graph: Graph = null;
     id: string;
     type: string;
+    image: any = null;
     constructor(name: string, id: string, userId: string, type: string) {
         //console.log("new machine",name)
         this.name = name;
@@ -117,8 +118,8 @@ class Machine {
           parts.push(obj);
         // parts.push({'type':PartType[p.type], "name":p.name})
         })
-        let machine = { machineName: this.name, userId: this.userId, id: this.id, type: this.type, parts: parts };
-        //console.log(JSON.stringify(machine));
+        let machine = { machineName: this.name, userId: this.userId, id: this.id, type: this.type, parts: parts , image:this.image};
+        console.log(JSON.stringify(machine));
         //return JSON.stringify(machine);
         return machine;
     }

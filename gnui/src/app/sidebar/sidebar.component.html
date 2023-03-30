@@ -29,7 +29,7 @@
                   </optgroup>
             </select>
             <div class="model-grid">
-              <div id="model-grid" *ngFor="let item of filtered">
+              <div  *ngFor="let item of filtered">
                 <img src="assets/{{item.smallImage}}" class="model-image" (click)="modelClick(item)">         
               </div>      
             </div>

@@ -1,10 +1,44 @@
-<h1 mat-dialog-title>New Machine</h1>
+
+<div class=load-machine>
+
+  <div class="load-buttons">
+    <div class="model-holder">
+      <div id="model-holder" *ngFor="let machine of names">
+        <div class="model-and-image">
+          <img src="{{machine.image}}" class="model-image" (click)="setSelected(machine)">  
+          <div>
+            <span class="machine-label">machine: </span><span class="machine-text">{{machine.name}}</span>
+            <span class="machine-label"> size: </span><span class="machine-text">{{machine.count}}</span>
+            <span class="machine-label"> created: </span><span class="machine-text">{{machine.created}}</span>
+          </div>
+          <div class="buton-row">
+      
+            <button class="load-button" (click)="loadMachine()">Load</button>
+
+            <button class="load-button" (click)="delete()">Delete</button>
+                  
+          </div>
+        </div>      
+      </div>      
+    </div>
+    <div class="button-row">
+      
+      <button class="load-button" (click)="cancel()">Cancel</button>
+      
+            
+    </div>
+  </div>
+
+</div>
+
+<!--<h1 mat-dialog-title>New Machine</h1>
 <div mat-dialog-content>
 
 <mat-action-list >
     <mat-list-item *ngFor="let machine of names">
 
       <span matLine (mouseup)="setSelected(machine)"> {{machine.name}}  size: {{machine.count}} </span>
+      <img src={{machine.image}}>
     </mat-list-item>
   </mat-action-list>
 <div mat-dialog-actions>
@@ -12,4 +46,4 @@
   <button mat-button (click)="cancel()">Cancel</button>
   <button mat-button (click)="loadMachine()">Load</button>
 </div>
-
+-->

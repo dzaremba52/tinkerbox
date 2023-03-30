@@ -23,8 +23,12 @@ export class SaveMachineComponent implements OnInit {
   }
 
   save() {
-    this.connect.engine.machine.name = this.name;
-    this.connect.engine.machine.save(this.machine);
+    let engine = this.connect.engine;
+    engine.captureScreen();
+    let machine = engine.machine;
+    machine.name = this.name;
+    machine.image = engine.image;
+    machine.save(this.machine);
     this.cancel();
   }
 

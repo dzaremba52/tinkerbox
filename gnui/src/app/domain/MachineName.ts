@@ -3,6 +3,7 @@ class MachineName {
     user : string;
     count: number;
     created: string;
+    image: any;
 }
 
 export {MachineName}

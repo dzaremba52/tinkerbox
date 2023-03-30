@@ -8,7 +8,7 @@ export class MachineService {
   machinesUrl = "http://localhost:3000/api/machines";
   namesUrl = "http://localhost:3000/api/machine/names";
   downloadUrl = "http://localhost:3000/api/machine/download";
-
+  deleteUrl = "http://localhost:3000/api/machines";
   userId : string = "dzaremba";
   constructor(private http: HttpClient) { }
 
@@ -33,5 +33,8 @@ export class MachineService {
 
   downloadMachine(name : string) : Observable<Object> {
     return this.http.get<Object>(this.downloadUrl+"/"+name);
+  }
+  deleteMachine(name: string) : Observable<Object> {
+    return this.http.delete<Object>(this.deleteUrl+"/"+this.userId+"/"+name);
   }
 }
