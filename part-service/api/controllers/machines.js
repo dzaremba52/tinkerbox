@@ -12,7 +12,7 @@ AWS.config.update({
 
 let docClient = new AWS.DynamoDB.DocumentClient();
 
-const loaderRoot = './models'
+const loaderRoot = '/var/lib/machines'
 
 var getAll = function (req, res) {
     let group = "";
@@ -201,7 +201,7 @@ var downloadMachine = function (req, res) {
     const user = 'foo';
     const mname = req.params.machineName;
     const folder = req.params.folder;
-    const fname = '/var/lib/models/' + folder + '/' + mname
+    const fname = '/var/lib/machines/' + folder + '/' + mname
     console.log('download ', fname);
     fs.readFile(fname, 'utf8', function (err, data) {
         if (err) throw err;
@@ -217,13 +217,13 @@ var listLoaders = function (req, res) {
 
     let loaders = [];
     fs.readdirSync(loaderRoot).forEach(dir => {
-        //console.log('directory', dir);
-        let file = loaderRoot + dir;
+        console.log('directory', dir);
+        let file = loaderRoot + '/'+dir;
         if (fs.statSync(file).isDirectory()) {
             fs.readdirSync(file).forEach(f => {
                 let item = { directory: dir, filename: f };
                 loaders.push(item);
-                //console.log(item);
+                console.log(item);
             })
         }
     });
