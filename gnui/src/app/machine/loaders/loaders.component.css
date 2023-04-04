@@ -1,0 +1,37 @@
+.loader-outer {
+  background-color: rgba(245, 242, 242);
+  margin-top:4px;
+    width:230px;
+    height:350px;
+  }
+
+
+  .dir-container {
+    margin-left: 10px;
+    font-size:16px;
+  }
+  .model_select {
+    border-radius: 5px;
+    border-width:1px;
+    font-size:12px;
+
+  
+  }
+  .file-label {
+    font-size: 14px;
+    margin-left:16px;
+  }
+  .dir_select {
+    background-color: aliceblue;
+  }
+  .dir-name {
+    font-size:10px;
+    margin-left:8px;
+  }
+  select {
+    font-size: 16px;
+  }
+  select option {
+    font-size:16px;
+  }
+

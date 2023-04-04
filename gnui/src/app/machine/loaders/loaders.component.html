@@ -1,5 +1,39 @@
 
-<mat-form-field appearance="fill">
+
+<div class=loader-outer>
+
+  <div class="dir-select">
+    <div class="dir-container">
+      <label for="dir-select" class="dir-label">Directory:</label>
+      <select class="model-select" id="dir-select" (change)="onChange($event)">
+        
+          <option  label={{dir}} value={{dir}} *ngFor="let dir of directories"></option>
+        
+      </select>
+
+  </div>
+  <div class="model-holder">
+    <div id="model-holder" *ngFor="let filename of filtered; let i = index">
+      <div class="model-and-image">
+        
+          <span id="file_{{i}}" class="file-label" (click)="fileSelect($event)">{{filename}}</span>
+        
+
+      </div>      
+    </div>      
+  </div>
+  <div class="button-row">
+      
+      <button class="load-button" (click)="cancel()">Cancel</button>
+      <button class="load-button" (click)="open()">Open</button>
+    
+            
+  </div>
+  </div>
+
+</div>
+
+<!--<mat-form-field appearance="fill">
     <mat-label>Directories</mat-label>
     <select matNativeControl [(value)]="selected" (change)="onChange($event)">
         <option *ngFor="let item of directories"  >
@@ -20,5 +54,5 @@
     <button mat-button (click)="cancel()">Cancel</button>
  
   </div>
-  
+-->  
  

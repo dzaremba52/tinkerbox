@@ -17,6 +17,7 @@ export class LoadersComponent implements OnInit {
   children: string[][] = [];
   selected = "Pipes"
   filtered: string[] = [];
+  prevId: string = null;
   constructor(    private connect: ConnectorService,  
     public dialogRef: MatDialogRef<LoadersComponent>, 
     private machines: MachineService,
@@ -36,6 +37,23 @@ export class LoadersComponent implements OnInit {
     this.dialogRef.close();
   }
 
+  fileSelect(event : PointerEvent) {
+    let id = event.srcElement['id'];
+    console.log('fileSelect',id)
+
+    if (this.prevId) {
+      const pid = document.getElementById(this.prevId);
+      pid.style.border='none';
+    }
+    //let index: Number = (Number)event.
+    const fb = document.getElementById(id);
+    if (fb) {
+      fb.style.border='solid'
+      fb.style.borderColor = 'red'
+      fb.style.borderWidth = '1px'
+    }
+    this.prevId = id;
+  }
   updateFiltered() {
     console.log("UPDATE   filtered group is "+this.selected)
     this.filtered = [];
@@ -45,6 +63,14 @@ export class LoadersComponent implements OnInit {
       }
     }
 
+  }
+  open() {
+    if (this.prevId) {
+      let ind : number = (Number(this.prevId.substring(5)));
+      console.log('index',ind)
+      this.loadMachine(this.filtered[ind])
+    }
+    this.cancel();
   }
   loadMachine(name : string) {
     console.log("loadMachine "+this.selected+"."+name)

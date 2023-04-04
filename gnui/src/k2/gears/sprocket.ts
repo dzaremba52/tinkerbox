@@ -2,13 +2,13 @@ import {Part, PartType} from '../part/part';
 import * as BABYLON from 'babylonjs';
 /**
  * Green River Software
- * don
- * 1/9/20
+* 1/9/20
+  * don
  */
 class Sprocket extends Part {
-  constructor(id: string, n: string, c: number, r: number, w: number, scene: BABYLON.Scene) {
+constructor(id: string, n: string, c: number, r: number, w: number, scene: BABYLON.Scene) {
     super(id,n, PartType.SPROCKET);
-
+  
     this.dimension[0] = c;
     this.dimension[1] = r;
     this.dimension[2] = w;
