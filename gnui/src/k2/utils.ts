@@ -8,6 +8,9 @@ class UT {
     static PI = Math.PI;
     static PI2 = Math.PI/2;
     static C180P = 180/Math.PI;
+    static R360 = Math.PI*2;
+    static R180 = Math.PI;
+    static R90 = Math.PI/2;
 
     static ToRad(d : number) : number {
         return d * this.PI180;

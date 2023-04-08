@@ -10,9 +10,13 @@
         <div class="cat-container" id="cat-container">
           <div class="model-container">
             <select class="model-select" (change)="onChange($event)">
-                <optgroup class="model-group" label="RR Track">a
+                <optgroup class="model-group" label="RR Track">
                     <option value="KATO" class="model-option">Kato Unitrack N</option>
                     <option value="Peco" class="model-option">Peco</option>
+                  </optgroup>
+                  <optgroup class="model-group" label="Automata">
+                    <option value="WOODAUTOMATA" class="model-option">Wood Automata</option>
+                    
                   </optgroup>
                   <optgroup label="Construct">
                     <option value="RBS" class="model-option">Rolling Ball Structure</option>
@@ -70,6 +74,18 @@
                 <span class="field-name">radius</span>
                 <input type="number" class="field-number" [(ngModel)]="fd_radius" id="fd_radius_v">
               </div>
+              <div class="field-holder field-dynamic" id="fd_pegs">
+                <span class="field-name">pegs</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_pegs" id="fd_pegs_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_pegradius">
+                <span class="field-name">pegradius</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_pegradius" id="fd_pegradius_v">
+              </div>
+              <div class="field-holder field-dynamic" id="fd_peglength">
+                <span class="field-name">peglength</span>
+                <input type="number" class="field-number" [(ngModel)]="fd_peglength" id="fd_peglength_v">
+              </div>
               <div class="field-holder field-dynamic" id="fd_color">
                 <span class="field-name">color</span>
                 <input type="color" class="field-number" [(ngModel)]="fd_color" id="fd_color_v">
@@ -87,8 +103,42 @@
         </div>
         </div>
         <div class="exec-container" id="exec-container">
-          <p>view continer</p>
-          item also  
+          <div>
+            <div  *ngFor="let motor of motors; let i = index">
+              <div class="grid-container">
+                <div class="motor-name">
+                  {{motor.name}}
+                </div>
+                  <div class="exec-buttons">
+                  <img  id="start-{{i}}"class="exec-img-on" (click)="start(i)" title="Start"
+                  width="24"
+                  alt="Angular Logo"
+                  src="/assets/start.png"
+                  />
+                  <img  id="run-{{i}}" class="exec-img" (click)="run(i)" title="Run"
+                  width="24"
+                  alt="Angular Logo"
+                  src="/assets/running.png"
+                  />
+                  <img  id="stop-{{i}}" class="exec-img" (click)="stop(i)" title="Stop"
+                  width="24"
+                  alt="Angular Logo"
+                  src="/assets/stop.png"/>                           
+                </div>    
+                <div class="speed-holder">
+                  <div class="speed-label">
+                    Speed
+                  </div>
+                  <div class="camera-range">
+                    <input type="range" class="speed-slider" value="1" min="0" max="100" [(ngModel)]="speed" (input)="speedChange()">
+                    <input type="number" id="xlookValue" class="field-number" [(ngModel)]="speed">                 
+                  </div>
+                  </div>
+
+              </div>
+            </div>
+          
+          </div>
         </div>
         
         <div class="view-container" id="view-container">
