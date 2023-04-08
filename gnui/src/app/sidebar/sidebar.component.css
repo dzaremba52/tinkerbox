@@ -44,7 +44,7 @@
     border-width:1px;
   } 
   .exec-container {
-    background-color: aqua;
+    background-color: rgb(240,240,240);
     display:none;
   }
   .view-container {
@@ -166,8 +166,13 @@ input::-webkit-inner-spin-button {
 }
 .grid-container {
   border:1px;
-
+  margin-left:2px;
+  margin-right:2px;
 }
+.exec-holder {
+  border:2px;
+}
+ 
 .view-cb {
   font-size:10px;
   margin-left:6px;
@@ -207,6 +212,20 @@ input::-webkit-inner-spin-button {
   margin-top:4px;
   margin-left:24px;
   opacity: 0.2;
+}
+.exec-img {
+  margin-top:4px;
+  margin-left:24px;
+  opacity:0.2;
+}
+.exec-img-on {
+  margin-top:4px;
+  margin-left:24px;
+  opacity:1.0;
+}
+.exec-buttons {
+  margin-top:10px;
+  margin-left:5px;
 }
 .xcamera-range input {
   margin-top:30%;

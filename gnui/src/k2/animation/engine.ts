@@ -14,7 +14,7 @@ class AnimationEngine {
     animations : Animator[] = [];
     stride : number = 10;
     count : number = 0;
-
+    tc : number = 1;
     private constructor() {
     }
 
@@ -65,6 +65,10 @@ class AnimationEngine {
     }
 
     tick() {
+        if ((((this.tc)/100)*100) == this.tc) {
+                console.log('tc',this.tc)
+        }
+        this.tc++;
         if (this.state == AnimationState.RUNNING) {
             this.step(true);
         }

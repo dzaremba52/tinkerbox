@@ -8,6 +8,7 @@ import {UT, Axis} from '../../k2/utils'
 import { FieldType } from 'src/k2/part/partdef';
 import {FormsModule} from '@angular/forms'
 import * as BABYLON from 'babylonjs';
+import { Motor } from 'src/k2/automata/engine/motor';
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
@@ -29,6 +30,9 @@ export class SidebarComponent implements OnInit {
   fd_length = 12;
   fd_radius =1.25
   fd_height = 1
+  fd_pegs = 12;
+  fd_peglength = 1;
+  fd_pegradius = 1;
   showAxis : boolean = false;
   showGrid : boolean = true;
   grid_dimension : number = 60;
@@ -44,6 +48,8 @@ export class SidebarComponent implements OnInit {
   look_y = 0;
   look_z = 0;
   id : number = 1;
+  motors : Motor[] = [];
+  speed: number = 1;
   constructor(private connect: ConnectorService, private catalog: CatalogService) { 
 
   }
@@ -88,7 +94,7 @@ export class SidebarComponent implements OnInit {
     this.id++;
     args.push(this.model.name);
     for (var field of this.model.fields) {
-     // console.log("field",field.value)
+      console.log("field",field.value)
       args.push(this[field.htmlId]);
       field.value = this[field.htmlId];
     }
@@ -97,7 +103,11 @@ export class SidebarComponent implements OnInit {
 
     const part: Part = PartFactory.createModel(this.model, this.connect.engine.scene, args,this.model.fields, this.pos, this.rot);
     this.connect.engine.machine.addPart(part);
-
+    if (part instanceof Motor) {
+      this.motors.push(part);
+      this.setExecButtons(this.motors.length-1,true,false,false)
+    }
+ 
   }
   toggleSide(): void {
     if (this.opened) {
@@ -272,7 +282,7 @@ export class SidebarComponent implements OnInit {
         this.filtered.push(part);
       }
     }
-    console.log("FILTERED "+this.filtered.length)
+    console.log("FILTERED ",group,this.filtered.length)
 
   }
   populateCatalog() {
@@ -301,5 +311,31 @@ export class SidebarComponent implements OnInit {
          this.ngOnInit();
        }
      );
+  }
+  start(i:Number) {
+    console.log('start',i);
+    this.setExecButtons(i,false,true,false)
+  }
+  run(i:Number) {
+    console.log('Run',i)
+    this.setExecButtons(i,false, false, true)
+  }
+  stop(i:Number) {
+    this.setExecButtons(i,true, true, false)
+  }
+  setExecButtons(i: Number, start: boolean, run : boolean, stop: boolean) {
+    let p = document.getElementById('start-'+i);
+    if (p) {
+      p.style.opacity = start ? "1" : "0.2";
+      }
+    p = document.getElementById('run-'+i);
+    if (p) {
+      p.style.opacity = run ? "1" : "0.2";
+    }
+    p = document.getElementById('stop-'+i);
+    if (p) {
+      p.style.opacity = stop ? "1" : "0.2";
+    }
+
   }
 }

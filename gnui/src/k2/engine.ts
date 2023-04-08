@@ -82,7 +82,7 @@ class Engine {
    const theCameraControl = new CameraControl(this, this.k2camera);
    this.cameraControl = theCameraControl;
     this.workPlane = new WorkPlane(this, 60,5,Axis.Y,this.scene);
-    this.showAxis(100)
+    //this.showAxis(100)
    //this.createBasic(this.scene);
     // Make the gizmo manager to handle objects
     
@@ -295,7 +295,7 @@ class Engine {
 
   }
   showDefaultAxis() {
-    this.showAxis(25);
+    //this.showAxis(25);
   }
   showGrid(v : boolean) {
     this.workPlane.show(v);

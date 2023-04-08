@@ -17,7 +17,11 @@ export * from './basic/line';
 export * from './utils';
 export * from './camera';
 
-export * from './automata/peggedgearh'
+export * from './automata/wood/peggedgearh'
+export * from './automata/wood/woodaxel'
+export * from './automata/wood/woodcrank'
+
+
 export * from './gap/beam';
 export * from './gap/column';
 export * from './gap/base';

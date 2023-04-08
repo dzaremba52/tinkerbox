@@ -1,5 +1,50 @@
 [
-    {
+
+  {
+    "id" : "1001",
+    "name" : "Axel",
+    "group" : "WOODAUTOMATA",
+    "className" : "WoodAxel",
+    "type" : "AUTO_WOOD_AXEL",
+    "description" : "Wooden axel",
+    "fields" : [
+      {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+      {"name":"length","type":"NUMBER_FLOAT","value":"15","htmlId":"fd_length"}
+    
+    ] ,
+     "smallImage" : "woodaxel.png"
+},
+   
+  {
+    "id" : "1002",
+    "name" : "PeggedGearHorizontal",
+    "group" : "WOODAUTOMATA",
+    "className" : "PeggedGearH",
+    "type" : "BEAMAUTO_PEGGED_GEAR_H",
+    "description" : "Gear with horizontal pegs",
+    "fields" : [
+      {"name":"radius","type":"NUMBER_FLOAT","value":"10","htmlId":"fd_radius"},
+      {"name":"width","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_width"},
+      {"name":"pegs","type":"NUMBER_FLOAT","value":"12","htmlId":"fd_pegs"},
+      {"name":"pegradius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_pegradius"},
+      {"name":"peglength","type":"NUMBER_FLOAT","value":"6","htmlId":"fd_peglength"}
+    ] ,
+     "smallImage" : "peggedgearh.png"
+},
+{
+  "id" : "1003",
+  "name" : "WoodCrank",
+  "group" : "WOODAUTOMATA",
+  "className" : "WoodCrank",
+  "type" : "AUTO_WOOD_CRANK",
+  "description" : "A manual wood crank",
+  "fields" : [
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+    {"name":"length","type":"NUMBER_FLOAT","value":"15","htmlId":"fd_length"}
+   ] ,
+   "smallImage" : "woodcrank.png"
+},
+  {
         "id" : "01",
         "name" : "Beam",
         "group" : "GAP",
