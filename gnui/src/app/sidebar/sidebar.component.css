@@ -225,7 +225,8 @@ input::-webkit-inner-spin-button {
 }
 .exec-buttons {
   margin-top:10px;
-  margin-left:5px;
+  margin-left:-8px;
+  margin-bottom: 10px;
 }
 .xcamera-range input {
   margin-top:30%;
@@ -267,4 +268,13 @@ input::-webkit-inner-spin-button {
  }
  .camera-slider input[type=”range”]::-webkit-slider-thumb:hover {
   background:#7E6D57;
+ }
+ .speed-number {
+  margin-top: -8px;
+  width: 28px;
+  font-size: 12px;
+ }
+ .dir-holder {
+  margin-top:5px;
+  margin-bottom: 5px;
  }

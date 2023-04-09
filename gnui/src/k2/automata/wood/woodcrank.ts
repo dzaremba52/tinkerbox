@@ -5,6 +5,7 @@ import {UT} from '../../utils'
 import * as BABYLON from 'babylonjs';
 class WoodCrank extends Motor {
 
+    angle :number = 0;
     /**
      * 
      * @param id 
@@ -47,6 +48,19 @@ class WoodCrank extends Motor {
     this.mesh.addChild(mesh);
     }
 
+    step() {
+        let delta = this.speed;
+        this.mesh.rotation = new BABYLON.Vector3(0,UT.ToRad(this.angle),0);
+        if (this.clockwise) {
+            this.angle += delta;
+            if (this.angle > 360) this.angle = 0;
+        } else {
+            this.angle -= delta;
+            if (this.angle < -360) this.angle = 0;
+        }
+    
+        
+    }
 }
 
 export {WoodCrank}

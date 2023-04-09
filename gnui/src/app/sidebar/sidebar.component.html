@@ -111,17 +111,22 @@
                 </div>
                   <div class="exec-buttons">
                   <img  id="start-{{i}}"class="exec-img-on" (click)="start(i)" title="Start"
-                  width="24"
+                  width="18"
                   alt="Angular Logo"
                   src="/assets/start.png"
                   />
                   <img  id="run-{{i}}" class="exec-img" (click)="run(i)" title="Run"
-                  width="24"
+                  width="18"
                   alt="Angular Logo"
                   src="/assets/running.png"
                   />
-                  <img  id="stop-{{i}}" class="exec-img" (click)="stop(i)" title="Stop"
-                  width="24"
+                  <img  id="step-{{i}}" class="exec-img" (click)="step(i)" title="Step"
+                  width="18"
+                  alt="Angular Logo"
+                  src="/assets/step.png"
+                  />
+                 <img  id="stop-{{i}}" class="exec-img" (click)="stop(i)" title="Stop"
+                  width="18"
                   alt="Angular Logo"
                   src="/assets/stop.png"/>                           
                 </div>    
@@ -130,11 +135,15 @@
                     Speed
                   </div>
                   <div class="camera-range">
-                    <input type="range" class="speed-slider" value="1" min="0" max="100" [(ngModel)]="speed" (input)="speedChange()">
-                    <input type="number" id="xlookValue" class="field-number" [(ngModel)]="speed">                 
+                    <input type="range" class="speed-slider" value="1" min="0" max="100" [(ngModel)]="speed[i]" (input)="speedChange(i)">
+                    <input type="number" id="xlookValue" class="speed-number" [(ngModel)]="speed[i]">                 
                   </div>
-                  </div>
-
+                </div>
+                <div class="dir-holder">
+                  <label for="dir-{{i}}">Clockwise</label>
+                  <input type="checkbox" id="dir-{{i}}"  [(ngModel)]="direction[i]" (click)="directionChanged(i)">
+                 
+                </div>
               </div>
             </div>
           

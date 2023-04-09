@@ -15,7 +15,7 @@ import { AnimationEngine } from './animation/engine';
 import {Machine} from './machine/machine';
 import {UT, Axis} from './utils'
 import {Listener} from './listener' 
-import {Beam} from './gap/beam'
+import {AutomataEngine} from './automata/engine/automataengine'
 
 enum EngineState {
   STARTING,
@@ -76,6 +76,7 @@ class Engine {
  
     this.scene.registerBeforeRender(function () {
       AnimationEngine.getInstance().tick();
+      AutomataEngine.getInstance().tick();
        
     });
   

@@ -9,6 +9,7 @@ import { FieldType } from 'src/k2/part/partdef';
 import {FormsModule} from '@angular/forms'
 import * as BABYLON from 'babylonjs';
 import { Motor } from 'src/k2/automata/engine/motor';
+import { AutomataEngine, AutomataState} from 'src/k2/automata/engine/automataengine';
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
@@ -49,7 +50,8 @@ export class SidebarComponent implements OnInit {
   look_z = 0;
   id : number = 1;
   motors : Motor[] = [];
-  speed: number = 1;
+  speed: number[] = [];
+  direction: boolean[] = [];
   constructor(private connect: ConnectorService, private catalog: CatalogService) { 
 
   }
@@ -104,8 +106,11 @@ export class SidebarComponent implements OnInit {
     const part: Part = PartFactory.createModel(this.model, this.connect.engine.scene, args,this.model.fields, this.pos, this.rot);
     this.connect.engine.machine.addPart(part);
     if (part instanceof Motor) {
-      this.motors.push(part);
-      this.setExecButtons(this.motors.length-1,true,false,false)
+      this.motors.push(part)
+      AutomataEngine.getInstance().addMotor(part.id, part)
+      this.setExecButtons(this.motors.length-1,true,false,false,false) 
+      this.speed.push(1)
+      this.direction.push(true)
     }
  
   }
@@ -312,18 +317,29 @@ export class SidebarComponent implements OnInit {
        }
      );
   }
-  start(i:Number) {
-    console.log('start',i);
-    this.setExecButtons(i,false,true,false)
+  start(i) {
+    //console.log('start',i);
+    this.setExecButtons(i,false,true,true,false)
+    this.motors[i].state = AutomataState.STARTING;
   }
-  run(i:Number) {
-    console.log('Run',i)
-    this.setExecButtons(i,false, false, true)
+  run(i) {
+    //console.log('Run',i)
+    this.setExecButtons(i,false, false,false, true)
+    this.motors[i].state = AutomataState.RUNNING;
   }
-  stop(i:Number) {
-    this.setExecButtons(i,true, true, false)
+  stop(i) {
+    this.setExecButtons(i,true, true, true,false);
+    this.motors[i].state = AutomataState.STOPPED;
   }
-  setExecButtons(i: Number, start: boolean, run : boolean, stop: boolean) {
+  step(i) {
+    this.setExecButtons(i,true, true, true,false);
+    this.motors[i].state = AutomataState.STEPPING;
+    this.motors[i].step();
+  }
+  directionChanged(i) {
+    this.motors[i].clockwise = !this.motors[i].clockwise;
+  }
+  setExecButtons(i: Number, start: boolean, run : boolean, step: boolean, stop: boolean) {
     let p = document.getElementById('start-'+i);
     if (p) {
       p.style.opacity = start ? "1" : "0.2";
@@ -332,10 +348,17 @@ export class SidebarComponent implements OnInit {
     if (p) {
       p.style.opacity = run ? "1" : "0.2";
     }
+    p = document.getElementById('step-'+i);
+    if (p) {
+      p.style.opacity = step ? "1" : "0.2";
+    }
     p = document.getElementById('stop-'+i);
     if (p) {
       p.style.opacity = stop ? "1" : "0.2";
     }
 
+  }
+  speedChange(i) {
+    this.motors[i].speed = this.speed[i];
   }
 }

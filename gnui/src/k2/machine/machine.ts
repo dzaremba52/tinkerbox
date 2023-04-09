@@ -230,4 +230,9 @@ class Machine {
     }
 }
 
-export { Machine };
+enum MachineType {
+  AUTOMATA,
+  ANNIMATION,
+  STATIC
+}
+export { Machine , MachineType};
