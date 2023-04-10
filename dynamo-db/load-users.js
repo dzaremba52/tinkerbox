@@ -29,7 +29,8 @@ function loadFromFile(filename) {
                 "loadMachine" : user.loadMachine,
                 "machineName" : user.machineName,
                 "loadFile" : user.loadFile,
-                "fileName" : user.fileName
+                "fileName" : user.fileName,
+                "defaultCatalog" : user.defaultCatalog
             
     
             }

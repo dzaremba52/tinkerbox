@@ -16,6 +16,8 @@ import {Machine} from './machine/machine';
 import {UT, Axis} from './utils'
 import {Listener} from './listener' 
 import {AutomataEngine} from './automata/engine/automataengine'
+import {WoodCrank} from './automata/wood/woodcrank'
+import {PeggedGearH} from './automata/wood/peggedgearh'
 
 enum EngineState {
   STARTING,
@@ -83,7 +85,11 @@ class Engine {
    const theCameraControl = new CameraControl(this, this.k2camera);
    this.cameraControl = theCameraControl;
     this.workPlane = new WorkPlane(this, 60,5,Axis.Y,this.scene);
+
+
     //this.showAxis(100)
+
+    this.createAutomataScene(this.scene);
    //this.createBasic(this.scene);
     // Make the gizmo manager to handle objects
     
@@ -117,6 +123,10 @@ class Engine {
     });
   }
 
+  createAutomataScene(scene) {
+    let crank = new WoodCrank('w1',"wood crank",1,15,scene);
+    let peg = new PeggedGearH("p1","pegged",12,1,12,1,4,scene)
+  }
  addListener(l : Listener) {
    this.listeners.push(l);
  }

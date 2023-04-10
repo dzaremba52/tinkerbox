@@ -26,6 +26,7 @@ export class PreferencesComponent implements OnInit {
   children: string[][] = [];
   selected = "Pipes"
   filtered: string[] = [];
+  defaultGroup: string = "";
   constructor(private connect : ConnectorService, 
       public dialogRef: MatDialogRef<PreferencesComponent>,
       @Inject(MAT_DIALOG_DATA) public data: User,
@@ -46,6 +47,12 @@ export class PreferencesComponent implements OnInit {
     //this.populateNames();
   }
 
+  save() {
+    this.onClose();
+  }
+  cancel() {
+    this.onClose();
+  }
   onClose() {
     this.dialogRef.close();
   }
