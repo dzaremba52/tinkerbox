@@ -7,3 +7,56 @@
     display:block;
     visibility:visible
 }
+.button-row {
+    display:grid; 
+    grid-template-columns: 1fr 1fr
+
+}
+.main-grid {
+ 
+    width: 250px;
+}
+.perf-button {
+    margin-left:25px;
+}
+.title {
+    text-align: center;
+}
+.cb {
+    margin-top:14px;
+}
+.prefs {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    border-width: 1px;
+    border-radius: 10px;
+    background-color:rgb(230, 230, 230);
+    font-size:12px;
+
+}
+.text-field {
+    width: 100px;
+    margin-left: 5px;
+}
+.pref-holder {
+    margin-left:10px;
+    margin-top: 10px;
+}
+.checkboxes input {
+    vertical-align: middle;
+  }
+.cblabel {
+    display: block;
+    padding-left: 15px;
+    text-indent: -15px;
+  }
+.cbinput {
+    width: 15px;
+    height: 15px;
+    padding: 0;
+    margin: 0;
+    vertical-align: bottom;
+    position: relative;
+    top: 0px;
+    left:5px;
+  }

@@ -65,9 +65,6 @@ class AnimationEngine {
     }
 
     tick() {
-        if ((((this.tc)/100)*100) == this.tc) {
-                console.log('tc',this.tc)
-        }
         this.tc++;
         if (this.state == AnimationState.RUNNING) {
             this.step(true);

@@ -1,3 +1,39 @@
+<div class="main-grid">
+
+  <div class="title">
+    User Preferences
+  </div>
+  <div class="prefs">
+    <div class="pref-holder">
+      <label class="cblabel" for="showGrid">Show Grid<input type="checkbox" class="cbinput" id="showGrid"  [(ngModel)]="showGrid">  </label>
+      
+    </div>
+    <div class="pref-holder">
+      <label class="cblabel" for="showAxis">Show Axis  <input class="cbinput" type="checkbox" id="showAxis"  [(ngModel)]="showAxis">  </label>
+     
+    </div>
+    <div class="pref-holder">
+      <label for="defGroup">Default Group</label>
+      <input class="text-field" type="text" id="defGroup"  [(ngModel)]="defaultGroup">  
+    </div>
+    <div class="pref-holder">
+      <label class="cblabel" for="loadMachine">Load Machine      <input class="cbinput" type="checkbox" id="loadMachine"  [(ngModel)]="loadMachine">  </label>
+      
+    </div>
+    <div class="pref-holder ">
+      <label for="machineName">Machine Name</label>
+      <input class="text-field" type="text" id="machineName"  [(ngModel)]="machineName">  
+    </div>
+
+  </div>  
+  <div class="button-row">      
+      <button class="perf-button" (click)="cancel()">Cancel</button>
+      <button class="perf-button" (click)="save()">Save</button>
+  </div>
+
+</div>
+<!--
+
 <h1 mat-dialog-title>{{data.name}}</h1>
 <div mat-dialog-content>
   <div>
@@ -35,6 +71,7 @@
       </mat-list-item>
     </mat-action-list>
 </div>
+-->
 <!--
 <mat-form-field *ngIf="loadModel"  > 
         <mat-label>Model Name</mat-label>       
@@ -43,7 +80,7 @@
 -->
  
    
-
+<!--
 
 </div>
 
@@ -52,3 +89,4 @@
   <button mat-button (click)="onClose()">Cancel</button>
   <button mat-button (click)="onSave()">Save</button>
 </div>
+-->

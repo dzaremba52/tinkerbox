@@ -1,9 +1,11 @@
 import {Part, PartType} from '../../part/part';
 import {UT} from '../../utils'
-
+import {AutomataState} from './automataengine'
 import * as BABYLON from 'babylonjs';
 class Motor extends Part {
-    speed : Number = 1.0;
+    speed : number = 1.0;
+    clockwise: boolean = true;
+    state: AutomataState = AutomataState.NEW;
     constructor(id: string, n: string, type:PartType) {
         super(id, n, type);
     }
@@ -12,10 +14,13 @@ class Motor extends Part {
 
     }
     run() {
-
+        this.state = AutomataState.RUNNING;
     }
     stop() {
-
+        this.state = AutomataState.STOPPED;
+    }
+    step() {
+        console.log('motor step')
     }
 
 }

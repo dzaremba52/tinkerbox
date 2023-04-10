@@ -7,7 +7,8 @@
     "loadMachine" : false,
     "machineName" : null,
     "loadFile" : false,
-    "fileName" : null
+    "fileName" : null,
+    "defaultCatalog": "WOODAUTOMATA"
     },
     {
     "userId" : "kag",
@@ -17,7 +18,8 @@
     "loadMachine" : false,
     "machineName" : null,
     "loadFile" : false,
-    "fileName" : null
+    "fileName" : null,
+    "defaultCatalog": "WOODAUTOMATA"
    },
     {
     "userId" : "joe",
@@ -27,6 +29,7 @@
     "loadMachine" : false,
     "machineName" : null,
     "loadFile" : false,
-    "fileName" : null
+    "fileName" : null,
+    "defaultCatalog": "WOODAUTOMATA"
    }
 ]

@@ -10,6 +10,7 @@ class User {
     modelName: string;
     showGrid: boolean;
     showAxis: boolean;
+    defaultCatalog: string;
     constructor() {
 
     }
@@ -28,6 +29,7 @@ class User {
         user.loadModel = data['loadModel'];
         user.showGrid = data['showGrid'];
         user.showAxis = data['showAxis'];
+        user.defaultCatalog = data['defaultCatalog'];
         return user;
     }
 }
