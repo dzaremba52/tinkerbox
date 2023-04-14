@@ -60,3 +60,13 @@
     top: 0px;
     left:5px;
   }
+  .machine-holder {
+    border-width:4px;
+
+  }
+  .file-label {
+    margin-left:20px;
+  }
+  .model-holder {
+    margin-bottom: 2px;
+  }

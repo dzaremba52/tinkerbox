@@ -93,7 +93,8 @@ export class WorkspaceComponent implements OnInit {
   if (user.showAxis) {
     this.k2engine.showDefaultAxis();
   }
-  if (user.loadMachine) {
+  console.log('user settings',user.loadMachine,user.machineName)
+  if (user.loadMachine && user.machineName == null) {
     this.machines.getMachine(user.machineName).subscribe(
       x => { 
         console.log('getMachine',x);

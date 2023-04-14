@@ -16,15 +16,46 @@
       <label for="defGroup">Default Group</label>
       <input class="text-field" type="text" id="defGroup"  [(ngModel)]="defaultGroup">  
     </div>
-    <div class="pref-holder">
-      <label class="cblabel" for="loadMachine">Load Machine      <input class="cbinput" type="checkbox" id="loadMachine"  [(ngModel)]="loadMachine">  </label>
-      
+    <div class="machine-holderd">
+      <div class="pref-holder">
+        <label class="cblabel" for="loadMachine">Load Machine      
+          <input class="cbinput" type="checkbox" id="loadMachine"  [(ngModel)]="loadMachine" (change)="loadMachineChanged()">  </label>
+        
+      </div>
+      <div id="machinename" class="pref-holder hidden-holder">
+        <label>Machine Name:</label>
+        <select id="machineSelect" class="name-select" disabled (change)="nameChange($event)">
+          <option  label={{mach.name}} value={{mach.name}} *ngFor="let mach of machines"></option>
+          
+        </select>
+      </div>
     </div>
-    <div class="pref-holder ">
-      <label for="machineName">Machine Name</label>
-      <input class="text-field" type="text" id="machineName"  [(ngModel)]="machineName">  
-    </div>
-
+    
+      <div class="pref-holder">
+        <label id="loadModelLabel" class="cblabel" for="loadModel">Select Loader      
+          <input class="cbinput" type="checkbox" id="loadModel"  [(ngModel)]="loadModel" (change)="loadMachineChanged()">  </label>
+        
+      </div>
+      <div class="model-holder">
+      <div id="dirname" class="pref-holder hidden-holder">
+        <label>Directory:</label>
+        <select id="dirSelect" class="name-select"  (change)="dirChanged($event)">
+          <option  label={{dir}} value={{dir}} *ngFor="let dir of directories"></option>
+          
+        </select>
+      </div>
+      <div>
+        <div class="model-holder" id="model-holder" *ngFor="let filename of filtered; let i = index">
+          <div class="model-and-image">
+            
+              <span id="file_{{i}}" class="file-label" (click)="fileSelect($event)">{{filename}}</span>
+            
+    
+          </div>      
+        </div>      
+      </div>
+      </div>
+    
   </div>  
   <div class="button-row">      
       <button class="perf-button" (click)="cancel()">Cancel</button>
