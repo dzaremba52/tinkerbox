@@ -199,9 +199,9 @@ var deleteMachine = function (req, res) {
 };
 var downloadMachine = function (req, res) {
     const user = 'foo';
-    const mname = req.params.machineName;
+    const mname  = req.params.machineName;
     const folder = req.params.folder;
-    const fname = '/var/lib/machines/' + folder + '/' + mname
+    const fname = mname.includes('/') ? '/var/lib/machines/'+mname : '/var/lib/machines/' + folder + '/' + mname
     console.log('download ', fname);
     fs.readFile(fname, 'utf8', function (err, data) {
         if (err) throw err;

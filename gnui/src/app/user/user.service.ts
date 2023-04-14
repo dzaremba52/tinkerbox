@@ -19,10 +19,11 @@ export class UserService {
   }
 
   updateUser(user : User) {
+    //console.log('updateUser',user)
     const httpOptions = new HttpHeaders({'content-type' : 'application/json'});
     this.http.put(this.userUrl, user, {'headers' : httpOptions}).subscribe(
         x => {
-        console.log('put',x);
+        //console.log('put',x);
       },
       e => console.log('put error',e),
       () => console.log('complete')

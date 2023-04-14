@@ -72,7 +72,29 @@ var addUser = function (req, res) {
         })
 }
 var updateUser = function(req,res) {
-    console.log("updateUser:"+req.body)
+    const params = {
+        TableName: "Users",
+        Item: req.body
+    }
+    let user = req.body['userId'];
+    console.log(user);
+    docClient.put(params).promise()
+    .then(data => {
+        console.log('put data',data);
+        let resp = { Status: "OK", userId: user };
+        res.status(200).json(resp),
+            error => {
+                res.status(500).json(JSON.stringify(error));
+            };
+    }).catch(function (err) {
+        console.log("put error", err);
+        res.status(400).json(JSON.stringify(err));
+
+    })
+}
+var updateUsers = function(req,res) {
+    console.log("updateUser:"+req.body.userId)
+    console.log("showGrid:"+req.body.showGrid)
     const user = req.body.userId;   
     var params = {
         TableName: 'Users',
@@ -84,9 +106,10 @@ var updateUser = function(req,res) {
             ":mn":req.body.machineName,
             ":lm":req.body.loadMachine,
             ":mon":req.body.modelName,
-            ":lmo":req.body.loadModel,
-            ":sg":req.body.showGrid,
-            ":sa":req.body.showAxis
+            ":lmo":req.body.loadModel, 
+            ":sa":req.body.showAxis,
+            ":sg":req.body.showGrid
+
         },
         ReturnValues:"UPDATED_NEW"
     }; 

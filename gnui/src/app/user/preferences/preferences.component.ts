@@ -9,6 +9,7 @@ import {MachineName} from '../../domain/MachineName'
 import {LoaderName} from '../../domain/LoaderName'
 import {LoaderService} from '../../services/loader.service'
 import {Machine} from "../../../k2/machine/machine"
+import {UiStateService} from "../../ui-state.service"
 @Component({
   selector: 'app-preferences',
   templateUrl: './preferences.component.html',
@@ -17,8 +18,8 @@ import {Machine} from "../../../k2/machine/machine"
 export class PreferencesComponent implements OnInit {
   machineName: string;
   modelName: string;
-  loadMachine: boolean;
-  loadModel: boolean;
+  loadMachine: boolean = false;
+  loadModel: boolean = false;
   machines : MachineName [];
   showGrid: boolean;
   showAxis: boolean;
@@ -27,27 +28,37 @@ export class PreferencesComponent implements OnInit {
   selected = "Pipes"
   filtered: string[] = [];
   defaultGroup: string = "";
+  prevId: string = null;
   constructor(private connect : ConnectorService, 
       public dialogRef: MatDialogRef<PreferencesComponent>,
       @Inject(MAT_DIALOG_DATA) public data: User,
       public users : UserService,
       private loaderService: LoaderService,
+      private uiState : UiStateService,
       private machineService: MachineService) { 
     this.connect.preferences = this;
   }
 
   ngOnInit(): void {
+    this.setUser();
+    /*
     this.machineName = this.data.machineName;
     this.loadMachine = this.data.loadMachine;
     this.loadModel = this.data.loadModel;
     this.modelName = this.data.modelName;
     this.showGrid = this.data.showGrid;
     this.showAxis = this.data.showAxis;
+    */
     this.populateLoaders();
-    //this.populateNames();
+    this.populateNames();
   }
 
+  setUser() {
+    this.data = this.uiState.getUser();
+    console.log("user",this.data)
+  }
   save() {
+    this.onSave();
     this.onClose();
   }
   cancel() {
@@ -59,13 +70,26 @@ export class PreferencesComponent implements OnInit {
   onSave() {
     this.data.loadMachine = this.loadMachine;
     this.data.machineName = this.machineName;
-    this.data.modelName = this.modelName;
+    this.data.modelName = this.selected+"/"+this.modelName;
     this.data.loadModel = this.loadModel;
     this.data.showGrid = this.showGrid;
     this.data.showAxis = this.showAxis;
-    console.log("modelName",this.modelName)
+    this.data.defaultCatalog = this.defaultGroup;
+   // console.log("modelName",this.modelName)
     this.users.updateUser(this.data);
     this.dialogRef.close();
+  }
+  loadMachineChanged() {
+    this.setUI();
+  }
+  setUI() {
+    let np : HTMLInputElement = (document.getElementById("machineSelect") as HTMLInputElement)
+    if (np) {
+      np.disabled = !this.loadMachine ? true : false;
+    }
+    if (this.loadMachine) {
+      let np : HTMLInputElement = (document.getElementById("machineSelect") as HTMLInputElement)
+    }
   }
   populateNames() {
 
@@ -78,18 +102,43 @@ export class PreferencesComponent implements OnInit {
        m.count = p.count;
        m.created = p.created;
        this.machines.push(m);
+       console.log('machine',m.name)
      });
    },
    e => console.log('error',e),
    () => console.log('complete')
  );
  }
+
+ fileSelect(event : PointerEvent) {
+  let id : string  = event.srcElement['id'];
+  let index = id.substring(5,id.length);
+  
+  this.modelName = this.filtered[index]
+  console.log(this.selected+"/"+this.modelName)
+  if (this.prevId) {
+    const pid = document.getElementById(this.prevId);
+    pid.style.border='none';
+  }
+  //let index: Number = (Number)event.
+  const fb = document.getElementById(id);
+  if (fb) {
+    fb.style.border='solid'
+    fb.style.borderColor = 'red'
+    fb.style.borderWidth = '1px'
+  }
+  this.prevId = id;
+}
+
  onChange(event: Event) {
   console.log((event.target as HTMLSelectElement).value);
   this.selected = (event.target as HTMLSelectElement).value;
   this.updateFiltered();   
 }
-
+dirChanged(event: Event) {
+  this.selected = (event.target as HTMLSelectElement).value;
+  this.updateFiltered();  
+}
 updateFiltered() {
   console.log("UPDATE   filtered group is "+this.selected)
   this.filtered = [];
@@ -129,7 +178,9 @@ updateFiltered() {
   );
 
 }
+nameChange(event) {
 
+}
 selectedMachine(name : string) {
   console.log("selectedMachine "+this.selected+"."+name)
     this.connect.engine.removeMachine()
@@ -151,8 +202,6 @@ selectedMachine(name : string) {
       );
       //this.users.saveUserMachineToLoad(this.state.userId, machineName);
 
-    }
-
-  
+    }  
 }
 }
