@@ -10,6 +10,8 @@ import {FormsModule} from '@angular/forms'
 import * as BABYLON from 'babylonjs';
 import { Motor } from 'src/k2/automata/engine/motor';
 import { AutomataEngine, AutomataState} from 'src/k2/automata/engine/automataengine';
+import {Machine} from "../../k2/machine/machine"
+
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
@@ -71,6 +73,7 @@ export class SidebarComponent implements OnInit {
       this.position_z = pos.z;
       //console.log('Vew changed',pos)
     });
+    this.connect.sidebar = this;
   }
 
   lookChange() {
@@ -106,14 +109,19 @@ export class SidebarComponent implements OnInit {
     const part: Part = PartFactory.createModel(this.model, this.connect.engine.scene, args,this.model.fields, this.pos, this.rot);
     this.connect.engine.machine.addPart(part);
     if (part instanceof Motor) {
-      this.motors.push(part)
-      AutomataEngine.getInstance().addMotor(part.id, part)
-      this.setExecButtons(this.motors.length-1,true,false,false,false) 
-      this.speed.push(1)
-      this.direction.push(true)
+      this.addMotor(part as Motor);
+     
     }
- 
   }
+   addMotor(part : Motor) {
+    console.log('adding motor ',part.className);
+    this.motors.push(part)
+    AutomataEngine.getInstance().addMotor(part.id, part)
+    this.setExecButtons(this.motors.length-1,true,false,false,false) 
+    this.speed.push(1)
+    this.direction.push(true)
+  
+   }
   toggleSide(): void {
     if (this.opened) {
       this.closeSide();

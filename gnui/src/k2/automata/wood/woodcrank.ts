@@ -1,11 +1,12 @@
 import {Part, PartType} from '../../part/part';
 import {Motor} from '../engine/motor'
 import {UT} from '../../utils'
-
+import { Connection } from '../engine/connection';
 import * as BABYLON from 'babylonjs';
 class WoodCrank extends Motor {
 
     angle :number = 0;
+  
     /**
      * 
      * @param id 
@@ -58,7 +59,9 @@ class WoodCrank extends Motor {
             this.angle -= delta;
             if (this.angle < -360) this.angle = 0;
         }
-    
+        for (var conn of this.connections) {
+            conn.part.step2(this.speed, this.clockwise);
+        }
         
     }
 }

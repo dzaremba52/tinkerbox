@@ -89,7 +89,7 @@ class Engine {
 
     //this.showAxis(100)
 
-    this.createAutomataScene(this.scene);
+   // this.createAutomataScene(this.scene);
    //this.createBasic(this.scene);
     // Make the gizmo manager to handle objects
     

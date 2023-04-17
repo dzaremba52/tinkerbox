@@ -1,9 +1,10 @@
 import {Part, PartType} from '../../part/part';
 import {UT} from '../../utils'
-
+import { AutoPart } from '../engine/autopart';
 import * as BABYLON from 'babylonjs';
-class PeggedGearH extends Part {
+class PeggedGearH extends AutoPart {
 
+    rangle : number = 0;
     /**
      * 
      * @param id 
@@ -50,7 +51,22 @@ class PeggedGearH extends Part {
 
     }
     }
-
+    step2(speed : number, clockwise: boolean) {
+        console.log('peggedgear step')
+        let delta = speed;
+        this.mesh.rotation = new BABYLON.Vector3(0,UT.ToRad(this.rangle),0);
+        if (clockwise) {
+            this.rangle += delta;
+            if (this.rangle > 360) this.rangle = 0;
+        } else {
+            this.rangle -= delta;
+            if (this.rangle < -360) this.rangle = 0;
+        }
+        for (var conn of this.connections) {
+            conn.part.step();
+        }
+        
+    }
 }
 
 export {PeggedGearH}

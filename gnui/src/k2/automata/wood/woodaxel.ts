@@ -1,8 +1,8 @@
 import {Part, PartType} from '../../part/part';
 import {UT} from '../../utils'
-
+import { AutoPart } from '../engine/autopart';
 import * as BABYLON from 'babylonjs';
-class WoodAxel extends Part {
+class WoodAxel extends AutoPart {
 
     /**
      * 
