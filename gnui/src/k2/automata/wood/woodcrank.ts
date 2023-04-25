@@ -15,10 +15,11 @@ class WoodCrank extends Motor {
      * @param length - of each crank
      * @param scene 
      */
-    constructor(id: string, n: string, radius: number, length:number, scene: BABYLON.Scene) {
+    constructor(id: string, n: string, radius: number, length:number, axis:string,  scene: BABYLON.Scene) {
         super(id,n, PartType.AUTO_WOOD_AXEL);
  
- 
+        this.axis = axis;
+        //console.log("wood crank",radius,length,axis)
 
     let color = new BABYLON.Color3(251/256,227/256,191/256);
     
@@ -59,9 +60,7 @@ class WoodCrank extends Motor {
             this.angle -= delta;
             if (this.angle < -360) this.angle = 0;
         }
-        for (var conn of this.connections) {
-            conn.part.step2(this.speed, this.clockwise);
-        }
+        this.stepChildren(this.speed, this.clockwise)
         
     }
 }

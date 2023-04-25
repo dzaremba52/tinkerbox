@@ -1,10 +1,11 @@
 import {Part, PartType} from '../../part/part';
-import {UT} from '../../utils'
+import {Axis, UT} from '../../utils'
 import { AutoPart } from '../engine/autopart';
 import * as BABYLON from 'babylonjs';
+
 class PeggedGearH extends AutoPart {
 
-    rangle : number = 0;
+  
     /**
      * 
      * @param id 
@@ -15,10 +16,11 @@ class PeggedGearH extends AutoPart {
      * @param plen - length of each peg
      * @param scene 
      */
-    constructor(id: string, n: string, radius: number, width:number, pegs: number, pradius: number,plen: number, scene: BABYLON.Scene) {
+    constructor(id: string, n: string, radius: number, width:number, pegs: number, pradius: number,plen: number, axis: string, scene: BABYLON.Scene) {
         super(id,n, PartType.AUTO_PEGGED_GEAR_H);
  
- 
+        //console.log("pegged gear",radius, width,pegs, pradius, plen, axis )
+    this.axis = axis;
 
     let color = new BABYLON.Color3(251/256,227/256,191/256);
     
@@ -49,24 +51,9 @@ class PeggedGearH extends AutoPart {
         this.mesh.addChild(peg);
         angle += adelta;
 
-    }
-    }
-    step2(speed : number, clockwise: boolean) {
-        console.log('peggedgear step')
-        let delta = speed;
-        this.mesh.rotation = new BABYLON.Vector3(0,UT.ToRad(this.rangle),0);
-        if (clockwise) {
-            this.rangle += delta;
-            if (this.rangle > 360) this.rangle = 0;
-        } else {
-            this.rangle -= delta;
-            if (this.rangle < -360) this.rangle = 0;
         }
-        for (var conn of this.connections) {
-            conn.part.step();
-        }
-        
-    }
+    }  
+    
 }
 
 export {PeggedGearH}

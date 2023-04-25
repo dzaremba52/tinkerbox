@@ -36,6 +36,7 @@ export class SidebarComponent implements OnInit {
   fd_pegs = 12;
   fd_peglength = 1;
   fd_pegradius = 1;
+  fd_axis: string = "Y";
   showAxis : boolean = false;
   showGrid : boolean = true;
   grid_dimension : number = 60;
