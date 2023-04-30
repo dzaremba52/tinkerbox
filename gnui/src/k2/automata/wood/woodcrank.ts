@@ -3,6 +3,7 @@ import {Motor} from '../engine/motor'
 import {UT} from '../../utils'
 import { Connection } from '../engine/connection';
 import * as BABYLON from 'babylonjs';
+import { SolidParticle } from 'babylonjs';
 class WoodCrank extends Motor {
 
     angle :number = 0;
@@ -51,6 +52,33 @@ class WoodCrank extends Motor {
     }
 
     step() {
+        let delta = this.speed;
+        let rot : BABYLON.Vector3 = this.rotation.clone();
+        if (this.axis == "X"){
+            rot.x =  UT.ToRad(this.rangle)+0.18;
+        } else if (this.axis == "Y") {
+            rot.y = UT.ToRad(this.rangle);
+        } else if (this.axis == "Z") {
+            rot.z = UT.ToRad(this.rangle)+0.18;
+        }
+  
+        //console.log(this.axis,rot)
+       // console.log(this.axis,rot)
+        this.setRotation(rot);     
+        //this.mesh.rotation = new BABYLON.Vector3(0,UT.ToRad(this.angle),0);
+        if (this.clockwise) {
+            this.rangle += delta;
+            if (this.rangle > 360) this.rangle = 0;
+        } else {
+            this.rangle -= delta;
+            if (this.rangle < -360) this.rangle = 0;
+        }
+        //console.log('crank',this.speed)
+        this.stepChildren(this.speed, this.clockwise)
+        
+    }
+
+    ostep() {
         let delta = this.speed;
         this.mesh.rotation = new BABYLON.Vector3(0,UT.ToRad(this.angle),0);
         if (this.clockwise) {

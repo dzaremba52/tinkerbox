@@ -34,6 +34,23 @@
 },
 {
   "id" : "1003",
+  "name" : "PeggedGearVertical",
+  "group" : "WOODAUTOMATA",
+  "className" : "PeggedGearV",
+  "type" : "BEAMAUTO_PEGGED_GEAR_V",
+  "description" : "Gear with vertical pegs",
+  "fields" : [
+    {"name":"radius","type":"NUMBER_FLOAT","value":"10","htmlId":"fd_radius"},
+    {"name":"width","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_width"},
+    {"name":"pegs","type":"NUMBER_FLOAT","value":"12","htmlId":"fd_pegs"},
+    {"name":"pegradius","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_pegradius"},
+    {"name":"peglength","type":"NUMBER_FLOAT","value":"2","htmlId":"fd_peglength"},
+    {"name":"axis","type":"AXIS","value":"Y","htmlId":"fd_axis"}  
+  ] ,
+   "smallImage" : "peggedgearv.png"
+},
+{
+  "id" : "1004",
   "name" : "WoodCrank",
   "group" : "WOODAUTOMATA",
   "className" : "WoodCrank",

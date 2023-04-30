@@ -123,6 +123,7 @@ class Part {
 enum PartType {
   UNKOWN,
 
+  AUTO_PEGGED_GEAR_V,
   AUTO_PEGGED_GEAR_H,
   AUTO_WOOD_AXEL,
   AUTO_WOOD_CRANK,

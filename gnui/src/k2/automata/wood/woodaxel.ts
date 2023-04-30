@@ -4,7 +4,7 @@ import { AutoPart } from '../engine/autopart';
 import * as BABYLON from 'babylonjs';
 class WoodAxel extends AutoPart {
 
-    rangle : number = 0;
+    
     /**
      * 
      * @param id 

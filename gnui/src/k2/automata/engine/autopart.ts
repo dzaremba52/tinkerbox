@@ -4,11 +4,14 @@ import {AutomataState} from './automataengine'
 import * as BABYLON from 'babylonjs';
 import {Connection} from "./connection"
 import {UT} from '../../utils'
+
 class AutoPart extends Part {
 
+    pegs : number = 0;
     rangle : number = 0;
     connections: Connection[] = [];
     axis : string = "Y";
+    mult: number = 1;
     constructor(id: string, n: string, type:PartType) {
         super(id, n, type);
     }
@@ -26,8 +29,8 @@ class AutoPart extends Part {
         console.log('motor step')
     }
     step2(speed : number, clockwise: boolean) {
-        console.log('axel step')
-        let delta = speed;
+        //if (this.type==PartType.AUTO_WOOD_AXEL) console.log('step2',speed)
+        let delta = speed * this.mult;
         let rot : BABYLON.Vector3 = this.rotation.clone();
         if (this.axis == "X"){
             rot.x =  UT.ToRad(this.rangle)+0.18;
@@ -47,12 +50,26 @@ class AutoPart extends Part {
             this.rangle -= delta;
             if (this.rangle < -360) this.rangle = 0;
         }
+        
         this.stepChildren(speed, clockwise) 
         
     }
+    
+    computeChildSpeed(part: AutoPart,speed: number) : number {
+        // (this.type==PartType.AUTO_WOOD_AXEL)  console.log("computeChildspeed  this",this.type, this.pegs, "part",part.type, part.pegs,"speed",speed)
+        if (this.pegs > 0 && part.pegs > 0) {
+            //let pg = <PeggedGear>part
+           // console.log('computing speed',speed,speed*(this.pegs/part.pegs))
+            return speed*(part.pegs/this.pegs);
+        } else {
+            return speed;
+        }
+    }
     stepChildren(speed: number, clockwise: boolean) {
+       //if (this.type==PartType.AUTO_WOOD_AXEL)  console.log('stepChilder',speed)
         for (var conn of this.connections) {
-            conn.part.step2(speed, clockwise);
+            let cspeed = this.computeChildSpeed(conn.part,speed)
+            conn.part.step2(cspeed, clockwise);
         }
     }
 

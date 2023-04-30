@@ -90,7 +90,7 @@ export class WorkspaceComponent implements OnInit {
    );
  }
  completeUserSettings(user : User) {
-  this.k2engine.showDefaultAxis();
+  //this.k2engine.showDefaultAxis();
   this.k2engine.showGrid(user.showGrid) ;
   if (user.showAxis) {
     this.k2engine.showDefaultAxis();
