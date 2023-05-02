@@ -89,7 +89,7 @@ class Engine {
 
     //this.showAxis(100)
 
-    this.createAutomataScene(this.scene);
+   // this.createAutomataScene(this.scene);
    //this.createBasic(this.scene);
     // Make the gizmo manager to handle objects
     
@@ -124,8 +124,8 @@ class Engine {
   }
 
   createAutomataScene(scene) {
-    let crank = new WoodCrank('w1',"wood crank",1,15,scene);
-    let peg = new PeggedGearH("p1","pegged",12,1,12,1,4,scene)
+    let crank = new WoodCrank('w1',"wood crank",1,15,"Y",scene);
+    let peg = new PeggedGearH("p1","pegged",12,1,12,1,4,"Y",scene)
   }
  addListener(l : Listener) {
    this.listeners.push(l);
@@ -306,7 +306,7 @@ class Engine {
 
   }
   showDefaultAxis() {
-    //this.showAxis(25);
+    this.showAxis(25);
   }
   showGrid(v : boolean) {
     this.workPlane.show(v);

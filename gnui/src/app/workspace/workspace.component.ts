@@ -8,7 +8,8 @@ import {User} from '../domain/User'
 import {UserService} from '../user/user.service';
 import {MachineService} from '../machine/machine.service'
 import {Machine} from "../../k2/machine/machine"
-
+import {SidebarComponent} from '../sidebar/sidebar.component'
+import { Motor } from 'src/k2/automata/engine/motor';
 @Component({
   selector: 'app-workspace',
   templateUrl: './workspace.component.html',
@@ -89,6 +90,7 @@ export class WorkspaceComponent implements OnInit {
    );
  }
  completeUserSettings(user : User) {
+  //this.k2engine.showDefaultAxis();
   this.k2engine.showGrid(user.showGrid) ;
   if (user.showAxis) {
     this.k2engine.showDefaultAxis();
@@ -101,6 +103,12 @@ export class WorkspaceComponent implements OnInit {
  
           let machine = Machine.createMachineFromJSON(x, this.k2engine.scene)
           this.k2engine.setMachine(machine);
+          console.log("mtors length",machine.motors.length)
+          let motors: Motor[] = machine.motors;
+          for (let motor  of motors) {
+            console.log("motor found in competeUserSettings")
+            this.connector.sidebar.addMotor(motor)
+          }
         ////  this.k2engine.newMachine(user.machineName,"1","RBS");
         
         // this.k2engine.loadMachineFromJSON(x);   
@@ -119,6 +127,11 @@ export class WorkspaceComponent implements OnInit {
         let machineData = x['machine'];
         let machine = Machine.createMachineFromJSON(machineData, this.k2engine.scene);
         this.k2engine.setMachine(machine);
+        let motors: Motor[] = machine.motors;
+        for (let motor  of motors) {
+          console.log("motor found in competeUserSettings")
+          this.connector.sidebar.addMotor(motor)
+        }
         //this.k2engine.loadMachineFromJSON(machine);
       },
       e => console.log('error', e),

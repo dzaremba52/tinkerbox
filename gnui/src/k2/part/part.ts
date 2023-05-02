@@ -15,7 +15,7 @@ class Part {
   subType: string;
   mesh: BABYLON.Mesh;
   position: BABYLON.Vector3;
-  rotation: BABYLON.Vector3;
+  rotation: BABYLON.Vector3 = null;
   color: BABYLON.Color3;
   textureFile : string;
   dimension : number[];
@@ -123,6 +123,7 @@ class Part {
 enum PartType {
   UNKOWN,
 
+  AUTO_PEGGED_GEAR_V,
   AUTO_PEGGED_GEAR_H,
   AUTO_WOOD_AXEL,
   AUTO_WOOD_CRANK,

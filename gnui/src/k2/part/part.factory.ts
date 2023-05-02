@@ -22,7 +22,9 @@ class PartFactory {
             newInstance = new (<any>K2)[part.className](args[0],args[1],args[2],args[3],args[4],args[5],args[6]);       
        } else if (args.length == 8) {
             newInstance = new (<any>K2)[part.className](args[0],args[1],args[2],args[3],args[4],args[5],args[6],args[7]);       
-   }
+         } else if (args.length == 9) {
+            newInstance = new (<any>K2)[part.className](args[0],args[1],args[2],args[3],args[4],args[5],args[6],args[7],args[8]);       
+         }
        if (newInstance != null) {
             model = newInstance as Part
             model.setPosition(new BABYLON.Vector3(pos[0],pos[1],pos[2]));
@@ -66,7 +68,13 @@ class PartFactory {
                     newInstance = new (<any>K2)[part['className']](args[0],args[1],args[2],args[3],args[4]);
             } else if (args.length == 6) {
                     newInstance = new (<any>K2)[part['className']](args[0],args[1],args[2],args[3],args[4],args[5]);
-            }
+            } else if (args.length == 7) {
+                newInstance = new (<any>K2)[part['className']](args[0],args[1],args[2],args[3],args[4],args[5],args[6]);
+            }  else if (args.length == 8) {
+                newInstance = new (<any>K2)[part['className']](args[0],args[1],args[2],args[3],args[4],args[5],args[6],args[7]);
+             }   else if (args.length == 9) {
+                newInstance = new (<any>K2)[part['className']](args[0],args[1],args[2],args[3],args[4],args[5],args[6],args[7],args[8]);
+        }  
             if (newInstance != null) {
                     k2part = newInstance as Part
                     k2part.setPosition(new BABYLON.Vector3(pos[0],pos[1],pos[2]));

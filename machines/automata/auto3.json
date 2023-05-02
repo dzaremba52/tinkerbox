@@ -1,0 +1,125 @@
+{"machineName":"mmm","userId":"daz","id":"5","type":"RBS",
+"connections":[{"from":"2","to":"1"},
+    {"from":"1","to":"3"},{"from":"2","to":"4"}
+    ,{"from":"4","to":"5"} ,{"from":"5","to":"6"},{"from":"6","to":"7"}
+    ,{"from":"7","to":"8"} ,{"from":"8","to":"9"} ,{"from":"9","to":"10"}
+    ,{"from":"10","to":"11"} ,{"from":"11","to":"12"} ,{"from":"12","to":"13"}
+],
+"parts":
+[
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":1,"position":{"_isDirty":false,"_x":10,"_y":0,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"10","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"12","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+{"name":"peglength","htmlId":"fd_peglength","value":"6","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"Y","type":"AXIS"}]},
+
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":4,"position":{"_isDirty":false,"_x":10,"_y":10,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"10","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"12","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+{"name":"peglength","htmlId":"fd_peglength","value":"6","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"Y","type":"AXIS"}]},
+
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":3,"position":{"_isDirty":false,"_x":3.2,"_y":-6.8,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":1.57},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"10","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"12","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+
+{"name":"peglength","htmlId":"fd_peglength","value":"6","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"X","type":"AXIS"}]},
+
+{"type":"AUTO_WOOD_CRANK","name":"WoodCrank","id":2,"position":{"_isDirty":false,"_x":10,"_y":10,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"WoodCrank","fields":
+[
+    {"name":"radius","htmlId":"fd_radius","value":"1","type":"NUMBER_FLOAT"},
+    {"name":"length","htmlId":"fd_length","value":"35","type":"NUMBER_FLOAT"},
+    {"name":"axis","htmlId":"fd_axis","value":"Y","type":"AXIS"}
+]},
+
+{"type":"AUTO_WOOD_AXEL","name":"WoodAxel","id":5,"position":{"_isDirty":false,"_x":-10,"_y":-6.8,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":1.57},"className":"WoodAxel","fields":
+[
+    {"name":"radius","htmlId":"fd_radius","value":"1","type":"NUMBER_FLOAT"},
+    {"name":"length","htmlId":"fd_length","value":"30","type":"NUMBER_FLOAT"},
+    {"name":"axis","htmlId":"fd_axis","value":"X","type":"AXIS"}
+]},
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":6,"position":{"_isDirty":false,"_x":-23.2,"_y":-6.8,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":1.57},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"10","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"12","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+
+{"name":"peglength","htmlId":"fd_peglength","value":"6","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"X","type":"AXIS"}]},
+
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":7,"position":{"_isDirty":false,"_x":-32.2,"_y":-12.6,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"15","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"24","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+{"name":"peglength","htmlId":"fd_peglength","value":"6","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"Y","type":"AXIS"}]},
+
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":8,"position":{"_isDirty":false,"_x":-41.2,"_y":-9.6,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":1.570},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"5","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"6","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+
+{"name":"peglength","htmlId":"fd_peglength","value":"4","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"X","type":"AXIS"}]},
+
+{"type":"AUTO_WOOD_AXEL","name":"WoodAxel","id":9,"position":{"_isDirty":false,"_x":-32.2,"_y":0,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"WoodAxel","fields":
+[
+    {"name":"radius","htmlId":"fd_radius","value":"1","type":"NUMBER_FLOAT"},
+    {"name":"length","htmlId":"fd_length","value":"30","type":"NUMBER_FLOAT"},
+    {"name":"axis","htmlId":"fd_axis","value":"Y","type":"AXIS"}
+]},
+
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":10,"position":{"_isDirty":false,"_x":-32.2,"_y":15,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"5","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"6","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+{"name":"peglength","htmlId":"fd_peglength","value":"4","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"Y","type":"AXIS"}]},
+
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":11,"position":{"_isDirty":false,"_x":-36.2,"_y":23.6,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":1.57},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"15","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"24","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+{"name":"peglength","htmlId":"fd_peglength","value":"6","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"X","type":"AXIS"}]},
+
+{"type":"AUTO_WOOD_AXEL","name":"WoodAxel","id":12,"position":{"_isDirty":false,"_x":-26.2,"_y":23.6,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":1.57},"className":"WoodAxel","fields":
+[
+    {"name":"radius","htmlId":"fd_radius","value":"1","type":"NUMBER_FLOAT"},
+    {"name":"length","htmlId":"fd_length","value":"30","type":"NUMBER_FLOAT"},
+    {"name":"axis","htmlId":"fd_axis","value":"X","type":"AXIS"}
+]},
+
+{"type":"AUTO_PEGGED_GEAR_H","name":"PeggedGearHorizontal","id":13,"position":{"_isDirty":false,"_x":-12.2,"_y":23.6,"_z":0},
+"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":1.57},"className":"PeggedGearH","fields":
+[{"name":"radius","htmlId":"fd_radius","value":"5","type":"NUMBER_FLOAT"},
+{"name":"width","htmlId":"fd_width","value":"1","type":"NUMBER_FLOAT"},
+{"name":"pegs","htmlId":"fd_pegs","value":"6","type":"NUMBER_FLOAT"},
+{"name":"pegradius","htmlId":"fd_pegradius","value":"1","type":"NUMBER_FLOAT"},
+{"name":"peglength","htmlId":"fd_peglength","value":"4","type":"NUMBER_FLOAT"},
+{"name":"axis","htmlId":"fd_axis","value":"X","type":"AXIS"}]}
+
+],"image":null}

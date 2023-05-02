@@ -1,9 +1,12 @@
 import {Part, PartType} from '../../part/part';
-import {UT} from '../../utils'
-
+import {Axis, UT} from '../../utils'
+import { AutoPart } from '../engine/autopart';
+import {PeggedGear} from './peggedgear'
 import * as BABYLON from 'babylonjs';
-class PeggedGearH extends Part {
 
+class PeggedGearH extends PeggedGear {
+
+    
     /**
      * 
      * @param id 
@@ -14,11 +17,12 @@ class PeggedGearH extends Part {
      * @param plen - length of each peg
      * @param scene 
      */
-    constructor(id: string, n: string, radius: number, width:number, pegs: number, pradius: number,plen: number, scene: BABYLON.Scene) {
+    constructor(id: string, n: string, radius: number, width:number, pegs: number, pradius: number,plen: number, axis: string, scene: BABYLON.Scene) {
         super(id,n, PartType.AUTO_PEGGED_GEAR_H);
  
- 
-
+        //console.log("pegged gear",radius, width,pegs, pradius, plen, axis )
+    this.axis = axis;
+    this.pegs = pegs;
     let color = new BABYLON.Color3(251/256,227/256,191/256);
     
 
@@ -48,9 +52,19 @@ class PeggedGearH extends Part {
         this.mesh.addChild(peg);
         angle += adelta;
 
+        }
+ 
+    }  
+    
+    computeChildSpeedZ(part: AutoPart, speed:number) : number {
+        if (part instanceof PeggedGearH) {
+            //console.log('computing speed',speed,speed*(this.pegs/part.pegs))
+            return speed*(this.pegs/part.pegs);
+        } else {
+            return speed;
+        }
     }
-    }
-
+    
 }
 
 export {PeggedGearH}
