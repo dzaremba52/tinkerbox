@@ -124,8 +124,8 @@ class Engine {
   }
 
   createAutomataScene(scene) {
-    let crank = new WoodCrank('w1',"wood crank",1,15,scene);
-    let peg = new PeggedGearH("p1","pegged",12,1,12,1,4,scene)
+    //let crank = new WoodCrank('w1',"wood crank",1,15,scene);
+    //let peg = new PeggedGearH("p1","pegged",12,1,12,1,4,scene)
   }
  addListener(l : Listener) {
    this.listeners.push(l);
@@ -429,15 +429,22 @@ class Engine {
     return this.scene;
   }
   newMachine(name: string, uid: string, userId: string, type: string) {
-    this.machine.dispose();
+    console.log("new machine");
+    this.removeMachine();
+   // this.scene.dispose();
+    //this.machine.dispose();
     this.machine = new Machine(name, uid, userId, type);
   }
 
   removeMachine() {
     //this.machine.dispose();
-    for (let i = 0; i < this.scene.meshes.length; i++) {
-      this.scene.meshes[i].dispose();
-    }
+    while(this.scene.meshes.length) {
+      const mesh = this.scene.meshes[0]
+      mesh.dispose();
+      }
+   // for (let i = 0; i < this.scene.meshes.length; i++) {
+    //  this.scene.meshes[i].dispose();
+   // }
   }
 
   loadMachineFromJSONs(data: Object) {

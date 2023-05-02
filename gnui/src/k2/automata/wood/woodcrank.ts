@@ -14,11 +14,11 @@ class WoodCrank extends Motor {
      * @param length - of each crank
      * @param scene 
      */
-    constructor(id: string, n: string, radius: number, length:number, scene: BABYLON.Scene) {
+    constructor(id: string, n: string, radius: number, length:number, axis:string, scene: BABYLON.Scene) {
         super(id,n, PartType.AUTO_WOOD_AXEL);
  
  
-
+        this.axis=axis;
     let color = new BABYLON.Color3(251/256,227/256,191/256);
     
 
@@ -50,15 +50,28 @@ class WoodCrank extends Motor {
 
     step() {
         let delta = this.speed;
-        this.mesh.rotation = new BABYLON.Vector3(0,UT.ToRad(this.angle),0);
-        if (this.clockwise) {
-            this.angle += delta;
-            if (this.angle > 360) this.angle = 0;
-        } else {
-            this.angle -= delta;
-            if (this.angle < -360) this.angle = 0;
+        let rot : BABYLON.Vector3 = this.rotation.clone();
+        if (this.axis == "X"){
+            rot.x =  UT.ToRad(this.rangle)+0.18;
+        } else if (this.axis == "Y") {
+            rot.y = UT.ToRad(this.rangle);
+        } else if (this.axis == "Z") {
+            rot.z = UT.ToRad(this.rangle)+0.18;
         }
-    
+  
+        //console.log(this.axis,rot)
+       // console.log(this.axis,rot)
+        this.setRotation(rot);     
+        //this.mesh.rotation = new BABYLON.Vector3(0,UT.ToRad(this.angle),0);
+        if (this.clockwise) {
+            this.rangle += delta;
+            if (this.rangle > 360) this.rangle = 0;
+        } else {
+            this.rangle -= delta;
+            if (this.rangle < -360) this.rangle = 0;
+        }
+        //console.log('crank',this.speed)
+        this.stepChildren(this.speed, this.clockwise)
         
     }
 }

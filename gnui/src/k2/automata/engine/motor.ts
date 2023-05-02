@@ -2,7 +2,8 @@ import {Part, PartType} from '../../part/part';
 import {UT} from '../../utils'
 import {AutomataState} from './automataengine'
 import * as BABYLON from 'babylonjs';
-class Motor extends Part {
+import {AutoPart} from "./autopart"
+class Motor extends AutoPart {
     speed : number = 1.0;
     clockwise: boolean = true;
     state: AutomataState = AutomataState.NEW;

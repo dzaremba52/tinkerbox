@@ -5,6 +5,7 @@ import { NewMachineComponent } from './machine/new-machine/new-machine.component
 import { User } from './domain/User';
 import {FooterComponent} from './footer/footer.component'
 import { PreferencesComponent } from './user/preferences/preferences.component';
+import { SidebarComponent } from './sidebar/sidebar.component';
 @Injectable({
   providedIn: 'root'
 })
@@ -14,5 +15,6 @@ export class ConnectorService {
   public newMachine: NewMachineComponent;
   public preferences: PreferencesComponent;
   public footer: FooterComponent;
+  public sidebar : SidebarComponent;
   constructor() { }
 }

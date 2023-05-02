@@ -10,16 +10,23 @@ import {UT, Axis} from '../utils'
 import {Actor} from '../animation/actor';
 import { Animator } from '../animation/animator';
 import { AnimationEngine } from '../animation/engine';
+import {Motor} from "../automata/engine/motor"
+import {AutoPart} from "../automata/engine/autopart"
+import {Connection} from "../automata/engine/connection"
+import { NoopScrollStrategy } from '@angular/cdk/overlay';
+
 class Machine {
 
     name: string;
     userId: string;
     parts: Map<string, Part> = new Map<string, Part>();
+    store: Part[] = [];
     uids : Map<string, string> = new Map<string, string>();
     graph: Graph = null;
     id: string;
     type: string;
     image: any = null;
+    motors: Motor[] = [];
     constructor(name: string, id: string, userId: string, type: string) {
         //console.log("new machine",name)
         this.name = name;
@@ -30,11 +37,18 @@ class Machine {
     }
 
  
-    addPart(part: Part) {
-        console.log("addPart",part.type, part.id, part.name);
+    addPart2(part: Part) {
+        console.log("addPart","["+part.id+"]", part.name);
         this.parts.set(part.id, part);
+
+        let p = this.parts.get(part.id);
+        console.log("setget",p)
         //this.updateUids(part);
         //this.graph.appendNode(new Node(part), 0);
+    }
+
+    addPart(part: Part) {
+      this.store.push(part);
     }
 
 
@@ -46,9 +60,22 @@ class Machine {
             this.parts.delete(id);
         }
     }
-    getPart(id: string): Part {
-        //console.log("getPart",id)
+    getPart(id: string) : Part {
+      for (var p of this.store) {
+        if (p.id == id) {
+          return p;
+        }
+      }
+      return null;
+    }
+    getPart2(id: string): Part {
+        console.log("getPart",id)
+        for (var p1  of this.parts) {
+          
+          console.log(p1)
+        }
         let p = this.parts.get(id);
+        console.log(p)
         return p;
     }
 
@@ -146,6 +173,12 @@ class Machine {
               let part = PartFactory.createPartFromObject(p, scene);
               if (part != null) {
                 machine.addPart(part);
+                if (part instanceof Motor) {
+                  console.log("motor found in createMachinefromJSON")
+                  machine.motors.push(part)
+                }
+                let p = machine.getPart("2")
+                console.log("getart 2",p)
               }
             }
           })
@@ -172,7 +205,21 @@ class Machine {
             }
           })
         }
-        let connects = data['connections'];
+        let connections = data['connections']
+        if (connections != null) {
+          console.log('connections',connections.length)
+          for (let connect of connections) {
+            //console.log("connect.from",connect,connect['from'])
+            let from : AutoPart = <AutoPart>machine.getPart(connect['from']);
+            let to: AutoPart =  <AutoPart>machine.getPart(connect['to']);
+            console.log("from",from);
+            console.log("to",to);
+            let conn : Connection = new Connection(to,0);
+            from.connections.push(conn);
+            
+          }
+        }
+        let connects = data['joiners'];
         if (connects != null) {
           console.log('connects', connects.length);
           connects.forEach((c) => {

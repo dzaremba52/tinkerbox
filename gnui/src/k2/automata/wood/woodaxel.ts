@@ -2,7 +2,8 @@ import {Part, PartType} from '../../part/part';
 import {UT} from '../../utils'
 
 import * as BABYLON from 'babylonjs';
-class WoodAxel extends Part {
+import {AutoPart} from '../engine/autopart'
+class WoodAxel extends AutoPart {
 
     /**
      * 
@@ -12,11 +13,11 @@ class WoodAxel extends Part {
      * @param length - of the axel
      * @param scene 
      */
-    constructor(id: string, n: string, radius: number, length:number, scene: BABYLON.Scene) {
+    constructor(id: string, n: string, radius: number, length:number, axis: string, scene: BABYLON.Scene) {
         super(id,n, PartType.AUTO_WOOD_AXEL);
  
  
-
+    this.axis = axis;
     let color = new BABYLON.Color3(251/256,227/256,191/256);
     
 

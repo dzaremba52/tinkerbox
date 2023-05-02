@@ -1,8 +1,8 @@
 import {Part, PartType} from '../../part/part';
 import {UT} from '../../utils'
-
+import {PeggedGear} from "./peggedgear"
 import * as BABYLON from 'babylonjs';
-class PeggedGearH extends Part {
+class PeggedGearH extends PeggedGear {
 
     /**
      * 
@@ -14,11 +14,15 @@ class PeggedGearH extends Part {
      * @param plen - length of each peg
      * @param scene 
      */
-    constructor(id: string, n: string, radius: number, width:number, pegs: number, pradius: number,plen: number, scene: BABYLON.Scene) {
+    constructor(id: string, n: string, radius: number, width:number, pegs: number, pradius: number,plen: number, axis: string,scene: BABYLON.Scene) {
         super(id,n, PartType.AUTO_PEGGED_GEAR_H);
  
  
 
+        //console.log("pegged gear",radius, width,pegs, pradius, plen, axis )
+    this.axis = axis;
+    this.pegs = pegs;
+    this.radius = radius;
     let color = new BABYLON.Color3(251/256,227/256,191/256);
     
 

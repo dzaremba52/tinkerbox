@@ -18,6 +18,7 @@ export * from './utils';
 export * from './camera';
 
 export * from './automata/wood/peggedgearh'
+export * from './automata/wood/peggedgearv'
 export * from './automata/wood/woodaxel'
 export * from './automata/wood/woodcrank'
 
