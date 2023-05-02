@@ -2,7 +2,7 @@ import {Part, PartType} from '../../part/part';
 import {Axis, UT} from '../../utils'
 import { AutoPart } from '../engine/autopart';
 import * as BABYLON from 'babylonjs';
-import { throwMatDuplicatedDrawerError } from '@angular/material/sidenav';
+
 
 class PeggedGear extends AutoPart {
 

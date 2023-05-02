@@ -4,6 +4,9 @@ import {PeggedGear} from "./peggedgear"
 import * as BABYLON from 'babylonjs';
 class PeggedGearH extends PeggedGear {
 
+
+
+    
     /**
      * 
      * @param id 
@@ -52,9 +55,12 @@ class PeggedGearH extends PeggedGear {
         this.mesh.addChild(peg);
         angle += adelta;
 
-    }
-    }
-
+        }
+ 
+    }  
+    
+   
+    
 }
 
 export {PeggedGearH}

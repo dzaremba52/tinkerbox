@@ -1,11 +1,13 @@
 import {Part, PartType} from '../../part/part';
 import {Motor} from '../engine/motor'
 import {UT} from '../../utils'
-
+import { Connection } from '../engine/connection';
 import * as BABYLON from 'babylonjs';
+import { SolidParticle } from 'babylonjs';
 class WoodCrank extends Motor {
 
     angle :number = 0;
+  
     /**
      * 
      * @param id 

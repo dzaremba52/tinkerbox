@@ -1,10 +1,11 @@
 import {Part, PartType} from '../../part/part';
 import {UT} from '../../utils'
-
+import { AutoPart } from '../engine/autopart';
 import * as BABYLON from 'babylonjs';
-import {AutoPart} from '../engine/autopart'
+
 class WoodAxel extends AutoPart {
 
+    
     /**
      * 
      * @param id 
@@ -34,9 +35,8 @@ class WoodAxel extends AutoPart {
     //scene.addMesh(this.mesh);
     this.mesh.metadata = this;
 
-    
-
     }
+ 
 
 }
 

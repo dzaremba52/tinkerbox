@@ -13,7 +13,6 @@ import { AnimationEngine } from '../animation/engine';
 import {Motor} from "../automata/engine/motor"
 import {AutoPart} from "../automata/engine/autopart"
 import {Connection} from "../automata/engine/connection"
-import { NoopScrollStrategy } from '@angular/cdk/overlay';
 
 class Machine {
 
@@ -207,7 +206,6 @@ class Machine {
         }
         let connections = data['connections']
         if (connections != null) {
-          console.log('connections',connections.length)
           for (let connect of connections) {
             //console.log("connect.from",connect,connect['from'])
             let from : AutoPart = <AutoPart>machine.getPart(connect['from']);
