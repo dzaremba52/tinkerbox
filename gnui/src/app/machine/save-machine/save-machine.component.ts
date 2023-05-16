@@ -16,6 +16,7 @@ export class SaveMachineComponent implements OnInit {
      { }
 
   ngOnInit(): void {
+    this.name = this.connect.engine.machine.name;
   }
 
   cancel() {

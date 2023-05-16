@@ -12,6 +12,7 @@ import {LoadersComponent} from '../machine/loaders/loaders.component'
 import {LoaderName} from '../domain/LoaderName'
 import {LoaderService} from '../services/loader.service'
 import {SaveMachineComponent} from "../machine/save-machine/save-machine.component"
+import { Engine, Machine } from 'src/k2';
 @Component({
   selector: 'app-menubar',
   templateUrl: './menubar.component.html',
@@ -22,15 +23,21 @@ export class MenubarComponent implements OnInit {
   directories: string [] = [];
   children: string[][] = [];
   menuItems;
+  machine : Machine;
+  engine: Engine;
+  machineName: string = "DEFAULT"
   constructor(
     private connect: ConnectorService,  
     private dialog: MatDialog, 
-    private machine: MachineService,
+  
     private loaderService: LoaderService,
-    private state: UiStateService) { }
+    private state: UiStateService) {
+   
+ 
+    }
 
   ngOnInit(): void {
-
+    this.connect.menuBar = this;
     //this.populateLoaders();
   }
 

@@ -34,4 +34,14 @@
   select option {
     font-size:16px;
   }
+  .retain-button {
+    margin-top:8px;
+    margin-left:4px;
+  }
+  .button-row {
+    margin-top: 8px;
+  }
+  .load-button {
+    margin-left: 12px;
+  }
 

@@ -27,6 +27,8 @@ export class NewMachineComponent implements OnInit {
   }
 
   create() {
+    this.id = "1";
+    this.connect.menuBar.machineName = this.name;
     this.connect.engine.newMachine(this.name, this.id, this.uiState.userId,this.type);
     this.dialogRef.close();
   }

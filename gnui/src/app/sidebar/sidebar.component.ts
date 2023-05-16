@@ -36,6 +36,7 @@ export class SidebarComponent implements OnInit {
   fd_pegs = 12;
   fd_peglength = 1;
   fd_pegradius = 1;
+  fd_type : string;
   fd_axis: string = "Y";
   showAxis : boolean = false;
   showGrid : boolean = true;
@@ -114,10 +115,12 @@ export class SidebarComponent implements OnInit {
      
     }
   }
+  removeMotors() {
+    this.motors = [];
+  }
    addMotor(part : Motor) {
     console.log('adding motor ',part.className);
     this.motors.push(part)
-    AutomataEngine.getInstance().addMotor(part.id, part)
     this.setExecButtons(this.motors.length-1,true,false,false,false) 
     this.speed.push(1)
     this.direction.push(true)

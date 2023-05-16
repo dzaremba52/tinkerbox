@@ -58,7 +58,11 @@
                 <input [(ngModel)]="rot[1]" type="number" class="field-number" value="0">,
                 <input [(ngModel)]="rot[2]" type="number" class="field-number" value="0">
               </div>
-              <div class="field-holder field-dynamic" id="fd_width">
+              <div class="field-holder field-dynamic" id="fd_type">
+                <span class="field-name">type</span>
+                <input type="text" class="field-number" [(ngModel)]="fd_type" id="fd_type_v">
+              </div>
+             <div class="field-holder field-dynamic" id="fd_width">
                 <span class="field-name">width</span>
                 <input type="number" class="field-number" [(ngModel)]="fd_width" id="fd_width_v">
               </div>

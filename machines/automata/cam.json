@@ -1,0 +1,18 @@
+{"machineName":"cam","userId":"dzaremba","id":"0","type":"ANY",
+"connections":[{"from":"1","to":"2"}],
+"parts":[
+    {"type":"AUTO_WOOD_AXEL","name":"WoodCrank","id":1,"position":{"_isDirty":false,"_x":0,"_y":0,"_z":0},
+    "rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"WoodCrank",
+    "fields":[
+        {"name":"radius","htmlId":"fd_radius","value":"1","type":"NUMBER_FLOAT"},
+        {"name":"length","htmlId":"fd_length","value":"15","type":"NUMBER_FLOAT"},
+        {"name":"axis","htmlId":"fd_axis","value":"Y","type":"AXIS"}]},
+    {"type":"AUTO_WOOD_CAM","name":"Axel","id":2,"position":{"_isDirty":false,"_x":0,"_y":0,"_z":0},
+    "rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"WoodCam",
+    "fields":[
+        {"name":"type","htmlId":"fd_camType","value":"BUMPED","type":"CAM_TYPE"},
+        {"name":"radius","htmlId":"fd_radius","value":"16","type":"NUMBER_FLOAT"},
+        {"name":"length","htmlId":"fd_length","value":"1","type":"NUMBER_FLOAT"},
+        {"name":"axis","htmlId":"fd_axis","value":"Y","type":"AXIS"}]}
+        ],
+        "image":null}

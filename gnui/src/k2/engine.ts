@@ -438,6 +438,7 @@ class Engine {
 
   removeMachine() {
     //this.machine.dispose();
+    AutomataEngine.getInstance().removeMotors();
     while(this.scene.meshes.length) {
       const mesh = this.scene.meshes[0]
       mesh.dispose();

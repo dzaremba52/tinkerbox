@@ -18,6 +18,7 @@ export class LoadersComponent implements OnInit {
   selected = "Pipes"
   filtered: string[] = [];
   prevId: string = null;
+  retain : boolean = false;
   constructor(    private connect: ConnectorService,  
     public dialogRef: MatDialogRef<LoadersComponent>, 
     private machines: MachineService,
@@ -74,9 +75,11 @@ export class LoadersComponent implements OnInit {
   }
   loadMachine(name : string) {
     console.log("loadMachine "+this.selected+"."+name)
-
+      if (!this.retain) {
+        this.connect.engine.removeMachine();
+      }
       let machineName = this.selected + "/" + name;
-  
+      console.log("machineName",machineName)
       if (machineName != null) {
         let sub = this.machines.downloadMachine(machineName).subscribe(
           x => {
@@ -84,6 +87,7 @@ export class LoadersComponent implements OnInit {
             let machineData = x['machine'];
             let machine = Machine.createMachineFromJSON(machineData, this.connect.engine.scene);
             this.connect.engine.setMachine(machine);
+            this.connect.menuBar.machineName = machine.name;
             //this.connect.engine.loadMachineFromJSON(machine);
           },
           e => console.log('error', e),
