@@ -44,7 +44,7 @@ class PartFactory {
        return k2part;
     }
     static createPartFromObject(part : Object, scene  : BABYLON.Scene) : K2.Part {
-        console.log('Machine.createPartFromObject ',part)
+       // console.log('Machine.createPartFromObject ',part)
         let k2part : K2.Part = null;
 
         //const position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);
@@ -62,7 +62,7 @@ class PartFactory {
 
         let args = PartFactory.getArgs(part)
         args.push(scene);
-        console.log('args length ',args.length)
+       // console.log('args length ',args.length)
         var newInstance: any = null;
         if (args.length == 5) {
                     newInstance = new (<any>K2)[part['className']](args[0],args[1],args[2],args[3],args[4]);

@@ -43,6 +43,15 @@ class Machine {
       }
     }
 
+    getMotors() : Part[] {
+      let motors : Part[] = [];
+      for (var p of this.store) {
+        if (p instanceof Motor) {
+          motors.push(p);
+        }
+      }
+      return motors;
+    }
 
     deletePart(id : string) {
       this.store.forEach((p,index)=>{
@@ -148,11 +157,11 @@ class Machine {
         let machine = new Machine(mname, uid, userId, mtype);
 
         if (parts != null) {
-          console.log("num parts", parts.length);
+          //console.log("num parts", parts.length);
           parts.forEach((p) => {
     
             if (!p.hasOwnProperty('REM')) {
-              console.log("Load:",p)
+              //console.log("Load:",p)
               let part = PartFactory.createPartFromObject(p, scene);
               if (part != null) {
                 machine.addPart(part);
@@ -161,7 +170,7 @@ class Machine {
                   machine.motors.push(part)
                 }
                 let p = machine.getPart("2")
-                console.log("getart 2",p)
+                //console.log("getart 2",p)
               }
             }
           })
@@ -194,8 +203,8 @@ class Machine {
             //console.log("connect.from",connect,connect['from'])
             let from : AutoPart = <AutoPart>machine.getPart(connect['from']);
             let to: AutoPart =  <AutoPart>machine.getPart(connect['to']);
-            console.log("from",from);
-            console.log("to",to);
+            //console.log("from",from);
+            //console.log("to",to);
             let conn : Connection = new Connection(to,0);
             from.connections.push(conn);
             

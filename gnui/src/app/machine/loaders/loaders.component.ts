@@ -88,6 +88,7 @@ export class LoadersComponent implements OnInit {
             let machine = Machine.createMachineFromJSON(machineData, this.connect.engine.scene);
             this.connect.engine.setMachine(machine);
             this.connect.menuBar.machineName = machine.name;
+            this.connect.sidebar.newMachineLoaded(machine)
             //this.connect.engine.loadMachineFromJSON(machine);
           },
           e => console.log('error', e),
