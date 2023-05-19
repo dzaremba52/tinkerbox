@@ -17,6 +17,9 @@ class AutomataEngine {
         this.motors = new Map<string, Motor>();
     }
 
+    removeMotors() {
+        this.motors.clear();
+    }
     addMotor(id : string, m : Motor) {
         this.motors.set(id, m);
     }

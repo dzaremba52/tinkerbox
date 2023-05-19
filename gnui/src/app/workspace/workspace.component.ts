@@ -39,7 +39,7 @@ export class WorkspaceComponent implements OnInit {
 
     this.k2scene = this.k2engine.getScene();
     this.connector.engine = this.k2engine;
-
+    this.connector.menuBar.engine = this.k2engine;
    // let el:CopperElbow  = new CopperElbow("e1",5,1,this.k2engine.getScene());
  
   }
@@ -103,6 +103,8 @@ export class WorkspaceComponent implements OnInit {
  
           let machine = Machine.createMachineFromJSON(x, this.k2engine.scene)
           this.k2engine.setMachine(machine);
+          this.connector.menuBar.machineName = machine.name;
+          console.log(this.connector.menuBar.machineName)
           console.log("mtors length",machine.motors.length)
           let motors: Motor[] = machine.motors;
           for (let motor  of motors) {
@@ -127,6 +129,8 @@ export class WorkspaceComponent implements OnInit {
         let machineData = x['machine'];
         let machine = Machine.createMachineFromJSON(machineData, this.k2engine.scene);
         this.k2engine.setMachine(machine);
+        console.log("menuBar",this.connector.menuBar)
+        this.connector.menuBar.machineName = machine.name;
         let motors: Motor[] = machine.motors;
         for (let motor  of motors) {
           console.log("motor found in competeUserSettings")

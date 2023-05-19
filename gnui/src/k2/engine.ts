@@ -428,16 +428,18 @@ class Engine {
   getScene() : BABYLON.Scene{
     return this.scene;
   }
-  newMachine(name: string, uid: string, userId: string, type: string) {
+  newMachine(name: string, uid: string, userId: string, type: string) : Machine {
     console.log("new machine");
     this.removeMachine();
    // this.scene.dispose();
     //this.machine.dispose();
     this.machine = new Machine(name, uid, userId, type);
+    return this.machine;
   }
 
   removeMachine() {
     //this.machine.dispose();
+    AutomataEngine.getInstance().removeMotors();
     while(this.scene.meshes.length) {
       const mesh = this.scene.meshes[0]
       mesh.dispose();

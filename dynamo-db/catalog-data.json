@@ -63,6 +63,37 @@
    ] ,
    "smallImage" : "woodcrank.png"
 },
+{
+  "id" : "1005",
+  "name" : "Cam",
+  "group" : "WOODAUTOMATA",
+  "className" : "WoodCam",
+  "type" : "AUTO_WOOD_CAM",
+  "description" : "Wooden Cam",
+  "fields" : [
+    {"name":"type","type":"CAM_TYPE","value":"BUMPED","htmlId":"fd_type"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"16","htmlId":"fd_radius"},
+    {"name":"length","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_length"},
+    {"name":"axis","type":"AXIS","value":"Y","htmlId":"fd_axis"}   
+  ] ,
+   "smallImage" : "woodcam.png"
+},
+{
+  "id" : "1006",
+  "name" : "Follower",
+  "group" : "WOODAUTOMATA",
+  "className" : "WoodFollower",
+  "type" : "AUTO_WOOD_FOLOWER",
+  "description" : "Wooden Follower",
+  "fields" : [
+    {"name":"type","type":"FOLLOWER_TYPE","value":"ROLLER","htmlId":"fd_type"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"2","htmlId":"fd_radius"},
+    {"name":"length","type":"NUMBER_FLOAT","value":"6","htmlId":"fd_length"},
+    {"name":"width","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_width"},
+    {"name":"axis","type":"AXIS","value":"Y","htmlId":"fd_axis"}   
+  ] ,
+   "smallImage" : "woodfollower.png"
+},
   {
         "id" : "01",
         "name" : "Beam",

@@ -15,6 +15,9 @@ class AutoPart extends Part {
         super(id, n, type);
     }
   
+    addConnection(c : Connection) {
+        this.connections.push(c);
+    }
     start() {
 
     }

@@ -52,18 +52,26 @@ class WoodCrank extends Motor {
 
     step() {
         let delta = this.speed;
+        
         let rot : BABYLON.Vector3 = this.rotation.clone();
         if (this.axis == "X"){
-            rot.x =  UT.ToRad(this.rangle)+0.18;
+            rot.x =  UT.ToRad(this.rangle);
         } else if (this.axis == "Y") {
             rot.y = UT.ToRad(this.rangle);
         } else if (this.axis == "Z") {
-            rot.z = UT.ToRad(this.rangle)+0.18;
+            rot.z = UT.ToRad(this.rangle);
         }
-  
-        //console.log(this.axis,rot)
+       
+
        // console.log(this.axis,rot)
-        this.setRotation(rot);     
+       // console.log(this.axis,rot)
+      // this.setRotation(rot); 
+       if (this.clockwise)
+        this.mesh.addRotation(0,UT.ToRad(delta),0)
+       else
+        this.mesh.addRotation(0,UT.ToRad(-delta),0)
+        //this.mesh.rotate(BABYLON.Axis.X, 1.57, BABYLON.Space.LOCAL);
+        //this.mesh.rotate(BABYLON.Axis.Z, UT.ToRad(this.rangle), BABYLON.Space.LOCAL);    
         //this.mesh.rotation = new BABYLON.Vector3(0,UT.ToRad(this.angle),0);
         if (this.clockwise) {
             this.rangle += delta;

@@ -5,8 +5,6 @@ import { CatalogService } from '../catalog/catalog.service'
 import {PartFactory} from '../../k2/part/part.factory'
 import {Part} from '../../k2/part/part'
 import {UT, Axis} from '../../k2/utils'
-import { FieldType } from 'src/k2/part/partdef';
-import {FormsModule} from '@angular/forms'
 import * as BABYLON from 'babylonjs';
 import { Motor } from 'src/k2/automata/engine/motor';
 import { AutomataEngine, AutomataState} from 'src/k2/automata/engine/automataengine';
@@ -36,6 +34,7 @@ export class SidebarComponent implements OnInit {
   fd_pegs = 12;
   fd_peglength = 1;
   fd_pegradius = 1;
+  fd_type : string;
   fd_axis: string = "Y";
   showAxis : boolean = false;
   showGrid : boolean = true;
@@ -114,10 +113,21 @@ export class SidebarComponent implements OnInit {
      
     }
   }
+  removeMotors() {
+    this.motors = [];
+  }
+
+  newMachineLoaded(machine : Machine) {
+    console.log("New machine added",machine.name)
+    this.removeMotors();
+    let motors : Part[] = machine.getMotors();
+    for (var m of motors) {
+      this.addMotor(m as Motor)
+    }
+  }
    addMotor(part : Motor) {
     console.log('adding motor ',part.className);
     this.motors.push(part)
-    AutomataEngine.getInstance().addMotor(part.id, part)
     this.setExecButtons(this.motors.length-1,true,false,false,false) 
     this.speed.push(1)
     this.direction.push(true)

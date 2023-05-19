@@ -11,7 +11,8 @@ export class FileUploadComponent implements OnInit {
 
   fileName: string = null
   fileToUpload: File | null = null;
-  fileText
+  fileText ;
+  retain : boolean = false;
   constructor( private connect : ConnectorService,
     public dialogRef: MatDialogRef<FileUploadComponent>) { }
 
@@ -43,8 +44,14 @@ export class FileUploadComponent implements OnInit {
 
   onImport() {
     let json = JSON.parse(this.fileText);
+    if (!this.retain) {
+      this.connect.engine.removeMachine();
+    }
     let machine = Machine.createMachineFromJSON(json, this.connect.engine.scene)
-    this.connect.engine.setMachine(machine)
+    this.connect.engine.setMachine(machine);
+    this.connect.menuBar.machineName = machine.name;
+    this.connect.sidebar.newMachineLoaded(machine)
+
     //this.connect.engine.loadMachineFromJSON(json);  
     this.dialogRef.close(); 
   }

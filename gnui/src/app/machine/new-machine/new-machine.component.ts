@@ -4,6 +4,7 @@ import { MatDialogRef } from '@angular/material/dialog';
 import {MachineService} from '../machine.service';
 import {MachineName} from '../../domain/MachineName'
 import { UiStateService } from 'src/app/ui-state.service';
+import {Machine} from '../../../k2/machine/machine'
 @Component({
   selector: 'app-new-machine',
   templateUrl: './new-machine.component.html',
@@ -27,7 +28,10 @@ export class NewMachineComponent implements OnInit {
   }
 
   create() {
-    this.connect.engine.newMachine(this.name, this.id, this.uiState.userId,this.type);
+    this.id = "1";
+    this.connect.menuBar.machineName = this.name;
+    let machine : Machine = this.connect.engine.newMachine(this.name, this.id, this.uiState.userId,this.type);
+    this.connect.sidebar.newMachineLoaded(machine)
     this.dialogRef.close();
   }
 

@@ -21,7 +21,8 @@ export * from './automata/wood/peggedgearh'
 export * from './automata/wood/peggedgearv'
 export * from './automata/wood/woodaxel'
 export * from './automata/wood/woodcrank'
-
+export * from './automata/wood/woodcam'
+export * from './automata/wood/woodfollower'
 
 export * from './gap/beam';
 export * from './gap/column';

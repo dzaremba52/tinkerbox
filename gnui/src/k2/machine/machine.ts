@@ -13,12 +13,11 @@ import { AnimationEngine } from '../animation/engine';
 import {Motor} from "../automata/engine/motor"
 import {AutoPart} from "../automata/engine/autopart"
 import {Connection} from "../automata/engine/connection"
-
+import {AutomataEngine} from "../automata/engine/automataengine"
 class Machine {
 
     name: string;
     userId: string;
-    parts: Map<string, Part> = new Map<string, Part>();
     store: Part[] = [];
     uids : Map<string, string> = new Map<string, string>();
     graph: Graph = null;
@@ -36,28 +35,28 @@ class Machine {
     }
 
  
-    addPart2(part: Part) {
-        console.log("addPart","["+part.id+"]", part.name);
-        this.parts.set(part.id, part);
-
-        let p = this.parts.get(part.id);
-        console.log("setget",p)
-        //this.updateUids(part);
-        //this.graph.appendNode(new Node(part), 0);
-    }
 
     addPart(part: Part) {
       this.store.push(part);
+      if (part instanceof Motor) {
+      AutomataEngine.getInstance().addMotor(part.id, part)
+      }
     }
 
+    getMotors() : Part[] {
+      let motors : Part[] = [];
+      for (var p of this.store) {
+        if (p instanceof Motor) {
+          motors.push(p);
+        }
+      }
+      return motors;
+    }
 
     deletePart(id : string) {
-        let p : Part = this.getPart(id);
-        if (p != null) {
-            console.log("deleting ",id);
-            p.mesh.dispose();
-            this.parts.delete(id);
-        }
+      this.store.forEach((p,index)=>{
+        if(p.id == id) this.store.splice(index,1);
+     });
     }
     getPart(id: string) : Part {
       for (var p of this.store) {
@@ -67,26 +66,16 @@ class Machine {
       }
       return null;
     }
-    getPart2(id: string): Part {
-        console.log("getPart",id)
-        for (var p1  of this.parts) {
-          
-          console.log(p1)
-        }
-        let p = this.parts.get(id);
-        console.log(p)
-        return p;
-    }
-
+ 
     getParts() {
-        return this.parts;
+        return this.store;
     }
 
     dispose() {
-        this.parts.forEach((p) => { p.dispose() });        
+        this.store.forEach((p) => { p.dispose() });        
     }
     isEmpty() : boolean {
-        return this.parts.size == 0;
+        return this.store.length == 0;
     }
 
     save(service : MachineService) {
@@ -100,7 +89,7 @@ class Machine {
 
 
       getNextId() : string {
-          let i : number = this.parts.size;
+          let i : number = this.store.length;
           return (i+1).toString();
 
       }
@@ -150,6 +139,10 @@ class Machine {
         return machine;
     }
 
+
+    addPartsToMachine(parts: Object, scene : BABYLON.Scene) {
+
+    }
     static createMachineFromJSON(data : Object, scene : BABYLON.Scene) : Machine {
 
         let parts = data['parts'];
@@ -162,13 +155,13 @@ class Machine {
         //this.machine.dispose();
         console.log(mname,mtype,userId,uid)
         let machine = new Machine(mname, uid, userId, mtype);
-    
+
         if (parts != null) {
-          console.log("num parts", parts.length);
+          //console.log("num parts", parts.length);
           parts.forEach((p) => {
     
             if (!p.hasOwnProperty('REM')) {
-              console.log("Load:",p)
+              //console.log("Load:",p)
               let part = PartFactory.createPartFromObject(p, scene);
               if (part != null) {
                 machine.addPart(part);
@@ -177,7 +170,7 @@ class Machine {
                   machine.motors.push(part)
                 }
                 let p = machine.getPart("2")
-                console.log("getart 2",p)
+                //console.log("getart 2",p)
               }
             }
           })
@@ -210,8 +203,8 @@ class Machine {
             //console.log("connect.from",connect,connect['from'])
             let from : AutoPart = <AutoPart>machine.getPart(connect['from']);
             let to: AutoPart =  <AutoPart>machine.getPart(connect['to']);
-            console.log("from",from);
-            console.log("to",to);
+            //console.log("from",from);
+            //console.log("to",to);
             let conn : Connection = new Connection(to,0);
             from.connections.push(conn);
             
