@@ -83,3 +83,33 @@ localhost:3000/api/users
 localhost:3000/api/machines
 
 
+#### Windows
+Currently all under tk-code/BRANCH_NAME
+
+
+From a git bash window
+cd ~\dynammodb
+
+java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -sharedDb -dbPath ./tkdb
+
+To confirm
+aws dynamodb list-tables --endpoint-url http://localhost:8000
+
+
+##### 2. Start the part service
+To start the part service separately
+```
+cd ~.tinkerbox/part-service
+npm start
+```
+##### 3. Start the UI as above
+May need npm install first
+
+
+## Query the dynamo db
+The server is listening on port 3000. All api calls start with /api
+
+localhost:3000/api/users
+
+localhost:3000/api/machines
+
