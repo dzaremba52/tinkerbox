@@ -136,9 +136,10 @@
   "id" : "105",
   "name" : "Rod",
   "group" : "METAL",
-  "className" : "MetalRod",
+
   "type" : "METAL_ROD",
   "description" : "A Metal Rod",
+  "className" : "MetalRod",
   "fields" : [
     {"name":"length","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_length"},
     {"name":"radius","type":"NUMBER_FLOAT","value":"0.1875","htmlId":"fd_radius"}
@@ -152,7 +153,12 @@
   "name" : "Rod 3/16",
   "group" : "METAL",
   "type" : "METAL_ROD",
+  "className" : "MetalRod",
   "description" : "A wall panel",
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"0.1875","htmlId":"fd_radius"}
+  ],
   "dimension" : [6, 0.0625,0],
 "smallImage" : "rod-3-16.png"
 }
@@ -161,8 +167,13 @@
   "name" : "Rod 1/8",
   "group" : "METAL",
   "type" : "METAL_ROD",
+  "className" : "MetalRod",
   "description" : "A wall panel",
   "dimension" : [6, 0.125,0],
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"0.1875","htmlId":"fd_radius"}
+  ],
 "smallImage" : "rod-1-8.png"
 },
 { 
@@ -201,16 +212,28 @@
   "name" : "Channel Iron",
   "group" : "METAL",
   "type" : "METAL_CHANNEL_IRON",
-  "description" : "CHannel Iron",
+  "className" : "ChannelIron",
+  "description" : "Channel Iron",
   "dimension": [1.5, 0.125, 36],
+  "fields" : [
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"},
+    {"name":"thickness","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_height"},
+    {"name":"length", "type": "NUMBER_FLOAT","value":"36","htmlId":"fd_length"}
+  ],
   "smallImage" : "flat-iron.png"
 },{ 
   "id" : "111",
   "name" : "Flat Iron Cut",
   "group" : "METAL",
   "type" : "METAL_FLAT_IRON_CUT",
+  "className" : "CutIron",
   "description" : "Flat Iron Cut",
   "dimension": [1.5, 0.125, 36],
+  "fields" : [
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"},
+    {"name":"thickness","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_height"},
+    {"name":"length", "type": "NUMBER_FLOAT","value":"36","htmlId":"fd_length"}
+  ],
   "smallImage" : "flat-iron.png"
 },
 { 
@@ -277,8 +300,16 @@
   "name" : "Sprocket 1/2 40",
   "group" : "GEARS",
   "type" : "SPROCKET",
+  "className" : "Sprocket",
   "description" : "Sprocket",
   "dimension": [45, 7.45, 0.05],
+  "fields" : [
+    {"name":"sprokets","type":"NUMBER_FLOAT","value":"24","htmlId":"fd_sprokets"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"8","htmlId":"fd_radius"},
+    {"name":"width","type":"NUMBER_FLOAT","value":"0.5","htmlId":"fd_width"}
+
+  ],
+  
   "smallImage" : "sprocket.png"
 },
 { 
@@ -286,17 +317,30 @@
   "name" : "Shaft 3/4 3",
   "group" : "GEARS",
   "type" : "SHAFT",
+  "className" : "Shaft",
   "description" : "Steel shaft",
   "dimension": [3, 0.75, 0],
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"10","htmlId":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_radius"}
+
+  ],
   "smallImage" : "shaft-3-4.png"
 },
 { 
   "id" : "403",
   "name" : "Ball Bearing",
   "group" : "GEARS",
+  "className" : "Ballbearing",
   "type" : "BALLBEARING",
   "description" : "Ballbearing",
   "dimension": [1.5, 0.75, 0.75],
+  "fields" : [
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_radius"},
+    {"name":"radius2","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_radius2"},
+    {"name":"width","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_width"}
+
+  ],
   "smallImage" : "ballb-2.png"
 },
 { 
@@ -474,6 +518,14 @@
   "group" : "RBS",
   "type" : "RBS_STRAIGHT",
   "description" : "Straight",
+  "className" : "RBSStraight",
+  "fields" : [
+    {"name":"length","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_length"},
+    {"name":"radius","type":"NUMBER_FLOAT","value":"0.1875","htmlId":"fd_radius"},
+    
+    {"name":"width","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_width"}
+
+  ],
   "dimension" : [12, 0.125, 1.25],
 "smallImage" : "rbs_straight.png"
 }

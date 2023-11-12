@@ -35,6 +35,7 @@ class Ballbearing extends Part {
 
      // Create the outer shape and base CSG
      let base = BABYLON.MeshBuilder.CreateCylinder(id, { height: w, diameter: r1, tessellation: 48});
+    
      let finalCSG = BABYLON.CSG.FromMesh(base);
  
      // Create the center hole shape
@@ -44,7 +45,11 @@ class Ballbearing extends Part {
      // Make center hole
     finalCSG = finalCSG.subtract(subCSG);
     this.mesh = finalCSG.toMesh('cc', material, scene, true);
+    
+    this.mesh.material = material;
+    scene.addMesh(this.mesh)
 
+    return
      // Create the inner black disk
     let mesh2 = BABYLON.MeshBuilder.CreateCylinder(n, { height: w+0.05, diameter: r3, tessellation: 48});
     let final2CSG = BABYLON.CSG.FromMesh(mesh2);
