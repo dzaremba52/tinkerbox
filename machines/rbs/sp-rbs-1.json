@@ -1,0 +1,7 @@
+{"userId":"daz","id":"1","type":"RBS",
+    "parts":[
+        {"type":"METAL_FLAT_IRON","name":"Flat Iron","id":1,"position":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"FlatIron","fields":[
+            {"name":"width","htmlId":"fd_width","value":"1.5","type":"NUMBER_FLOAT"},{"name":"thickness","htmlId":"fd_height","value":"0.125","type":"NUMBER_FLOAT"},{"name":"length","htmlId":"fd_length","value":"36","type":"NUMBER_FLOAT"}]}
+    ],
+    "image":null
+}

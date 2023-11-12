@@ -8,6 +8,7 @@ import * as BABYLON from 'babylonjs';
 class Sprocket extends Part {
 constructor(id: string, n: string, c: number, r: number, w: number, scene: BABYLON.Scene) {
     super(id,n, PartType.SPROCKET);
+    console.log("Sproket",id,n,c,r,w,scene)
   
     this.dimension[0] = c;
     this.dimension[1] = r;

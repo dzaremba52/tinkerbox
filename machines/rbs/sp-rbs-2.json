@@ -1,0 +1,12 @@
+{"userId":"daz","id":"1","type":"RBS",
+    "parts":[
+        {"type":"METAL_ANGLE_IRON","name":"Angle Iron","id":1,"position":{"_x":-2.25,"_y":24,"_z":-0.75},"rotation":{"_x":1.57,"_y":0,"_z":0},"className":"AngleIron",
+            "fields":[{"name":"width","htmlId":"fd_width","value":"1.5","type":"NUMBER_FLOAT"},{"name":"thickness","htmlId":"fd_height","value":"0.125","type":"NUMBER_FLOAT"},{"name":"length","htmlId":"fd_length","value":48,"type":"NUMBER_FLOAT"}]},
+        {"type":"METAL_ANGLE_IRON","name":"Angle Iron","id":2,"position":{"_x":2.25,"_y":24,"_z":0},"rotation":{"_x":1.57,"_y":-1.57,"_z":0},"className":"AngleIron",
+            "fields":[{"name":"width","htmlId":"fd_width","value":"1.5","type":"NUMBER_FLOAT"},{"name":"thickness","htmlId":"fd_height","value":"0.125","type":"NUMBER_FLOAT"},{"name":"length","htmlId":"fd_length","value":48,"type":"NUMBER_FLOAT"}]},
+        {"type":"METAL_FLAT_IRON","name":"Flat Iron","id":1,"position":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"rotation":{"_isDirty":false,"_x":0,"_y":1.57,"_z":0},"className":"FlatIron","fields":[{"name":"width","htmlId":"fd_width","value":"1.5","type":"NUMBER_FLOAT"},{"name":"thickness","htmlId":"fd_height","value":"0.125","type":"NUMBER_FLOAT"},{"name":"length","htmlId":"fd_length","value":"36","type":"NUMBER_FLOAT"}]},
+        {"type":"zSPROCKET","name":"Sprocket 1/2 40","id":1,"position":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"zSprocket",
+            "fields":[{"name":"sprokets","htmlId":"fd_sprokets","value":"24","type":"NUMBER_FLOAT"},{"name":"radius","htmlId":"fd_radius","value":"8","type":"NUMBER_FLOAT"},{"name":"width","htmlId":"fd_width","value":"0.5","type":"NUMBER_FLOAT"}]}
+    ],
+    "image":null
+}

@@ -431,6 +431,7 @@ class Engine {
   newMachine(name: string, uid: string, userId: string, type: string) : Machine {
     console.log("new machine");
     this.removeMachine();
+    console.log("machine removed")
    // this.scene.dispose();
     //this.machine.dispose();
     this.machine = new Machine(name, uid, userId, type);
@@ -439,11 +440,19 @@ class Engine {
 
   removeMachine() {
     //this.machine.dispose();
+    console.log("removeMachine")
     AutomataEngine.getInstance().removeMotors();
-    while(this.scene.meshes.length) {
+ //   while(this.scene.meshes.length) {
       const mesh = this.scene.meshes[0]
+      console.log("remove mesh "+mesh.id)
       mesh.dispose();
-      }
+//      }
+
+   for(var i=0;i<this.scene.meshes.length;i++){
+        
+   //   this.scene.meshes[i].dispose();
+    //  this.scene.meshes[i] = null;
+    }
    // for (let i = 0; i < this.scene.meshes.length; i++) {
     //  this.scene.meshes[i].dispose();
    // }

@@ -30,10 +30,12 @@ export class SidebarComponent implements OnInit {
   fd_color = "red"
   fd_length = 12;
   fd_radius =1.25
+  fd_radius2 = 0.5;
   fd_height = 1
   fd_pegs = 12;
   fd_peglength = 1;
   fd_pegradius = 1;
+  fd_sprokets = 8;
   fd_type : string;
   fd_axis: string = "Y";
   showAxis : boolean = false;

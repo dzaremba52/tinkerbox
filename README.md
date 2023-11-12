@@ -105,6 +105,10 @@ npm start
 ##### 3. Start the UI as above
 May need npm install first
 
+cd ~.tinkerbox/gnui
+
+npm start
+
 
 ## Query the dynamo db
 The server is listening on port 3000. All api calls start with /api
