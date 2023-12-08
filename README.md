@@ -103,7 +103,8 @@ cd ~.tinkerbox/part-service
 npm start
 ```
 ##### 3. Start the UI as above
-May need npm install first
+May need npm install first 
+npm install --save-dev @angular-devkit/build-angular
 
 cd ~.tinkerbox/gnui
 
