@@ -350,6 +350,13 @@
   "type" : "2BYX",
   "description" : "2 by X lumber",
   "dimension": [1.75, 3.75, 96],
+  "className" : "TwoByX",
+  "fields" : [
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"},
+    {"name":"radius2","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_height"},
+    {"name":"width","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_length"}
+
+  ],
   "smallImage" : "2byx.png"
 },
 { 
