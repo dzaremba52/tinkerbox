@@ -18,7 +18,7 @@ import {Machine} from "../../k2/machine/machine"
 })
 export class SidebarComponent implements OnInit {
   opened = true;
-  selected ="PIPE"
+  selected ="RBS"
   parts : CatalogItem [] =null;
   filtered : CatalogItem[] = [];
   openFields : string[] = [];
@@ -32,12 +32,18 @@ export class SidebarComponent implements OnInit {
   fd_radius =1.25
   fd_radius2 = 0.5;
   fd_height = 1
+  fd_degrees = 90;
+  fd_diameter = 1.5;
   fd_pegs = 12;
   fd_peglength = 1;
   fd_pegradius = 1;
   fd_sprokets = 8;
+  fd_dy = 1;
+  fd_dr = 1;
+  fd_bumps = 5;
   fd_type : string;
   fd_axis: string = "Y";
+  fd_image : string = "red"
   showAxis : boolean = false;
   showGrid : boolean = true;
   grid_dimension : number = 60;

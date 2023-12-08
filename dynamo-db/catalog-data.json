@@ -350,6 +350,13 @@
   "type" : "2BYX",
   "description" : "2 by X lumber",
   "dimension": [1.75, 3.75, 96],
+  "className" : "TwoByX",
+  "fields" : [
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"},
+    {"name":"radius2","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_height"},
+    {"name":"width","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_length"}
+
+  ],
   "smallImage" : "2byx.png"
 },
 { 
@@ -521,13 +528,12 @@
   "className" : "RBSStraight",
   "fields" : [
     {"name":"length","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_length"},
-    {"name":"radius","type":"NUMBER_FLOAT","value":"0.1875","htmlId":"fd_radius"},
-    
-    {"name":"width","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_width"}
+    {"name":"radius","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_radius"},  
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
 
   ],
   "dimension" : [12, 0.125, 1.25],
-"smallImage" : "rbs_straight.png"
+"smallImage" : "rbs-straight.png"
 }
 ,{ 
   "id" : "702",
@@ -535,8 +541,17 @@
   "group" : "RBS",
   "type" : "RBS_CURVE",
   "description" : "Curve",
+  "className" : "RBSCurve",
+  "fields" : [
+    {"name":"radius","type":"NUMBER_FLOAT","value":"16","htmlId":"fd_radius"},
+    {"name":"degrees","type":"NUMBER_FLOAT","value":"90","htmlId":"fd_degrees"},
+    {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},  
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
+
+  ],
+
   "dimension" : [12, 360,0.125,1.25],
-"smallImage" : "rbs_curve.png"
+"smallImage" : "rbs-curve.png"
 }
 ,{ 
   "id" : "703",
@@ -545,6 +560,13 @@
   "type" : "RBS_BALL",
   "description" : "Ball",
   "dimension" : [1],
+  "className" : "RBSBall",
+  "fields" : [
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+    {"name":"image","type":"STRING","value":"red.jpg","htmlId":"fd_image"}
+ 
+
+  ],
 "smallImage" : "rbs_ball.png"
 }
 ,{
@@ -553,6 +575,14 @@
   "group" : "RBS",
   "type" : "RBS_BUMPS",
   "description" : "Bumps",
+  "className" : "RBSBumps",
+  "fields" : [
+    {"name":"bumps","type":"NUMBER_FLOAT","value":"4","htmlId":"fd_bumps"},
+    {"name":"length","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_length"},
+    {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},
+    {"name":"height","type":"NUMBER_FLOAT","value":"2","htmlId":"fd_height"} , 
+     {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
+  ],
   "dimension" : [4, 12, 0.125,1,1.25],
 "smallImage" : "rbs_bumps.png"
 
@@ -563,6 +593,20 @@
   "group" : "RBS",
   "type" : "RBS_SPIRAL",
   "description" : "Spiral",
+  "className" : "RBSSpiral",
+  "fields" : [
+    {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+    {"name":"degrees","type":"NUMBER_FLOAT","value":"90","htmlId":"fd_degrees"},
+    {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},
+    {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"},
+
+    {"name":"dy","type":"NUMBER_FLOAT","value":"4","htmlId":"fd_dy"},
+    {"name":"dr","type":"NUMBER_FLOAT","value":"19","htmlId":"fd_dr"}
+
+   
+
+  ],
+
   "dimension" : [12, 360,0.125,1.25],
 "smallImage" : "rbs_spiral.png"
 

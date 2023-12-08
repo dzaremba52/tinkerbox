@@ -19,6 +19,7 @@ class RBSCurve extends Part {
         this.mesh.rotation.x = UT.ToRad(180)
 
         let w2 = width/2;
+        console.log(radius+w2,radius-w2,w2)
         let rod = RU.create_curved_rod(Axis.Y, radius+w2, diameter, degrees,   scene);
         //rod.rotation = new BABYLON.Vector3(0,0,1.5707);
         //rod.position.z = width/2;
@@ -33,7 +34,7 @@ class RBSCurve extends Part {
         let xdelta = 10;
         while (angle <= (degrees)) {
             let spacer = RU.create_curved_rod(Axis.Z, 1.25/2, diameter, 180, scene)
-            let ry = angle <= 90 ? angle  : -1*(90 - angle);
+            let ry = angle <= 90 ? angle  : -1*(180 - angle);
             spacer.rotation.y = UT.ToRad(ry)        
             spacer.position.x = Math.sin(UT.ToRad(angle))*radius;  
             spacer.position.z= Math.cos(UT.ToRad(angle))*radius; 
