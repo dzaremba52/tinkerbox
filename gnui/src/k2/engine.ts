@@ -165,10 +165,15 @@ class Engine {
     scene.clearColor = new BABYLON.Color4(1, 1, 1);
     //this.k2camera = new Camera(this, this.scene);
     this.k2camera = this.createCamera(scene);
-    // Add lights to the scene
-    const light1 = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(1, 1, 0), scene);
-    const light2 = new BABYLON.PointLight('light2', new BABYLON.Vector3(0, 1, -1), scene);
-
+    // Add lights to the scene 
+   // const light4 = new BABYLON.DirectionalLight("DirectionalLight", new BABYLON.Vector3(0, 10, 0), scene);
+    const light1 = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(-1, 1, 0), scene);
+    //const light1a = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(0, -12, 0), scene); 
+   // const light2 = new BABYLON.PointLight('light2', new BABYLON.Vector3(0, 10, 0), scene);
+   // const light3 = new BABYLON.PointLight('light3', new BABYLON.Vector3(0, -10, 0), scene);
+    
+   // const light4 = new BABYLON.DirectionalLight("DirectionalLight", new BABYLON.Vector3(0, -1, 0), scene);
+    
     scene.onPointerObservable.add((pointerInfo) => {
       //console.log(pointerInfo.pickInfo)
       switch (pointerInfo.type) {

@@ -75,15 +75,9 @@ npm-start
 ##### 3. Start the UI as above
 
 
-## Query the dynamo db
-The server is listening on port 3000. All api calls start with /api
-
-localhost:3000/api/users
-
-localhost:3000/api/machines
 
 
-#### Windows
+## Windows Startup
 Currently all under tk-code/BRANCH_NAME
 
 

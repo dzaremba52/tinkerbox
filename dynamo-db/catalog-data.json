@@ -106,7 +106,7 @@
           {"name":"width","type":"NUMBER_FLOAT","value":"7","htmlId":"fd_width"},
           {"name":"color","type":"COLOR","value":"#FF0000","htmlId":"fd_color"}
         ] ,
-  	     "smallImage" : "beam-large.png"
+  	     "smallImage" : "girder-small.png"
     },
     { 
         "id" : "02",
@@ -120,7 +120,7 @@
           {"name":"height","type":"NUMBER_FLOAT","value":"2.7","htmlId":"fd_height"},
           {"name":"color","type":"COLOR","value":"#0000FF","htmlId":"fd_color"}
         ],
-	      "smallImage" : "girder-small.png"
+	      "smallImage" : "beam-large.png"
       },
 
  { 
@@ -130,6 +130,16 @@
   "type" : "BASE",
   "description" : "A base plate",
   "dimension" : [12, 12,0.125],
+  "className" : "Base",
+  "fields" : [
+
+    {"name":"width","type":"NUMBER_FLOAT","value":"25","htmlId":"fd_width"},
+    {"name":"length","type":"NUMBER_FLOAT","value":"25","htmlId":"fd_length"},
+    {"name":"height","type":"NUMBER_FLOAT","value":"2.7","htmlId":"fd_height"},
+ 
+    {"name":"color","type":"COLOR","value":"#178217","htmlId":"fd_color"}
+  ],
+
 "smallImage" : "base-small.png"
 },
  { 
@@ -352,9 +362,9 @@
   "dimension": [1.75, 3.75, 96],
   "className" : "TwoByX",
   "fields" : [
-    {"name":"radius","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"},
-    {"name":"radius2","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_height"},
-    {"name":"width","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_length"}
+    {"name":"width","type":"NUMBER_FLOAT","value":"3.75","htmlId":"fd_width"},
+    {"name":"height","type":"NUMBER_FLOAT","value":"1.75","htmlId":"fd_height"},
+    {"name":"length","type":"NUMBER_FLOAT","value":"96","htmlId":"fd_length"}
 
   ],
   "smallImage" : "2byx.png"
@@ -366,6 +376,14 @@
   "type" : "PLYWOOD",
   "description" : "plywwod lumber",
   "dimension": [48, 96, 0.75],
+  "className" : "Plywood",
+  "fields" : [
+    {"name":"width","type":"NUMBER_FLOAT","value":"48","htmlId":"fd_width"},
+    {"name":"height","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_height"},
+    {"name":"length","type":"NUMBER_FLOAT","value":"96","htmlId":"fd_length"}
+
+  ],
+
   "smallImage" : "plywood.png"
 },
 { 
@@ -375,6 +393,14 @@
   "type" : "QUARTERBYX",
   "description" : "3/4 lumber",
   "dimension": [0.75, 2, 36],
+  "className" : "QuarterByX",
+  "fields" : [
+    {"name":"width","type":"NUMBER_FLOAT","value":"4","htmlId":"fd_width"},
+    {"name":"height","type":"NUMBER_FLOAT","value":"0.75","htmlId":"fd_height"},
+    {"name":"length","type":"NUMBER_FLOAT","value":"96","htmlId":"fd_length"}
+
+  ],
+
   "smallImage" : "34byx.png"
 },
 { 

@@ -6,7 +6,8 @@ import * as BABYLON from 'babylonjs';
  * 10/20/20
  */
 class Plywood extends Part {
-  mesh2: BABYLON.Mesh;
+
+
   constructor(id: string, n: string, w: number, h: number, d: number, scene: BABYLON.Scene) {
     super(id, n, PartType.PLYWOOD);
    // color.toArray
@@ -16,7 +17,7 @@ class Plywood extends Part {
     this.dimension[0] = w;
     this.dimension[1] = h;
     this.dimension[2] = d;       
-    this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: d});
+    let box = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: d});
   
     this.color = color;
     const material = new BABYLON.StandardMaterial('Text', scene);
@@ -24,7 +25,13 @@ class Plywood extends Part {
     material.specularColor = color;
     material.ambientColor = color;
     material.diffuseColor = color;
-    this.mesh.material = material;
+  
+
+
+    let finalCSG = BABYLON.CSG.FromMesh(box);
+    this.mesh = finalCSG.toMesh(id, material, scene, true);
+  
+    
     scene.addMesh(this.mesh);
     this.mesh.metadata = this;
 

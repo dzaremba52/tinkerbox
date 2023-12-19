@@ -15,7 +15,7 @@ class QuarterByX extends Part {
     this.dimension[0] = w;
     this.dimension[1] = h;
     this.dimension[2] = l;       
-    this.mesh = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: l});
+    let box= BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: l});
   
     this.color = color;
     const material = new BABYLON.StandardMaterial('Text', scene);
@@ -23,7 +23,11 @@ class QuarterByX extends Part {
     material.specularColor = color;
     material.ambientColor = color;
     material.diffuseColor = color;
-    this.mesh.material = material;
+    
+    
+    let finalCSG = BABYLON.CSG.FromMesh(box);
+    this.mesh = finalCSG.toMesh(id, material, scene, true);
+
     scene.addMesh(this.mesh);
     this.mesh.metadata = this;
 
