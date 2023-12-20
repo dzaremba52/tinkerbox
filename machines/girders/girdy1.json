@@ -1,0 +1,12 @@
+{"machineName":"default","userId":"dzaremba","id":"0","type":"ANY",
+"parts":[
+    {"type":"BASE","name":"Base","id":1,"position":{"_isDirty":false,"_x":0,"_y":0,"_z":0},
+        "rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"Base",
+        "fields":[{"name":"width","htmlId":"fd_width","value":"100","type":"NUMBER_FLOAT"},{"name":"length","htmlId":"fd_length","value":"100","type":"NUMBER_FLOAT"},
+            {"name":"height","htmlId":"fd_height","value":"1","type":"NUMBER_FLOAT"},{"name":"color","htmlId":"fd_color","value":"#178217","type":"COLOR"}]}
+    ,{"type":"COLUMN","name":"Column","id":2,"position":{"_isDirty":false,"_x":0,"_y":2.5,"_z":0},"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"Column",
+        "fields":[{"name":"height","htmlId":"fd_height","value":"5","type":"NUMBER_FLOAT"},{"name":"color","htmlId":"fd_color","value":"#0000FF","type":"COLOR"}]}
+    ,{"type":"BEAM","name":"Beam","id":3,"position":{"_isDirty":false,"_x":0,"_y":5,"_z":0},"rotation":{"_isDirty":false,"_x":0,"_y":0,"_z":0},"className":"Beam",
+        "fields":[{"name":"width","htmlId":"fd_width","value":"5","type":"NUMBER_FLOAT"},{"name":"color","htmlId":"fd_color","value":"#FF0000","type":"COLOR"}]}
+],
+"image":null}

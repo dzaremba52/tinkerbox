@@ -1,6 +1,7 @@
 import {Part, PartType} from '../part/part';
 import * as BABYLON from 'babylonjs';
 import {ColumnConnect} from './columnconnect';
+import {UT} from '../utils'
 /**
  * Green River Software
  * don
@@ -8,22 +9,26 @@ import {ColumnConnect} from './columnconnect';
  */ 
 class Base extends Part {
   points: ColumnConnect[] = [];
-  constructor(id: string, n: string, w: number, l: number, h: number, scene: BABYLON.Scene) {
+  constructor(id: string, n: string, w: number, l: number, h: number,color: string,  scene: BABYLON.Scene) {
     super(id,n, PartType.BASE);
+    console.log(w,l,h,scene)
     this.dimension[0] = w;
     this.dimension[1] = l;
     this.dimension[2] = h;
-    this.color = new BABYLON.Color3(0.34,0.54,0.34);
-    const box = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: l});
-    const material = new BABYLON.StandardMaterial('Text', scene);
+    this.color = UT.getColorFromObject(color)
+    let box  = BABYLON.MeshBuilder.CreateBox(id, {height: h, width: w, depth: l});
+    const material = new BABYLON.StandardMaterial('Text5', scene);
     material.backFaceCulling = false;
     material.specularColor = this.color;
     material.ambientColor = this.color;
+  //  material.emissiveColor = this.color;
     material.diffuseColor = this.color;
-    box.material = material;
+    //this.mesh.material = material;
 
-   
-    this.mesh = box;
+    let finalCSG = BABYLON.CSG.FromMesh(box);
+    this.mesh = finalCSG.toMesh(id, material, scene, true);
+    scene.addMesh(this.mesh)
+
     this.mesh.metadata = this;
 
  
