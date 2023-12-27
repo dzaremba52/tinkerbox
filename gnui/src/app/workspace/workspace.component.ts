@@ -10,6 +10,9 @@ import {MachineService} from '../machine/machine.service'
 import {Machine} from "../../k2/machine/machine"
 import {SidebarComponent} from '../sidebar/sidebar.component'
 import { Motor } from 'src/k2/automata/engine/motor';
+
+import {Girdy1} from "../../k2/generators/girdy1";
+import {RBS1} from '../../k2/generators/rbs1';
 @Component({
   selector: 'app-workspace',
   templateUrl: './workspace.component.html',
@@ -89,7 +92,13 @@ export class WorkspaceComponent implements OnInit {
      () => console.log('complete')
    );
  }
- completeUserSettings(user : User) {
+ completeUserSettings(user: User) {
+    //let g = new Girdy1();
+    let g = new RBS1();
+    g.execute(this.k2engine.getScene());
+    this.k2engine.showGrid(user.showGrid) ;
+ }
+ completeUserSettings2(user : User) {
   //this.k2engine.showDefaultAxis();
   this.k2engine.showGrid(user.showGrid) ;
   if (user.showAxis) {
