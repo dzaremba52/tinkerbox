@@ -1,8 +1,8 @@
 import * as BABYLON from 'babylonjs';
 import {Part, PartType} from '../../part/part';
-
+import { AutoPart } from '../../automata/engine/autopart';
  
-class RBSBall extends Part {
+class RBSBall extends AutoPart {
 
     default_image = "./assets/green.jpg"
     constructor(id: string, n : string, radius: number, image_name : string, scene : BABYLON.Scene) {
