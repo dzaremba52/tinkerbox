@@ -13,6 +13,7 @@ import { Motor } from 'src/k2/automata/engine/motor';
 
 import {Girdy1} from "../../k2/generators/girdy1";
 import {RBS1} from '../../k2/generators/rbs1';
+import {Benchwork} from "../../k2/generators/benchwork"
 @Component({
   selector: 'app-workspace',
   templateUrl: './workspace.component.html',
@@ -94,7 +95,7 @@ export class WorkspaceComponent implements OnInit {
  }
  completeUserSettings(user: User) {
     //let g = new Girdy1();
-    let g = new RBS1();
+    let g = new Benchwork();
     g.execute(this.k2engine.getScene());
     this.k2engine.showGrid(user.showGrid) ;
  }
