@@ -8,7 +8,7 @@ import * as BABYLON from 'babylonjs';
 class Floor extends Part {
   default_image = "./assets/concrete.jpg"
 
-  constructor(id: string, n: string,image_name: string, w: number, h: number, d: number, scene: BABYLON.Scene) {
+  constructor(id: string, n: string,image_name: string,color: BABYLON.Color3, w: number, h: number, d: number, scene: BABYLON.Scene) {
     super(id, n, PartType.FLOOR);
 
     let path = this.default_image;
@@ -23,10 +23,18 @@ class Floor extends Part {
  
     const material = new BABYLON.StandardMaterial('Text', scene);
 
-    material.diffuseTexture = new BABYLON.Texture(path, scene);
-    material.specularTexture = new BABYLON.Texture(path, scene);
-    material.emissiveTexture = new BABYLON.Texture(path, scene);
-    material.ambientTexture = new BABYLON.Texture(path, scene);
+    if (color != null) {
+      material.backFaceCulling = false;
+     material.specularColor = color;
+     material.ambientColor = color;
+     material.diffuseColor = color;    
+    } else {
+      material.diffuseTexture = new BABYLON.Texture(path, scene);
+      material.specularTexture = new BABYLON.Texture(path, scene);
+      material.emissiveTexture = new BABYLON.Texture(path, scene);
+      material.ambientTexture = new BABYLON.Texture(path, scene);
+    }
+   
 
     this.mesh.material = material;
     scene.addMesh(this.mesh);
