@@ -96,7 +96,7 @@ class Part {
     this.locked = v;
   }
   setPosition(v : BABYLON.Vector3) {
-    //console.log("setPosition: ",v);
+    console.log("setPosition: ",v);
     this.position = v.clone();
     this.mesh.position = v;
   }

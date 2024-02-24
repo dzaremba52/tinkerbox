@@ -59,7 +59,9 @@ class Machine {
      });
     }
     getPart(id: string) : Part {
+     // console.log("getPart",id)
       for (var p of this.store) {
+        //console.log("part:",p)
         if (p.id == id) {
           return p;
         }
@@ -200,14 +202,31 @@ class Machine {
         let connections = data['connections']
         if (connections != null) {
           for (let connect of connections) {
-            //console.log("connect.from",connect,connect['from'])
+            console.log("connect.from",connect,connect['from'])
             let from : AutoPart = <AutoPart>machine.getPart(connect['from']);
             let to: AutoPart =  <AutoPart>machine.getPart(connect['to']);
-            //console.log("from",from);
-            //console.log("to",to);
+            console.log("from",from);
+            console.log("to",to);
             let conn : Connection = new Connection(to,0);
             from.connections.push(conn);
             
+          }
+        }
+        let children = data['children'];
+        if (children != null) {
+          for (let childs of children) {
+            console.log("childs ",childs)
+            if (childs.length > 1) {
+              let parent = machine.getPart(childs[0]);
+              console.log('parent',parent)
+              let index = 1;
+              while (index < childs.length) {
+                let child = machine.getPart(childs[index])
+                console.log('child',child)
+                parent.children.push(child)
+                index++;
+              }
+            }
           }
         }
         let connects = data['joiners'];
@@ -257,7 +276,7 @@ class Machine {
               console.log(movable.part)
               //let startAt = this.machine.getPart(mname+"."+a['startAt']) as Part;
               let startAt = machine.getPart(a['startAt']) as   Part;
-              console.log(startAt)
+              console.log("startAt "+startAt)
               let animator = new Animator(a["name"], machine, movable, startAt);
               AnimationEngine.getInstance().addAnimator(animator);
               console.log(p)

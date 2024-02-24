@@ -5,8 +5,9 @@ import { Path } from './path'
 import { Node } from '../datastruct/node';
 import { Segment } from './segment';
 import { Machine } from '../machine/machine';
-import { Graph } from 'src/k2/datastruct/graph';
+
 import { Part } from 'src/k2/part/part';
+ 
 
 enum AnimationState {
     STARTING,
@@ -14,7 +15,7 @@ enum AnimationState {
     PAUSED,
     STEPPING
 }
-class Animator {
+class Animator   {
     actor: Actor;
     name: string;
     state: AnimationState;
@@ -24,11 +25,13 @@ class Animator {
     part : Part;
     speed: Number;
     constructor(name: string, machine: Machine, model: Actor, startAt: Part) {
+   
         this.name = name;
         this.actor = model;
         this.startAt = startAt;
-        this.state = AnimationState.STARTING;
+        //this.state = AnimationState.STARTING;
         this.speed = 1;
+        this.actor.setAnimator(this);
         console.log('new animator',name,model,startAt);
     }
 
@@ -42,6 +45,7 @@ class Animator {
         this.actor.setPosition(pos);
     }
     step() {
+        console.log("step")
         if ((this.segment != null) && !this.atEnd) {
             if (!this.segment.atEnd()) {
                 let pos = this.actor.getPosition().clone();
@@ -70,6 +74,7 @@ class Animator {
         //  console.log(this.name, 'State:',this.state.valueOf());
     }
     getState(): AnimationState {
+       
         return this.state;
     }
 }

@@ -93,13 +93,13 @@ export class WorkspaceComponent implements OnInit {
      () => console.log('complete')
    );
  }
- completeUserSettings(user: User) {
+ 2(user: User) {
     //let g = new Girdy1();
     let g = new Benchwork();
     g.execute(this.k2engine.getScene());
     this.k2engine.showGrid(user.showGrid) ;
  }
- completeUserSettings2(user : User) {
+ completeUserSettings(user : User) {
   //this.k2engine.showDefaultAxis();
   this.k2engine.showGrid(user.showGrid) ;
   if (user.showAxis) {
@@ -121,6 +121,7 @@ export class WorkspaceComponent implements OnInit {
             console.log("motor found in competeUserSettings")
             this.connector.sidebar.addMotor(motor)
           }
+        //  this.connector.sidebar.newMachineLoaded(machine);
         ////  this.k2engine.newMachine(user.machineName,"1","RBS");
         
         // this.k2engine.loadMachineFromJSON(x);   
@@ -146,6 +147,7 @@ export class WorkspaceComponent implements OnInit {
           console.log("motor found in competeUserSettings")
           this.connector.sidebar.addMotor(motor)
         }
+       // this.connector.sidebar.newMachineLoaded(machine);
         //this.k2engine.loadMachineFromJSON(machine);
       },
       e => console.log('error', e),
