@@ -121,6 +121,7 @@ export class MenubarComponent implements OnInit {
   }
   step() {
     this.setExecButtons(true,true,true,false);
+    AnimationEngine.getInstance().step(true);
   }
   run() {
     this.setExecButtons(false,false,false,true);
@@ -128,6 +129,7 @@ export class MenubarComponent implements OnInit {
   }
   stop() {
     this.setExecButtons(true,true,true,false);
+    AnimationEngine.getInstance().stop();
   }
 
   setExecButtons( start: boolean, run : boolean, step: boolean, stop: boolean) {

@@ -77,6 +77,9 @@ class Animator   {
        
         return this.state;
     }
+    stop() {
+        
+    }
 }
 
 export { Animator, AnimationState }

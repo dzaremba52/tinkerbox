@@ -64,7 +64,12 @@ class AnimationEngine {
     }
 
     stop() {
+  
         this.state = AnimationState.STOPPED;
+        this.animations.forEach((anim) => {    
+            anim.stop()
+            }  
+        )
     }
 
     isRunning() : boolean {
