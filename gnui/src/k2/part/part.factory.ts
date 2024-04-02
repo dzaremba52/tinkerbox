@@ -52,12 +52,21 @@ class PartFactory {
         let rot= part['rotation'];
         let position = null;
         let rotation= null;
+        //console.log(pos,rot)
         if (Array.isArray(rot)){
+
             position = new BABYLON.Vector3(pos[0],pos[1],pos[2]);  
             rotation = new BABYLON.Vector3(rot[0],rot[1],rot[2])
         } else {
-            position = new BABYLON.Vector3(pos._x,pos._y,pos._z);  
-            rotation = new BABYLON.Vector3(rot._x,rot._y,rot._z)
+
+            if (pos.hasOwnProperty("x")) {
+                position = new BABYLON.Vector3(pos.x,pos.y,pos.z);  
+                rotation = new BABYLON.Vector3(rot.x,rot.y,rot.z)
+    
+            } else {
+                position = new BABYLON.Vector3(pos._x,pos._y,pos._z);  
+                rotation = new BABYLON.Vector3(rot._x,rot._y,rot._z)
+            }
         }
 
         let args = PartFactory.getArgs(part)

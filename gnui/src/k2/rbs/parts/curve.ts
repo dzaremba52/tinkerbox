@@ -18,9 +18,10 @@ class RBSCurve extends Part {
         this.mesh.visibility = 0;
         this.mesh.rotation.x = UT.ToRad(180)
 
-        let w2 = width/2;
+        let w2 : number = width/2.0;
         console.log(radius+w2,radius-w2,w2)
-        let rod = RU.create_curved_rod(Axis.Y, radius+w2, diameter, degrees,   scene);
+        let rad = radius - (w2*-1);
+        let rod = RU.create_curved_rod(Axis.Y, rad, diameter, degrees,   scene);
         //rod.rotation = new BABYLON.Vector3(0,0,1.5707);
         //rod.position.z = width/2;
         this.mesh.addChild(rod)

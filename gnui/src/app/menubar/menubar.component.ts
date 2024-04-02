@@ -13,6 +13,7 @@ import {LoaderName} from '../domain/LoaderName'
 import {LoaderService} from '../services/loader.service'
 import {SaveMachineComponent} from "../machine/save-machine/save-machine.component"
 import { Engine, Machine } from 'src/k2';
+import {AnimationEngine} from '../../k2/animation/engine'
 @Component({
   selector: 'app-menubar',
   templateUrl: './menubar.component.html',
@@ -114,5 +115,40 @@ export class MenubarComponent implements OnInit {
     }
     return []
   }
+  start() {
+    this.setExecButtons(false,true,true,false);
+    AnimationEngine.getInstance().start();
+  }
+  step() {
+    this.setExecButtons(true,true,true,false);
+    AnimationEngine.getInstance().step(true);
+  }
+  run() {
+    this.setExecButtons(false,false,false,true);
+    AnimationEngine.getInstance().run();
+  }
+  stop() {
+    this.setExecButtons(true,true,true,false);
+    AnimationEngine.getInstance().stop();
+  }
 
+  setExecButtons( start: boolean, run : boolean, step: boolean, stop: boolean) {
+    let p = document.getElementById('start-exec');
+    if (p) {
+      p.style.opacity = start ? "1" : "0.2";
+      }
+    p = document.getElementById('run-exec');
+    if (p) {
+      p.style.opacity = run ? "1" : "0.2";
+    }
+    p = document.getElementById('step-exec');
+    if (p) {
+      p.style.opacity = step ? "1" : "0.2";
+    }
+    p = document.getElementById('stop-exec');
+    if (p) {
+      p.style.opacity = stop ? "1" : "0.2";
+    }
+
+  }
 }

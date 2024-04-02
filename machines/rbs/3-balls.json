@@ -1,0 +1,27 @@
+{"machineName":"rbs-test-3","userId":"dzaremba",
+    "parts":[
+        {"type":"RBS_BALL","name":"b1","position":{"x":0,"y":0,"z":0},
+            "rotation":{"x":0,"y":0,"z":0},"className" : "RBSBall",
+            "fields" : [
+                {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+                {"name":"image","type":"STRING","value":"red.jpg","htmlId":"fd_image"}            
+              ]}  
+        ,{"type":"RBS_BALL","name":"b1","position":{"x":14,"y":0,"z":0},
+              "rotation":{"x":0,"y":0,"z":0},"className" : "RBSBall",
+              "fields" : [
+                  {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+                  {"name":"image","type":"STRING","value":"orange.jpg","htmlId":"fd_image"}            
+                ]}  
+        ,{"type":"RBS_BALL","name":"b1","position":{"x":28,"y":0,"z":0},
+                "rotation":{"x":0,"y":0,"z":0},"className" : "RBSBall",
+                "fields" : [
+                    {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+                    {"name":"image","type":"STRING","value":"cats-eye-light.jpg","htmlId":"fd_image"}            
+                  ]}  
+   
+   ],
+     "connections" : [ 
+  
+
+       ]
+    }

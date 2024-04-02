@@ -28,7 +28,10 @@ class AnimationEngine {
     run() {
         console.log("run")
         this.state = AnimationState.RUNNING;
-    
+        this.animations.forEach((anim) => {    
+            anim.step()
+            }  
+        )   
         
     }
 
@@ -44,6 +47,10 @@ class AnimationEngine {
         this.animations.push(anim);
     }
 
+    getAnimations() :  Animator[] {
+        return this.animations;
+    }
+    
     step(forced: boolean) {
         //console.log("step")
         if (forced || (this.state == AnimationState.RUNNING )) {
@@ -57,7 +64,12 @@ class AnimationEngine {
     }
 
     stop() {
+  
         this.state = AnimationState.STOPPED;
+        this.animations.forEach((anim) => {    
+            anim.stop()
+            }  
+        )
     }
 
     isRunning() : boolean {

@@ -60,6 +60,7 @@ export class SidebarComponent implements OnInit {
   look_z = 0;
   id : number = 1;
   motors : Motor[] = [];
+ 
   speed: number[] = [];
   direction: boolean[] = [];
   constructor(private connect: ConnectorService, private catalog: CatalogService) { 
@@ -123,6 +124,7 @@ export class SidebarComponent implements OnInit {
   }
   removeMotors() {
     this.motors = [];
+ 
   }
 
   newMachineLoaded(machine : Machine) {
@@ -132,6 +134,7 @@ export class SidebarComponent implements OnInit {
     for (var m of motors) {
       this.addMotor(m as Motor)
     }
+
   }
    addMotor(part : Motor) {
     console.log('adding motor ',part.className);
@@ -139,8 +142,9 @@ export class SidebarComponent implements OnInit {
     this.setExecButtons(this.motors.length-1,true,false,false,false) 
     this.speed.push(1)
     this.direction.push(true)
-  
+
    }
+
   toggleSide(): void {
     if (this.opened) {
       this.closeSide();
@@ -346,17 +350,20 @@ export class SidebarComponent implements OnInit {
   }
   start(i) {
     //console.log('start',i);
-    this.setExecButtons(i,false,true,true,false)
+    this.setExecButtons(i,false,true,true,false);
+    this.motors[i].start();
     this.motors[i].state = AutomataState.STARTING;
   }
   run(i) {
     //console.log('Run',i)
     this.setExecButtons(i,false, false,false, true)
+    this.motors[i].run();
     this.motors[i].state = AutomataState.RUNNING;
   }
   stop(i) {
     this.setExecButtons(i,true, true, true,false);
     this.motors[i].state = AutomataState.STOPPED;
+    this.motors[i].stop();
   }
   step(i) {
     this.setExecButtons(i,true, true, true,false);

@@ -66,6 +66,7 @@ export class ToolbarComponent implements OnInit {
     engine.run();
   }
   stop() {
+    console.log("toolbat stop")
     let engine   = AnimationEngine.getInstance();
     engine.stop();
   }

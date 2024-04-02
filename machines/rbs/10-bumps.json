@@ -1,0 +1,16 @@
+{"machineName":"10-bumps","userId":"dzaremba",
+    "parts":[
+        {"type":"RBS_BUMPS","name":"bu1","position":{"x":0,"y":0,"z":0},
+            "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[16,72,0.125,2,1]}  
+        ,{"type":"RBS_BALL","name":"b1","position":{"x":4,"y":0,"z":0},
+            "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[0.5],"textureFile":"red.jpg"}  
+        ,{ "type":"RBS_STRAIGHT","name":"r1","position":{"x":0,"y":0,"z":0},
+                "euler":{"x":0,"y":0,"z":0},"rotation":null,"dimension":[72,0.125,1.25]} 
+    ],
+     "connections" : [ ]
+     ,
+     "animators" : [  
+      {"name" : "a1", "model": "b1", "startAt" : "bu1"}
+     ]
+
+    }
