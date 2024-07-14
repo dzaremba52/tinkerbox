@@ -26,9 +26,19 @@ class Base extends Part {
     //this.mesh.material = material;
 
     let finalCSG = BABYLON.CSG.FromMesh(box);
+    // Add the holes
+   
+    // Create the subtract shape
+    let subDisk = BABYLON.MeshBuilder.CreateCylinder('a', { height: h, diameter: 0.02, tessellation: 12});
+    let subCSG = BABYLON.CSG.FromMesh(subDisk);
+
+    // Make center hole
+    finalCSG = finalCSG.subtract(subCSG);
+
+
     this.mesh = finalCSG.toMesh(id, material, scene, true);
     scene.addMesh(this.mesh)
-
+    scene.removeMesh(subDisk);
     this.mesh.metadata = this;
 
  

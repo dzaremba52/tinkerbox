@@ -197,7 +197,7 @@ class Engine {
                     this.startZ = 0;
                     break;
                 }
-               //console.log(pointerInfo.pickInfo);
+               console.log(pointerInfo.pickInfo);
               if (pointerInfo.pickInfo.hit == true) {
                 let id = pointerInfo.pickInfo.pickedMesh.id;
                 console.log("picked id ="+id+" mesh="+pointerInfo.pickInfo.pickedMesh)  
@@ -448,19 +448,23 @@ class Engine {
     console.log("removeMachine")
     AutomataEngine.getInstance().removeMotors();
  //   while(this.scene.meshes.length) {
-      const mesh = this.scene.meshes[0]
-      console.log("remove mesh "+mesh.id)
-      mesh.dispose();
+  //   const mesh = this.scene.meshes[0]
+ //     console.log("remove mesh "+mesh.id)
+  //   mesh.dispose();
 //      }
 
    for(var i=0;i<this.scene.meshes.length;i++){
-        
-   //   this.scene.meshes[i].dispose();
-    //  this.scene.meshes[i] = null;
+    console.log('removing mesh '+this.scene.meshes[i])    
+      this.scene.meshes[i].dispose();
+     this.scene.meshes[i] = null;
     }
    // for (let i = 0; i < this.scene.meshes.length; i++) {
     //  this.scene.meshes[i].dispose();
    // }
+
+   
+   // this.scene.dispose()
+   //this.engine.dispose();
   }
 
   loadMachineFromJSONs(data: Object) {
