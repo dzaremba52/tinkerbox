@@ -36,7 +36,7 @@ constructor(id: string, n: string, c: number, r: number, w: number, scene: BABYL
     // Remove the edge holes
     let delta = (Math.PI*2)/c;
     let angle = 0;
-    for (var i = 0; i < c; i++) {
+    for (var i = 0; i < 0; i++) {
       let x = Math.sin(angle)*(r/2);
       let z = Math.cos(angle)*(r/2);
       subDisk.position = new BABYLON.Vector3(x,0,z);
