@@ -79,6 +79,7 @@ npm-start
 
 ## Windows Startup
 Currently all under tk-code/BRANCH_NAME
+Use the gitbash terminal
 
 
 From a git bash window
