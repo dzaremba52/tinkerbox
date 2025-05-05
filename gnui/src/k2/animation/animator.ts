@@ -51,7 +51,9 @@ class Animator   {
                 let pos = this.actor.getPosition().clone();
                 let speed = this.actor.getSpeed()
                 this.actor.setPosition(this.segment.getNextPosition(pos, speed));
-                this.actor.setRotation(this.segment.getRotation(pos, speed));
+                let rot = this.segment.getRotation(pos, speed);
+                this.actor.part.mesh.addRotation(rot._x, rot._y, rot._z)
+                //this.actor.setRotation(this.segment.getRotation(pos, speed));
                 this.actor.computeNewSpeed(pos);
             } else {
                 //console.log('atEnd',this.model.position)

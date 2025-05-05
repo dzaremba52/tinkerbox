@@ -1,4 +1,4 @@
-{"machineName":"CamAndFollower","userId":"dzaremba","id":"0","type":"ANY",
+{"machineName":"CamAndFollower","userId":"dzaremba","id":"0","type":"AUTOMATA",
 "connections":[{"from":"1","to":"2"},{"from":"2","to":"3"}],
  "parts":[
     {"type":"AUTO_WOOD_AXEL","name":"WoodCrank","id":1,"position":{"_isDirty":false,"_x":0,"_y":0,"_z":0},

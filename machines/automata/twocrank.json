@@ -1,4 +1,4 @@
-{"machineName":"mmm","userId":"daz","id":"5","type":"RBS",
+{"machineName":"mmm","userId":"daz","id":"5","type":"AUTOMATA",
 "connections":[{"from":"2","to":"1"},{"from":"1","to":"3"}],
 "parts":
 [

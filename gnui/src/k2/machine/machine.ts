@@ -22,10 +22,10 @@ class Machine {
     uids : Map<string, string> = new Map<string, string>();
     graph: Graph = null;
     id: string;
-    type: string;
+    type: MachineType;
     image: any = null;
     motors: Motor[] = [];
-    constructor(name: string, id: string, userId: string, type: string) {
+    constructor(name: string, id: string, userId: string, type: MachineType) {
         //console.log("new machine",name)
         this.name = name;
         this.graph = new Graph();
@@ -285,11 +285,22 @@ class Machine {
         }
         return machine;
     }
+
+    static getType(type : string) : MachineType {
+      if (type == 'RBS') 
+        return MachineType.RBS
+      if (type == 'ANIMATION') 
+        return MachineType.ANIMATION     
+      if (type == 'AUTOMATA') 
+          return MachineType.AUTOMATA
+      return MachineType.STATIC
+    }
 }
 
 enum MachineType {
   AUTOMATA,
-  ANNIMATION,
+  ANIMATION,
+  RBS,
   STATIC
 }
 export { Machine , MachineType};

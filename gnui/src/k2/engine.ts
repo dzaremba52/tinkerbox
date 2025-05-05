@@ -12,7 +12,7 @@ import { Track } from './track/track';
 import {Actor} from './animation/actor';
 import { Animator } from './animation/animator';
 import { AnimationEngine } from './animation/engine';
-import {Machine} from './machine/machine';
+import {Machine, MachineType} from './machine/machine';
 import {UT, Axis} from './utils'
 import {Listener} from './listener' 
 import {AutomataEngine} from './automata/engine/automataengine'
@@ -69,7 +69,7 @@ class Engine {
   private constructor(canvas) {//: HTMLCanvasElement) {
     this.canvas = canvas
     // TODO: can't default to daz
-    this.machine = new Machine("default","0","dzaremba","ANY");
+    this.machine = new Machine("default","0","dzaremba",MachineType.STATIC);
     this.engine = new BABYLON.Engine(this.canvas, true);
     
     // tslint:disable-next-line:prefer-const
@@ -433,12 +433,12 @@ class Engine {
   getScene() : BABYLON.Scene{
     return this.scene;
   }
-  newMachine(name: string, uid: string, userId: string, type: string) : Machine {
+  newMachine(name: string, uid: string, userId: string, type: MachineType) : Machine {
     console.log("new machine");
-    this.removeMachine();
+   // this.removeMachine();
     console.log("machine removed")
-   // this.scene.dispose();
-    //this.machine.dispose();
+    //this.scene.dispose();
+    this.machine.dispose();
     this.machine = new Machine(name, uid, userId, type);
     return this.machine;
   }
@@ -455,8 +455,8 @@ class Engine {
 
    for(var i=0;i<this.scene.meshes.length;i++){
     console.log('removing mesh '+this.scene.meshes[i])    
-      this.scene.meshes[i].dispose();
-     this.scene.meshes[i] = null;
+   //   this.scene.meshes[i].dispose();
+    // this.scene.meshes[i] = null;
     }
    // for (let i = 0; i < this.scene.meshes.length; i++) {
     //  this.scene.meshes[i].dispose();

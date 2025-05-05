@@ -3,7 +3,7 @@ import {Part, PartType} from '../../part/part';
 import { Motor } from '../../automata/engine/motor';
 
  
-class RBSBall extends Motor {
+class RBSBall extends Part {
 
 
     default_image = "./assets/green.jpg"
@@ -25,23 +25,7 @@ class RBSBall extends Motor {
         material.emissiveTexture = new BABYLON.Texture(path, scene);
         material.ambientTexture = new BABYLON.Texture(path, scene);
         this.mesh.material = material;
-    }
-    start() {
-        super.start();
-        //this.animator.start();
-        console.log('rbsball motor start')
-    }
-    run() {
-        super.run();
-        console.log('rbsball motor run')
-    }
-    stop() {
-        super.stop();
-        console.log('rbsball motor stop')
-    }
-    step() {
-        super.step();
-        console.log('rbsball motor step')
+    
     }
 }
 

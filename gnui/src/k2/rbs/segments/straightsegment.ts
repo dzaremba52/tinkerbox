@@ -46,7 +46,9 @@ class StraightSegment extends Segment {
 
     getRotation(current : Vector3, speed : number) : Vector3 {
         let a = this.amtToTravel(speed) * 30;
-        return new Vector3(0,0, UT.ToRad(a+current._z)) ;       
+        let r = a+current._z;
+        console.log('getRotation '+r)
+        return new Vector3(0, UT.ToRad(a+current._z),0) ;       
     }
     getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
