@@ -1,9 +1,9 @@
-import {AutoPart} from './autopart'
+import {Part} from './part'
 
 class Connection {  
-    part : AutoPart;
+    part : Part;
     index : number;
-    constructor(p : AutoPart, index : number) {
+    constructor(p : Part, index : number) {
         this.part = p;
         this.index = index;
     }

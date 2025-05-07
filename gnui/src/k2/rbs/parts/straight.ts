@@ -4,6 +4,7 @@ import {RU} from '../rbsutils'
 import {UT, Axis} from '../../utils'
 import {StraightSegment} from '../segments/straightsegment'
 import {Segment} from '../../animation/segment'
+import {RBSPart} from './rbspart.js'
 
 class RBSStraight extends Part {
 

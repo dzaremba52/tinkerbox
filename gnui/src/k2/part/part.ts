@@ -2,6 +2,7 @@ import * as BABYLON from 'babylonjs';
 import {Segment} from '../animation/segment'
 import {Engine} from '../engine'
 import {FieldDefinition} from './partdef'
+import {Connection} from './connection'
 /**
  * Green River Software
  * don
@@ -21,6 +22,7 @@ class Part {
   dimension : number[];
   hasSegment : boolean = false;
   children : Part[] = [];
+  connections : Connection[] = [];
   locked: boolean = false;
   className : string;
   fields: FieldDefinition[];

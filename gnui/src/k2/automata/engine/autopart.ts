@@ -2,13 +2,13 @@ import {Part, PartType} from '../../part/part';
 import {Axis} from '../../utils'
 import {AutomataState} from './automataengine'
 import * as BABYLON from 'babylonjs';
-import {Connection} from "./connection"
+import {Connection} from "../../part/connection"
 import {UT} from '../../utils'
 
 class AutoPart extends Part {
 
     rangle : number = 0;
-    connections: Connection[] = [];
+
     axis : string = "Y";
     mult: number = 1;
     constructor(id: string, n: string, type:PartType) {
@@ -57,17 +57,18 @@ class AutoPart extends Part {
         
     }
     
-    computeChildSpeed(part: AutoPart,speed: number) : number {
+    computeChildSpeed(part: Part,speed: number) : number {
         return speed;
     }
-    computeDirection(part:AutoPart, clockwise: boolean) {
+    computeDirection(part:Part, clockwise: boolean) {
         return clockwise;
     }
     stepChildren(speed: number, clockwise: boolean) {
        //if (this.type==PartType.AUTO_WOOD_AXEL)  console.log('stepChilder',speed)
         for (var conn of this.connections) {
             let cspeed = this.computeChildSpeed(conn.part,speed)
-            conn.part.step2(cspeed, this.computeDirection(conn.part,clockwise));
+            let ap : AutoPart = conn.part as AutoPart;
+            ap.step2(cspeed, this.computeDirection(conn.part,clockwise));
         }
     }
 

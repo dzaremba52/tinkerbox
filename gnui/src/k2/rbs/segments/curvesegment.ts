@@ -35,8 +35,9 @@ class CurveSegment extends Segment {
         this.traveled =0;
         this.speed = 5;
         this.rotation = rotate;
-        this.startAngle = UT.FromRad(this.rotation.y+1.57);
-        this.endAngle = this.startAngle + degrees;
+        this.startAngle = UT.FromRad(this.rotation.y);
+        this.endAngle = this.startAngle + degrees ;
+    
         console.log("curve segment rotation from ",this.startAngle,"to", this.endAngle)
     }
     /**
@@ -75,7 +76,7 @@ class CurveSegment extends Segment {
         this.traveled += amt;
         let newPos = new Vector3(x,y,z)
 
-        //console.log('nextPos', newPos)
+        console.log('nextPos', newPos)
         return newPos;
     }
 

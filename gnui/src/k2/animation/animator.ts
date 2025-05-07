@@ -7,7 +7,7 @@ import { Segment } from './segment';
 import { Machine } from '../machine/machine';
 
 import { Part } from 'src/k2/part/part';
- 
+import {RBSPart} from 'src/k2/rbs/parts/rbspart'
 
 enum AnimationState {
     STARTING,
@@ -30,7 +30,7 @@ class Animator   {
         this.actor = model;
         this.startAt = startAt;
         //this.state = AnimationState.STARTING;
-        this.speed = 1;
+        this.speed = 10;
         this.actor.setAnimator(this);
         console.log('new animator',name,model,startAt);
     }
@@ -56,16 +56,29 @@ class Animator   {
                 //this.actor.setRotation(this.segment.getRotation(pos, speed));
                 this.actor.computeNewSpeed(pos);
             } else {
-                //console.log('atEnd',this.model.position)
-                if (this.part.children.length > 0) {
-                    console.log('hasNext');
-                    this.part = this.part.children[0] as Part;
-                    this.segment = this.part.getSegment();
-                    this.segment.reset();
-                   // this.speed = 0;
+                console.log('atEnd')
+                if (true) {
+                   let p = this.part as RBSPart;
+                    if (p.connections.length > 0) {
+                        console.log('connections hasNext');
+                        this.part = p.connections[0].part
+                        this.segment = this.part.getSegment();
+                        this.segment.reset();
+                    // this.speed = 0;
+                    } else {
+                        this.atEnd = true;
+                    }
                 } else {
-                    this.atEnd = true;
-                }
+                    if (this.part.children.length > 0) {
+                        console.log('hasNext');
+                        this.part = this.part.children[0] as Part;
+                        this.segment = this.part.getSegment();
+                        this.segment.reset();
+                    // this.speed = 0;
+                    } else {
+                        this.atEnd = true;
+                    }
+            }
             }
         }
     }

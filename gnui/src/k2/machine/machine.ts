@@ -12,7 +12,7 @@ import { Animator } from '../animation/animator';
 import { AnimationEngine } from '../animation/engine';
 import {Motor} from "../automata/engine/motor"
 import {AutoPart} from "../automata/engine/autopart"
-import {Connection} from "../automata/engine/connection"
+import {Connection} from "../part/connection"
 import {AutomataEngine} from "../automata/engine/automataengine"
 class Machine {
 
@@ -59,7 +59,7 @@ class Machine {
      });
     }
     getPart(id: string) : Part {
-     // console.log("getPart",id)
+      console.log("getPart",id)
       for (var p of this.store) {
         //console.log("part:",p)
         if (p.id == id) {
@@ -202,12 +202,13 @@ class Machine {
         let connections = data['connections']
         if (connections != null) {
           for (let connect of connections) {
-            console.log("connect.from",connect,connect['from'])
-            let from : AutoPart = <AutoPart>machine.getPart(connect['from']);
-            let to: AutoPart =  <AutoPart>machine.getPart(connect['to']);
+            console.log("connect",connect)
+            let from : Part = machine.getPart(connect['from']);
+            let to: Part =  machine.getPart(connect['to']);
             console.log("from",from);
             console.log("to",to);
             let conn : Connection = new Connection(to,0);
+            console.log(from)
             from.connections.push(conn);
             
           }

@@ -54,7 +54,7 @@ class WoodCam extends AutoPart {
         //if (this.type==PartType.AUTO_WOOD_AXEL)  console.log('stepChilder',speed)
          for (var conn of this.connections) {
              let cspeed = this.computeChildSpeed(conn.part,speed)
-             conn.part.step2(cspeed, this.computeDirection(conn.part,clockwise));
+            // conn.part.step2(cspeed, this.computeDirection(conn.part,clockwise));
          }
      }   
      

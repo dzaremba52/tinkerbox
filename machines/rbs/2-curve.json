@@ -1,0 +1,33 @@
+{"machineName":"rbs-test-2","userId":"dzaremba",
+    "parts":[
+        {"type":"RBS_CURVE","name":"r1","id":"r1","position":{"x":0,"y":0,"z":0},
+            "rotation":{"x":0,"y":0,"z":0},  "className" : "RBSCurve",
+            "fields" : [
+              {"name":"radius","type":"NUMBER_FLOAT","value":"16","htmlId":"fd_radius"},
+              {"name":"degrees","type":"NUMBER_FLOAT","value":"180","htmlId":"fd_degrees"},
+              {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},  
+              {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
+          
+            ]} 
+
+
+           
+            ,{"type":"RBS_BALL","name":"b1","id":"b1","position":{"x":4,"y":0,"z":0},
+            "rotation":{"x":0,"y":0,"z":0}, "className" : "RBSBall",
+            "fields" : [
+              {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+              {"name":"image","type":"STRING","value":"red.jpg","htmlId":"fd_image"}
+           
+          
+            ]}  
+ 
+    ],
+     "connections" : [ 
+       ]
+       ,
+       "animators" : [  
+        {"name" : "a1", "model": "b1", "startAt" : "r1"}
+       ]
+    }
+
+  
