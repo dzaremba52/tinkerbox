@@ -26,7 +26,8 @@ class CurveSegment extends Segment {
     rotation: Vector3;
     startAngle : number;
     endAngle : number;
-     constructor(p1 : Vector3, p2 : Vector3, radius: number, degrees: number, rotate : Vector3) {
+    position: Vector3;
+     constructor(p1 : Vector3, p2 : Vector3, pos: Vector3,radius: number, degrees: number, rotate : Vector3) {
         super();
         this.p1 = p1.clone();
         this.p2 = p2.clone();
@@ -35,9 +36,11 @@ class CurveSegment extends Segment {
         this.traveled =0;
         this.speed = 5;
         this.rotation = rotate;
+        this.position = pos;
         this.startAngle = UT.FromRad(this.rotation.y);
         this.endAngle = this.startAngle + degrees ;
     
+        console.log('position',this.position)
         console.log("curve segment rotation from ",this.startAngle,"to", this.endAngle)
     }
     /**
@@ -70,10 +73,22 @@ class CurveSegment extends Segment {
     }
     getNextPosition(current : Vector3, speed : number) : Vector3 {
         let amt = this.amtToTravel(speed);
-        let x = (Math.sin(UT.ToRad(this.startAngle+this.traveled)) * this.radius); //-this.p1.x;
-        let z = (Math.cos(UT.ToRad(this.startAngle+this.traveled)) * this.radius); //-this.p1.z;
+        let x = 0;
+        let z = 0;
         let y = 0;
-        this.traveled += amt;
+        if (this.rotation.z > 1) {
+            x = (Math.sin(UT.ToRad(this.startAngle+this.traveled)) * this.radius)+this.position.x; //-this.p1.x;
+            z = (Math.cos(UT.ToRad(this.startAngle+this.traveled-180)) * this.radius) + this.position.z; //-this.p1.z;
+            y = this.position.y;
+            x = -x + (2*this.position.x)
+            this.traveled += amt;
+        } else {
+            x = (Math.sin(UT.ToRad(this.startAngle+this.traveled)) * this.radius)+this.position.x; //-this.p1.x;
+            z = (Math.cos(UT.ToRad(this.startAngle+this.traveled+this.rotation.z)) * this.radius) + this.position.z; //-this.p1.z;
+            y = this.position.y;
+            this.traveled += amt;
+        }
+  
         let newPos = new Vector3(x,y,z)
 
         console.log('nextPos', newPos)
@@ -81,6 +96,9 @@ class CurveSegment extends Segment {
     }
 
     getStartPosition() : Vector3 {
+        if (this.rotation.z > 1) { 
+            return this.p2;
+        }
         return this.p1;
     }
 

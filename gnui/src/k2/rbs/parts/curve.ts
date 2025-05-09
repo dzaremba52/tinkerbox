@@ -73,7 +73,7 @@ class RBSCurve extends Part {
         let c2 = this.endPoints[1].getBoundingInfo().boundingBox.centerWorld;      
         console.log('get curve segment',c1,c2,this.dimension[3],this.dimension[0])   
         console.log("curve rotation",this.rotation)
-        return new CurveSegment(c2,c1, this.dimension[3], this.dimension[0], this.rotation)
+        return new CurveSegment(c2,c1, this.position, this.dimension[3], this.dimension[0], this.rotation)
     }
 
   

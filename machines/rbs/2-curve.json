@@ -1,6 +1,16 @@
 {"machineName":"rbs-test-2","userId":"dzaremba",
     "parts":[
         {"type":"RBS_CURVE","name":"r1","id":"r1","position":{"x":0,"y":0,"z":0},
+            "rotation":{"x":0,"y":0.0,"z":0},  "className" : "RBSCurve",
+            "fields" : [
+              {"name":"radius","type":"NUMBER_FLOAT","value":"16","htmlId":"fd_radius"},
+              {"name":"degrees","type":"NUMBER_FLOAT","value":"180","htmlId":"fd_degrees"},
+              {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},  
+              {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
+          
+            ]} 
+
+            ,{"type":"RBS_CURVE","name":"r2","id":"r2","position":{"x":20,"y":0,"z":0},
             "rotation":{"x":0,"y":0,"z":0},  "className" : "RBSCurve",
             "fields" : [
               {"name":"radius","type":"NUMBER_FLOAT","value":"16","htmlId":"fd_radius"},
@@ -10,23 +20,64 @@
           
             ]} 
 
+            ,{"type":"RBS_CURVE","name":"r3","id":"r3","position":{"x":0,"y":20,"z":0},
+            "rotation":{"x":0,"y":0,"z":0},  "className" : "RBSCurve",
+            "fields" : [
+              {"name":"radius","type":"NUMBER_FLOAT","value":"32","htmlId":"fd_radius"},
+              {"name":"degrees","type":"NUMBER_FLOAT","value":"180","htmlId":"fd_degrees"},
+              {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},  
+              {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
+          
+            ]} 
 
+            ,{"type":"RBS_CURVE","name":"r4","id":"r4","position":{"x":-30,"y":20,"z":0},
+            "rotation":{"x":0,"y":0,"z":3.14},  "className" : "RBSCurve",
+            "fields" : [
+              {"name":"radius","type":"NUMBER_FLOAT","value":"32","htmlId":"fd_radius"},
+              {"name":"degrees","type":"NUMBER_FLOAT","value":"180","htmlId":"fd_degrees"},
+              {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},  
+              {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
+          
+            ]} 
+
+  
            
             ,{"type":"RBS_BALL","name":"b1","id":"b1","position":{"x":4,"y":0,"z":0},
             "rotation":{"x":0,"y":0,"z":0}, "className" : "RBSBall",
             "fields" : [
               {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
               {"name":"image","type":"STRING","value":"red.jpg","htmlId":"fd_image"}
-           
-          
+            ]}  
+        
+            ,{"type":"RBS_BALL","name":"b2","id":"b2","position":{"x":4,"y":0,"z":0},
+            "rotation":{"x":0,"y":0,"z":0}, "className" : "RBSBall",
+            "fields" : [
+              {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+              {"name":"image","type":"STRING","value":"green.jpg","htmlId":"fd_image"}
             ]}  
  
+            ,{"type":"RBS_BALL","name":"b3","id":"b3","position":{"x":0,"y":0,"z":0},
+            "rotation":{"x":0,"y":0,"z":0}, "className" : "RBSBall",
+            "fields" : [
+              {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+              {"name":"image","type":"STRING","value":"orange.jpg","htmlId":"fd_image"}
+            ]}
+    
+            ,{"type":"RBS_BALL","name":"b4","id":"b4","position":{"x":0,"y":0,"z":0},
+            "rotation":{"x":0,"y":0,"z":0}, "className" : "RBSBall",
+            "fields" : [
+              {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+              {"name":"image","type":"STRING","value":"red.jpg","htmlId":"fd_image"}
+            ]}
     ],
      "connections" : [ 
        ]
        ,
        "animators" : [  
         {"name" : "a1", "model": "b1", "startAt" : "r1"}
+      , {"name" : "a2", "model": "b2", "startAt" : "r2"}
+      , {"name" : "a3", "model": "b3", "startAt" : "r3"}
+      , {"name" : "a4", "model": "b4", "startAt" : "r4"}
        ]
     }
 
