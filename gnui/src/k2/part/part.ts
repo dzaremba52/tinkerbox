@@ -174,6 +174,7 @@ enum PartType {
   JOINT,
   RBS_STRAIGHT,
   RBS_CURVE,
+  RBS_DROP,
   RBS_BALL,
   RBS_LOOP,
   RBS_SPIRAL,
@@ -184,4 +185,11 @@ enum PartType {
   RBS_U_STARTER,
   RBS_TWO_LEVEL_STARTER
 }
-export {Part, PartType};
+
+enum Direction {
+  LEFT,
+  RIGHT,
+  UP,
+  DOWN
+}
+export {Part, PartType,Direction};

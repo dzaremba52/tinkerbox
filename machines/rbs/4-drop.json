@@ -1,0 +1,43 @@
+{"machineName":"rbs-drop-test","userId":"dzaremba", "type" : "RBS",
+    "parts":[
+ 
+        {"type":"RBS_BALL","id":"b1","name":"b1","position":{"x":0,"y":0,"z":0},
+        "rotation":{"x":0,"y":0,"z":0},"className" : "RBSBall",
+        "fields" : [
+            {"name":"radius","type":"NUMBER_FLOAT","value":"1","htmlId":"fd_radius"},
+            {"name":"image","type":"STRING","value":"red.jpg","htmlId":"fd_image"}            
+          ]} 
+
+ 
+          ,{"type":"RBS_DROP","name":"d1","id":"d1","position":{"x":10,"y":10,"z":10},
+          "rotation":{"x":0,"y":0,"z":0},  "className" : "RBSDrop",
+          "fields" : [
+            {"name":"radius","type":"NUMBER_FLOAT","value":"4","htmlId":"fd_radius"},
+            {"name":"location","type":"STRING","value":"LEFT","htmlId":"fd_direction"},
+            {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},  
+            {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
+        
+          ]} 
+         
+          ,{"type":"RBS_DROP","name":"d2","id":"d2","position":{"x":-10,"y":0,"z":0},
+          "rotation":{"x":0,"y":0,"z":0},  "className" : "RBSDrop",
+          "fields" : [
+            {"name":"radius","type":"NUMBER_FLOAT","value":"6","htmlId":"fd_radius"},
+            {"name":"location","type":"STRING","value":"RIGHT","htmlId":"fd_direction"},
+            {"name":"diameter","type":"NUMBER_FLOAT","value":"0.125","htmlId":"fd_diameter"},  
+            {"name":"width","type":"NUMBER_FLOAT","value":"1.5","htmlId":"fd_width"}
+        
+          ]}     
+   ],
+ 
+   "connections" : [ 
+
+
+  ],
+ 
+
+     "animators" : [  
+        {"name" : "a1", "model": "b1", "startAt" : "s1"}
+
+       ]
+    }

@@ -159,7 +159,7 @@ class RU {
     }   
     static create_curved_rod( axis : Axis, radius: number, diameter : number, degrees : number, scene : BABYLON.Scene) {
 
-        console.log("curved_rod ","radius",radius,"diameter",diameter,"degrees",degrees)
+       // console.log("curved_rod ","radius",radius,"diameter",diameter,"degrees",degrees)
   
         const material = new BABYLON.StandardMaterial('Text', scene);
         material.backFaceCulling = false;

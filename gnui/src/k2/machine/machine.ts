@@ -163,7 +163,7 @@ class Machine {
           parts.forEach((p) => {
     
             if (!p.hasOwnProperty('REM')) {
-              //console.log("Load:",p)
+              console.log("Load:",p)
               let part = PartFactory.createPartFromObject(p, scene);
               if (part != null) {
                 machine.addPart(part);
