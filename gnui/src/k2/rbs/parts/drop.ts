@@ -38,15 +38,14 @@ class RBSDrop extends Part {
 
         let angle = 0;
         let xdelta = 10;
-        let ysh = location == "LEFT" ? 0.7 : -0.7;
-        let xsh =  0;
+
         let ip = 0;
         let ry = 0;
-   
         let rz = 0;
-        while (angle <= (this.dimension[0])+10) {
+        
+        while (angle <= (this.dimension[0])+0) {
             
-            console.log('angle',angle,'ip',ip,'ysh',ysh);
+            console.log('radius', radius,radius+1,'angle',angle,'ip',ip);
             let spacer = RU.create_curved_rod(Axis.Z, 1.25/2, diameter, 180, scene)
             if (location == "LEFT") {
 
@@ -54,38 +53,27 @@ class RBSDrop extends Part {
                 rz = angle <= 90 ? angle  : ( angle);
                 spacer.rotation.z = UT.ToRad(-rz)        
                 spacer.rotation.y = UT.ToRad(-ry)    
-                spacer.position.x = (Math.sin(UT.ToRad(angle))*radius)+xsh;  
-                spacer.position.y= (Math.cos(UT.ToRad(angle))*radius)+ysh; 
+ 
+                spacer.position.x = (Math.sin(UT.ToRad(angle))*(rad));  
+                spacer.position.y= (Math.cos(UT.ToRad(angle))*(rad)); 
                 this.mesh.addChild(spacer);    
            
                 ip++;    
             
-                if (angle <= 90) {
-                    xsh = (xsh + (ip*0.02));
-                    ysh = ysh + (ip*0.01);   
-                } else {
-                    xsh = xsh + (ip*0.001);
-                    ysh = ysh - (ip*0.018);   
-                }
+  
             } else {
                 
-                rz = angle <= 90 ? angle  : ( angle);
+                rz = angle <= 90 ? angle+180  : ( angle+180);
                 let ad = 180;
                 spacer.rotation.z = UT.ToRad(-rz)        
                 spacer.rotation.y = UT.ToRad(-ry)    
-                spacer.position.x = (Math.sin(UT.ToRad(angle+ad))*radius)+xsh;  
-                spacer.position.y= (Math.cos(UT.ToRad(angle+ad))*radius)+ysh; 
+
+                spacer.position.x = (Math.sin(UT.ToRad(angle+ad))*rad);  
+                spacer.position.y= (Math.cos(UT.ToRad(angle+ad))*rad); 
                 this.mesh.addChild(spacer);    
            
                 ip++;    
-            
-                if (angle <= 90) {
-                    xsh = (xsh + (ip*0.001));
-                    ysh = ysh - (ip*0.01);   
-                } else {
-                    xsh = xsh - (ip*0.015);
-                    ysh = ysh + (ip*0.015);   
-                }
+        
                 
             }
             angle += xdelta*1;
@@ -120,8 +108,8 @@ class RBSDrop extends Part {
         this.endPoints[1].computeWorldMatrix(true);
         let c1 = this.endPoints[0].getBoundingInfo().boundingBox.centerWorld;
         let c2 = this.endPoints[1].getBoundingInfo().boundingBox.centerWorld;      
-        console.log('get curve segment',c1,c2,this.dimension[3],this.dimension[0])   
-        console.log("curve rotation",this.rotation)
+        console.log('get drop segment',c1,c2,this.dimension[3],this.dimension[0])   
+        console.log("drop rotation",this.rotation)
         return new CurveSegment(c2,c1, this.position, this.dimension[3], this.dimension[0], this.rotation)
     }
 
